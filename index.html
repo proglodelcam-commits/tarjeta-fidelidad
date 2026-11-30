@@ -944,9 +944,9 @@ signInAnonymously(getAuth(app)).catch(function(e){ console.warn('Auth anónima f
 let carrito = [];
 let productosData = {};
 /* ---- Enlaces a productos en Kyte ---- */
-const KYTE_STORE_URL='https://proglodelcampo.catalog.kyte.site';
-const KYTE_SEED={'café del campo clásico 400gr':'https://proglodelcampo.catalog.kyte.site/1726850058622-jzVca'};
-function kyteDe(p){ var u=(p&&(p.kyteUrl||p.kyte_url))||''; if(u&&u.trim()) return u.trim(); var n=((p&&p.nombre)||'').trim().toLowerCase(); return KYTE_SEED[n]||KYTE_STORE_URL; }
+const KYTE_STORE_URL='https://pgdelcampo.kyte.site';
+const KYTE_SEED={'café del campo clásico 400gr':'https://pgdelcampo.kyte.site'};
+function kyteDe(p){ var u=(p&&(p.kyteUrl||p.kyte_url))||''; if(u&&u.trim()) return /^https:\/\/proglodelcampo(?:\.catalog)?\.kyte\.site(?:\/|$)/i.test(u.trim()) ? KYTE_STORE_URL : u.trim(); var n=((p&&p.nombre)||'').trim().toLowerCase(); return KYTE_SEED[n]||KYTE_STORE_URL; }
 let clienteTotalComprasHistorial = 0;
 let clienteMontoTotalHistorial = 0;
 let tienePremioActivo = false;
