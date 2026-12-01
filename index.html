@@ -876,7 +876,7 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, child, set, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, get, child, set, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -1402,17 +1402,18 @@ async function registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, dat
 }
 
 async function obtenerSiguienteRecibo() {
-  try {
-    // Mismo contador global que la Tienda y el Panel (evita numeros de recibo duplicados)
-    const contadorRef = ref(db, 'meta/contador_recibo');
-    const snapContador = await get(contadorRef);
-    let numeroActual = snapContador.exists() ? parseInt(snapContador.val() || 1001) : 1001;
-    await set(contadorRef, numeroActual + 1);
-    return String(numeroActual).padStart(7, '0');
-  } catch (e) {
-    console.warn("Fallo al sincronizar contador global de recibos. Generando número alternativo:", e);
-    return String(Date.now()).slice(-7);
-  }
+  const resultado = await runTransaction(ref(db, 'meta/contador_recibo'), actual => {
+    // El valor guardado representa el siguiente recibo disponible.
+    // Callback puro: Firebase puede repetirlo cuando hay concurrencia.
+    if (actual != null && typeof actual !== 'number' && !(typeof actual === 'string' && /^\d+$/.test(actual))) return;
+    const siguiente = actual == null ? 1001 : Number(actual);
+    if (!Number.isSafeInteger(siguiente) || siguiente < 1001 || siguiente >= Number.MAX_SAFE_INTEGER) return;
+    return siguiente + 1;
+  }, { applyLocally: false });
+  if (!resultado.committed || !resultado.snapshot) throw new Error('No se pudo reservar un recibo único en Firebase. Revisá la conexión y los permisos del contador.');
+  const siguienteConfirmado = Number(resultado.snapshot.val());
+  if (!Number.isSafeInteger(siguienteConfirmado) || siguienteConfirmado < 1002) throw new Error('El contador de recibos devolvió un valor inválido.');
+  return String(siguienteConfirmado - 1).padStart(7, '0');
 }
 
 window.procesarPagoWhatsApp = async function() {
@@ -1436,7 +1437,8 @@ window.procesarPagoWhatsApp = async function() {
   let montoDescuento = subtotal * porcTotal;
   let totalPagar = (subtotal - montoDescuento) + envio;
 
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
+  let numeroReciboFormateado;
+  try { numeroReciboFormateado = await obtenerSiguienteRecibo(); } catch(e) { alert(e.message || 'No se pudo reservar el recibo.'); return; }
   const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
 
   let msj = '*PG DEL CAMPO*\n';
@@ -1542,7 +1544,8 @@ window.generarEImprimirRecibo = async function() {
   let montoDescuento = subtotal * porcTotal;
   let totalPagar = (subtotal - montoDescuento) + envio;
 
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
+  let numeroReciboFormateado;
+  try { numeroReciboFormateado = await obtenerSiguienteRecibo(); } catch(e) { alert(e.message || 'No se pudo reservar el recibo.'); return; }
   const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
 
   document.getElementById('rec-num').innerText = numeroReciboFormateado;
