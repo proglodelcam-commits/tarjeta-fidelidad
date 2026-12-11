@@ -648,6 +648,11 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
 .pie-pagina { text-align: center; font-size: 0.85rem; color: #555555; margin-top: 30px; }
 .pie-pagina p { margin: 5px 0; }
 </style>
+<style>
+#clubPin{position:static;pointer-events:auto;align-self:stretch;flex:0 0 76px;outline:none;border:2px solid rgba(255,255,255,.2)!important;}
+.splash-phone-wrap #clientPhone{flex:1;min-width:0;width:0;padding-left:12px;border-radius:0 12px 12px 0;}
+#clubPin:focus{border-color:#e6b84d!important;}
+</style>
 </head>
 <body>
 
@@ -691,12 +696,12 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
     </div>
     <div style="margin:10px auto 4px;max-width:340px;font-size:11.5px;line-height:1.5;color:#ffe6a6;text-align:center">
       Descuentos por monto: <b>1% en compras de más de C$600</b> · <b>2% de más de C$1,200</b> · <b>3% de más de C$1,800</b>.<br>
-      Ingresá tu WhatsApp para ver tus estrellas acumuladas y avanzar hacia tu premio.
+      Ingresá tu PIN y WhatsApp para ver tus estrellas acumuladas y avanzar hacia tu premio.
     </div>
 
     <div class="splash-input-group">
       <div class="splash-phone-wrap">
-        <span class="splash-prefix">+505</span>
+        <input type="password" id="clubPin" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off" aria-label="PIN de 3 dígitos" placeholder="PIN" class="splash-prefix" style="width:76px;min-width:76px;border:0;background:#244a38;color:#fff;text-align:center;border-radius:12px 0 0 12px;font-size:18px">
         <input type="tel" id="clientPhone" class="splash-phone-input" placeholder="Tu WhatsApp (8 dígitos)" maxlength="8" onkeypress="evaluarEnterAcceso(event)">
       </div>
       <button class="splash-btn-primary" onclick="verMisSellosYEntrar()">
@@ -708,6 +713,7 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
     <button class="splash-skip" onclick="entrarComoInvitado()">Continuar sin fidelidad →</button>
 
     <div id="clientStampResult" class="splash-result"></div>
+    <div id="pg-pin-registro"></div>
   </div>
 </div>
 
@@ -876,7 +882,7 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, child, set, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, get, child, set, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -894,50 +900,10 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 /* Ayudante expuesto para que el boton de Google Wallet (script normal) pueda
    leer las estrellas/compras REALES del cliente desde Firebase. */
-window.PG_walletData = async function(telRaw){
-  var tel = String(telRaw||'').replace(/[^0-9]/g,'');
-  var total = 0, nombre = 'Cliente PG';
-  try{
-    const snap = await get(ref(db, 'clientes/' + tel));
-    const d = snap.val();
-    if(d){ total = parseInt(d.total_compras||0)||0; if(d.nombre){ nombre = String(d.nombre).slice(0,40); } }
-  }catch(e){}
-  var N = 10;
-  try{ if(typeof configFidelidad!=='undefined' && configFidelidad && configFidelidad.comprasPorPremio){ N = parseInt(configFidelidad.comprasPorPremio)||10; } }catch(e){}
-  var estr = N>0 ? (total % N) : 0; if(estr===0 && total>0){ estr = N; }
-  return { tel: tel, nombre: nombre, compras: total, estrellas: estr };
-};
+/* El saldo y Wallet solo salen del servidor después de validar el PIN. */
+window.PG_walletData = async function(tel){ return window.PGClub.consultar(tel); };
+window.PG_walletUpdate = function(tel){ return window.PGClub.wallet(tel,'update').catch(()=>{}); };
 
-/* Refresca el saldo del pase de Google Wallet tras una compra (action=update).
-   Es "disparar y olvidar" por JSONP: no bloquea ni rompe el flujo de la compra
-   aunque la API de Wallet aun no tenga permisos. */
-window.PG_WALLET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzj7JwoWoUV87l5bI7RB6YtYhwfG49dD-m_7Ur_053rXwtWMHEp7TyhgrmzD5NGQYvq/exec';
-window.PG_walletUpdate = function(telRaw){
-  try{
-    var ep = window.PG_WALLET_ENDPOINT || '';
-    if(ep.indexOf('http')!==0) return;
-    var tel = String(telRaw||'').replace(/[^0-9]/g,'');
-    if(tel.length < 8) return;
-    window.PG_walletData(tel).then(function(info){
-      info = info || {};
-      var estrellas = parseInt(info.estrellas||0)||0;
-      var compras   = parseInt(info.compras||0)||0;
-      var cb = 'gwupd_' + Date.now() + '_' + Math.floor(Math.random()*1e6);
-      var s = document.createElement('script');
-      function clean(){ try{ delete window[cb]; }catch(_e){ window[cb]=undefined; } if(s&&s.parentNode){ s.parentNode.removeChild(s); } clearTimeout(t); }
-      var t = setTimeout(clean, 20000);
-      window[cb] = function(){ clean(); };
-      s.onerror = function(){ clean(); };
-      s.src = ep + (ep.indexOf('?')>-1?'&':'?') +
-              'action=update' +
-              '&tel='       + encodeURIComponent(info.tel || tel) +
-              '&estrellas=' + estrellas +
-              '&compras='   + compras +
-              '&callback='  + cb;
-      document.body.appendChild(s);
-    }).catch(function(){});
-  }catch(e){}
-};
 /* Autenticación anónima requerida por las reglas de la base de datos. */
 signInAnonymously(getAuth(app)).catch(function(e){ console.warn('Auth anónima falló', e); });
 
@@ -1082,12 +1048,16 @@ window.evaluarEnterAcceso = function(event) {
 
 /* ===== GUEST ENTRY ===== */
 window.entrarComoInvitado = function() {
+  window.PGClub.reset();
+  tienePremioActivo=false;clienteTotalComprasHistorial=0;clienteMontoTotalHistorial=0;
   const overlay = document.getElementById('pantalla-fidelidad-inicial');
   overlay.classList.add('leaving');
   setTimeout(() => {
     overlay.style.display = 'none';
     document.getElementById('contenedor-catalogo-principal').style.display = 'block';
     document.getElementById('cliente-tel').value = '';
+    document.getElementById('cliente-tel').readOnly=false;
+    document.getElementById('cliente-tel').style.cssText='background-color:white;cursor:text';
     document.getElementById('cliente-nombre').value = '';
     const miniPanel = document.getElementById('internalStampContent');
     miniPanel.innerHTML = `<div style="font-size:12.5px;line-height:1.4;"><p><strong>Modo:</strong> Invitado (Sin fidelidad)</p><p style="opacity:0.7;font-size:11px;">Registra tu teléfono la próxima vez para acumular estrellas.</p></div>`;
@@ -1131,28 +1101,19 @@ async function cargarCatalogoProductos() {
 window.verMisSellosYEntrar = async function() {
   const telefono = document.getElementById("clientPhone").value.trim();
   const resultadoDiv = document.getElementById("clientStampResult");
-  if (!telefono || telefono.length < 8) {
-    alert("Por favor ingresa un número de WhatsApp nicaragüense válido.");
+  if (!/^[5678]\d{7}$/.test(telefono) || !/^\d{3}$/.test(document.getElementById("clubPin").value)) {
+    alert("Ingresá tu PIN de 3 dígitos y WhatsApp válido de 8 dígitos.");
     return;
   }
   resultadoDiv.innerHTML = "<p class='client-placeholder'>Estableciendo conexión segura...</p>";
   try {
-    const snapshot = await get(child(ref(db), `clientes/${telefono}`));
-    let totalCompras = 0;
-    let nombreCliente = "Cliente Frecuente";
-    let estrellasEnRevision = 0;
-    if (snapshot.exists()) {
-      const data = snapshot.val();
-      totalCompras = parseInt(data.total_compras || 0);
-      nombreCliente = data.nombre || nombreCliente;
-      clienteTotalComprasHistorial = totalCompras;
-      clienteMontoTotalHistorial = parseFloat(data.monto_total || 0);
-      if (data.compras) {
-        estrellasEnRevision = Object.keys(data.compras).filter(function(k){
-          var x = data.compras[k]; return x && x.estrella === 'pendiente';
-        }).length;
-      }
-    }
+    const data = await window.PGClub.consultar(telefono);
+    let totalCompras = data.compras;
+    let nombreCliente = data.nombre || 'Cliente Frecuente';
+    let estrellasEnRevision = data.pendientes || 0;
+    clienteTotalComprasHistorial = totalCompras;
+    clienteMontoTotalHistorial = data.monto_total || 0;
+    const nombreSeguro = nombreCliente.replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
     const N = configFidelidad.comprasPorPremio || 10;
     let sellosActuales = totalCompras % N;
     if (sellosActuales === 0 && totalCompras > 0) {
@@ -1163,7 +1124,7 @@ window.verMisSellosYEntrar = async function() {
     }
     let resumenTexto = totalCompras === 0
       ? "¡Bienvenido a PG del Campo! Estás por iniciar tu primera tarjeta digital de estrellas."
-      : `¡Hola de nuevo, <strong>${nombreCliente}</strong>! Cuentas con <strong>${totalCompras}</strong> compras en nuestro registro histórico.`;
+      : `¡Hola de nuevo, <strong>${nombreSeguro}</strong>! Cuentas con <strong>${totalCompras}</strong> compras en nuestro registro histórico.`;
     
     let html = `<p class='client-placeholder' style='margin:15px 0 10px;'>${resumenTexto}</p>`;
     if (estrellasEnRevision > 0) {
@@ -1198,8 +1159,9 @@ window.verMisSellosYEntrar = async function() {
         html += `<p class='client-placeholder' style='margin-bottom:20px;font-weight:bold;color:#ffca28;'>Te faltan únicamente ${restantes} compras para desbloquear tu próximo descuento.</p>`;
       }
     }
-    html += `<button class="splash-btn-enter" onclick="desbloquearTiendaCatalogo('${telefono}', '${nombreCliente}', ${sellosActuales})">Acceder al Catálogo de Compra</button>`;
+    html += `<button class="splash-btn-enter">Acceder al Catálogo de Compra</button>`;
     resultadoDiv.innerHTML = html;
+    resultadoDiv.querySelector(".splash-btn-enter").addEventListener("click",()=>desbloquearTiendaCatalogo(telefono,nombreCliente,sellosActuales));
     /* Asegura que el botón verde quede a la vista en pantallas pequeñas */
     const btnEntrar = resultadoDiv.querySelector('.splash-btn-enter');
     if (btnEntrar) {
@@ -1212,17 +1174,21 @@ window.verMisSellosYEntrar = async function() {
     }
   } catch (err) {
     console.error(err);
-    resultadoDiv.innerHTML = "<p class='client-placeholder' style='color:#ff8a80;'>Error al enlazar la base de datos de fidelidad.</p>";
+    resultadoDiv.replaceChildren();
+    const aviso=document.createElement("p");aviso.className="client-placeholder";aviso.style.color="#ff8a80";aviso.textContent=err.message||"No se pudo validar el acceso.";resultadoDiv.append(aviso);
   }
 };
 
 window.desbloquearTiendaCatalogo = function(telefono, nombre, sellos) {
+  if(!window.PGClub.autorizado(telefono)) return alert("Consultá primero con tu PIN y WhatsApp.");
   const overlay = document.getElementById('pantalla-fidelidad-inicial');
   overlay.classList.add('leaving');
   setTimeout(() => {
     overlay.style.display = 'none';
     document.getElementById('contenedor-catalogo-principal').style.display = 'block';
     document.getElementById('cliente-tel').value = telefono;
+    document.getElementById('cliente-tel').readOnly=true;
+    document.getElementById('cliente-tel').style.cssText='background-color:#eef0ee;cursor:not-allowed';
     document.getElementById('cliente-nombre').value = nombre === 'Cliente Frecuente' ? '' : nombre;
     const miniPanel = document.getElementById('internalStampContent');
     miniPanel.innerHTML = `
@@ -1389,7 +1355,7 @@ async function registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, dat
   }
 
   try {
-    await update(ref(db), u);
+    await window.PGClub.pedido({tel,nombre,u,recibo:numeroReciboFormateado});
     // Mantener sincronizados los totales de esta sesion
     /* monto_total y total_compras solo cambian cuando el negocio confirma el pago. */
     // Refrescar el saldo del pase de Google Wallet (si el cliente ya lo guardo)
@@ -1402,18 +1368,7 @@ async function registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, dat
 }
 
 async function obtenerSiguienteRecibo() {
-  const resultado = await runTransaction(ref(db, 'meta/contador_recibo'), actual => {
-    // El valor guardado representa el siguiente recibo disponible.
-    // Callback puro: Firebase puede repetirlo cuando hay concurrencia.
-    if (actual != null && typeof actual !== 'number' && !(typeof actual === 'string' && /^\d+$/.test(actual))) return;
-    const siguiente = actual == null ? 1001 : Number(actual);
-    if (!Number.isSafeInteger(siguiente) || siguiente < 1001 || siguiente >= Number.MAX_SAFE_INTEGER) return;
-    return siguiente + 1;
-  }, { applyLocally: false });
-  if (!resultado.committed || !resultado.snapshot) throw new Error('No se pudo reservar un recibo único en Firebase. Revisá la conexión y los permisos del contador.');
-  const siguienteConfirmado = Number(resultado.snapshot.val());
-  if (!Number.isSafeInteger(siguienteConfirmado) || siguienteConfirmado < 1002) throw new Error('El contador de recibos devolvió un valor inválido.');
-  return String(siguienteConfirmado - 1).padStart(7, '0');
+  return (await window.PGClub.request('/club/recibo',{})).recibo;
 }
 
 window.procesarPagoWhatsApp = async function() {
@@ -1437,8 +1392,7 @@ window.procesarPagoWhatsApp = async function() {
   let montoDescuento = subtotal * porcTotal;
   let totalPagar = (subtotal - montoDescuento) + envio;
 
-  let numeroReciboFormateado;
-  try { numeroReciboFormateado = await obtenerSiguienteRecibo(); } catch(e) { alert(e.message || 'No se pudo reservar el recibo.'); return; }
+  const numeroReciboFormateado = await obtenerSiguienteRecibo();
   const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
 
   let msj = '*PG DEL CAMPO*\n';
@@ -1544,8 +1498,7 @@ window.generarEImprimirRecibo = async function() {
   let montoDescuento = subtotal * porcTotal;
   let totalPagar = (subtotal - montoDescuento) + envio;
 
-  let numeroReciboFormateado;
-  try { numeroReciboFormateado = await obtenerSiguienteRecibo(); } catch(e) { alert(e.message || 'No se pudo reservar el recibo.'); return; }
+  const numeroReciboFormateado = await obtenerSiguienteRecibo();
   const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
 
   document.getElementById('rec-num').innerText = numeroReciboFormateado;
@@ -1641,76 +1594,7 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px))}
   <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="#fff" stroke-width="1.6"/><path d="M3 10h18" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14" r="1.4" fill="#c8963e"/></svg>
   Agregar a Google Wallet
 </button>
-<script>
-(function(){
-  /* === CONFIG: pega aqui la URL /exec de tu Apps Script de Wallet === */
-  var WALLET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzj7JwoWoUV87l5bI7RB6YtYhwfG49dD-m_7Ur_053rXwtWMHEp7TyhgrmzD5NGQYvq/exec';
-  var btn = document.getElementById('gw-btn');
-  if(!btn) return;
-  function enc(s){ return encodeURIComponent(String(s||'')); }
-  btn.addEventListener('click', function(){
-    if(WALLET_ENDPOINT.indexOf('http')!==0){
-      alert('Falta configurar la URL del servicio de Google Wallet.');
-      return;
-    }
-    function val(id){ var el=document.getElementById(id); return el?String(el.value||'').trim():''; }
-    var tel = (val('cliente-tel') || val('clientPhone')).replace(/[^0-9]/g,'');
-    if(!tel){ tel = (prompt('Ingresa tu numero de WhatsApp para tu tarjeta:')||'').replace(/[^0-9]/g,''); }
-    if(tel.length < 8){ alert('Ingresa un numero de WhatsApp valido (8 digitos).'); return; }
-    /* Abrimos la pestana AHORA (gesto del usuario) para evitar bloqueo de pop-ups */
-    var win = window.open('', '_blank');
-    btn.disabled = true;
-    /* Buscamos las estrellas/compras REALES del cliente en Firebase. */
-    var dataP = (typeof window.PG_walletData === 'function')
-      ? window.PG_walletData(tel)
-      : Promise.resolve({ tel: tel, nombre: (val('cliente-nombre')||'Cliente PG'), compras: 0, estrellas: 0 });
-    dataP.then(function(info){
-      info = info || {};
-      var nombre = info.nombre || val('cliente-nombre') || 'Cliente PG';
-      var estrellas = parseInt(info.estrellas || 0) || 0;
-      var compras = parseInt(info.compras || 0) || 0;
-      var u = WALLET_ENDPOINT + (WALLET_ENDPOINT.indexOf('?')>-1?'&':'?') +
-              'action=wallet' +
-              '&tel='       + enc(info.tel || tel) +
-              '&nombre='    + enc(nombre) +
-              '&estrellas=' + estrellas +
-              '&compras='   + compras;
-      /* JSONP: Apps Script no envia cabeceras CORS. */
-      var cb = 'gwcb_' + Date.now() + '_' + Math.floor(Math.random()*1e6);
-      var s = document.createElement('script');
-      var done = false;
-      function gwCleanup(){
-        try{ delete window[cb]; }catch(_e){ window[cb] = undefined; }
-        if(s && s.parentNode){ s.parentNode.removeChild(s); }
-        clearTimeout(timer);
-        btn.disabled = false;
-      }
-      function gwFail(){
-        if(done){ return; } done = true; gwCleanup();
-        if(win){ win.close(); }
-        alert('Error de conexion con el servicio de Google Wallet. Intenta de nuevo.');
-      }
-      var timer = setTimeout(gwFail, 25000);
-      window[cb] = function(d){
-        if(done){ return; } done = true; gwCleanup();
-        if(d && d.ok && d.jwt){
-          var saveUrl = 'https://pay.google.com/gp/v/save/' + d.jwt;
-          if(win){ win.location.href = saveUrl; } else { window.open(saveUrl, '_blank'); }
-        } else {
-          if(win){ win.close(); }
-          alert('No se pudo generar tu tarjeta: ' + ((d && d.error) || 'error desconocido'));
-        }
-      };
-      s.onerror = gwFail;
-      s.src = u + '&callback=' + cb;
-      document.body.appendChild(s);
-    }).catch(function(){
-      if(win){ win.close(); }
-      btn.disabled = false;
-      alert('Error de conexion con el servicio de Google Wallet. Intenta de nuevo.');
-    });
-  });
-})();
-</script>
+<script type="module" src="pg-club-acceso.js"></script>
+<script type="module" src="pg-pin-registro.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+const API='https://pg-del-campo-agente.onrender.com';
+let confirmedPhone='',lastPin='';
+const phone=document.getElementById('clientPhone'),pin=document.getElementById('clubPin');
+async function request(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(35000)});const d=await r.json();if(!r.ok)throw Error(d.error||'No se pudo completar la operación.');return d;}
+function credentials(tel){tel=String(tel||phone.value).trim();const p=pin.value;if(!/^[5678]\d{7}$/.test(tel)||!/^\d{3}$/.test(p))throw Error('Ingresá tu PIN de 3 dígitos y WhatsApp de 8 dígitos.');return {tel,pin:p};}
+function reset(){confirmedPhone='';lastPin='';const r=document.getElementById('clientStampResult');if(r)r.replaceChildren();}
+for(const input of [phone,pin])input.addEventListener('input',reset);
+pin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();window.verMisSellosYEntrar();}});
+window.PGClub={reset,request,autorizado:tel=>tel===confirmedPhone&&pin.value===lastPin,consultar:async tel=>{reset();const c=credentials(tel);const d=await request('/club/consultar',c);if(phone.value.trim()!==c.tel||pin.value!==c.pin)throw Error('Los datos cambiaron. Consultá nuevamente.');confirmedPhone=c.tel;lastPin=c.pin;return d;},wallet:async(tel,action='wallet')=>request('/club/wallet',{...credentials(tel),action}),pedido:async data=>{const registered=data.tel===confirmedPhone&&pin.value===lastPin;return request('/club/pedido',{...data,pin:registered?lastPin:'',invitado:!registered});}};
+const button=document.getElementById('gw-btn');
+button.addEventListener('click',async()=>{let popup;try{const tel=phone.value.trim();credentials(tel);popup=window.open('about:blank','_blank');if(popup)popup.opener=null;button.disabled=true;const d=await window.PGClub.wallet(tel);if(typeof d.jwt!=='string'||!/^[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+\.[-A-Za-z0-9_]+$/.test(d.jwt))throw Error('El pase recibido no es válido.');const url='https://pay.google.com/gp/v/save/'+d.jwt;if(popup)popup.location.href=url;else window.location.assign(url);}catch(e){if(popup)popup.close();alert(e.message||'No se pudo generar el pase.');}finally{button.disabled=false;}});
