@@ -1,0 +1,3 @@
+const host=document.getElementById('pg-cuenta'),note=document.getElementById('pg-account-status');
+const timer=setTimeout(()=>{note.textContent='Las casillas ya están visibles, pero la conexión al acceso seguro tarda en cargar. Revisá tu conexión y si el navegador bloquea Firebase.';},20000);
+import('./pg-club-acceso.js?v=171').then(()=>{clearTimeout(timer);}).catch(()=>{clearTimeout(timer);for(const b of host.querySelectorAll('button'))b.disabled=true;note.textContent='No se pudo conectar el acceso seguro. Publicá pg-cuenta-loader.js, pg-club-acceso.js y pg-config.js junto al index.html; comprobá que Firebase no esté bloqueado. No se enviaron tus datos.';});
