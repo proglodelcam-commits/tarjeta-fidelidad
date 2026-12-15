@@ -1,720 +1,904 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Club PG del Campo | Clientes Frecuentes</title>
 
-<!-- PWA / App Install -->
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1b382b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Club PG">
-<meta name="application-name" content="Club PG">
-<meta name="description" content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios en cada compra.">
-<meta name="msapplication-TileColor" content="#1b382b">
-<meta name="msapplication-navbutton-color" content="#1b382b">
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#1b382b" name="theme-color"/><link href="./manifest.webmanifest" rel="manifest"/><link href="./favicon-32x32.png" rel="icon"/><title>PG del Campo · Tienda y Club</title><meta content="Productos naturales de Nicaragua. Compra en Kyte y consulta tu tarjeta de fidelidad PG del Campo." name="description"/><style>
+:root{
+  --primary-color:#2E7D32;--primary-light:#4CAF50;--primary-dark:#1B5E20;
+  --secondary-color:#FF9800;--light-color:#F5F5F5;--dark-color:#333333;
+  --gray-color:#757575;--white:#FFFFFF;
+  --shadow:0 2px 10px rgba(0,0,0,0.08);--border-radius:12px;
+  --primary:#1b382b;--accent:#c8963e;--leaf:#8eb057;
+  --bg-cream:#f4f4f6;--bg-warm:#fdfbf7;--bg-white:#ffffff;
+  --text-dark:#2c2c2c;--text-muted:#6b7c68;
+  --border-color:#e2e8e0;--radius-lg:16px;--radius-md:12px;
+  --transition:all 0.25s ease
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans','Roboto',sans-serif;line-height:1.6;color:var(--dark-color);background:#f9f9f9;height:100%;overflow-x:hidden;position:relative;padding-bottom:70px}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;font-weight:600;color:var(--primary-dark)}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
 
-<!-- App Icons -->
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+/* Marquee */
+.marquee-container{width:100%;background-color:var(--primary-dark);overflow:hidden;white-space:nowrap;padding:3px 0;display:flex;align-items:center}
+.marquee-track{display:flex;width:max-content;animation:scroll-left 12s linear infinite}
+.marquee-text{font-size:11px;font-weight:500;color:#fff;padding-right:50px;font-family:'Plus Jakarta Sans',sans-serif}
+@keyframes scroll-left{0%{transform:translateX(0%)}100%{transform:translateX(-50%)}}
 
-<!-- Open Graph / Social -->
-<meta property="og:title" content="Club PG del Campo - Clientes Frecuentes">
-<meta property="og:description" content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="android-chrome-512x512.png">
+/* Header */
+header{background-color:var(--white);box-shadow:var(--shadow);position:sticky;top:0;z-index:1000;padding:12px 0}
+.header-container{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{background-color:var(--primary-color);color:var(--white);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-text{display:flex;flex-direction:column}
+.logo-text h1{font-size:18px;color:var(--primary-color);line-height:1.2}
+.logo-text span{font-size:11px;color:var(--secondary-color);font-weight:600;letter-spacing:0.3px}
+.header-actions{display:flex;align-items:center;gap:16px}
+.cart-icon{position:relative;cursor:pointer;padding:4px}
+.cart-icon i{font-size:22px;color:var(--primary-color)}
+.cart-count{position:absolute;top:-4px;right:-6px;background-color:var(--secondary-color);color:var(--white);font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
 
-<link href="vendor/fonts/fonts.css" rel="stylesheet">
-<style>
-:root {
-  --primary: #1b382b;
-  --primary-dark: #10241c;
-  --accent: #c8963e;
-  --leaf: #8eb057;
-  --bg-cream: #f4f4f6;
-  --bg-warm: #fdfbf7;
-  --bg-white: #ffffff;
-  --text-dark: #2c2c2c;
-  --text-muted: #6b7c68;
-  --border-color: #e2e8f0;
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --shadow: 0 4px 20px rgba(27, 56, 43, 0.08);
-  --transition: all 0.25s ease;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 1.5; padding-bottom: 60px; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+/* Bottom Nav */
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background-color:var(--white);box-shadow:0 -2px 10px rgba(0,0,0,0.08);z-index:1000;display:flex;justify-content:space-around;padding:8px 0}
+.nav-item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--gray-color);font-size:11px;font-weight:500;flex:1}
+.nav-item i{font-size:19px;margin-bottom:2px}
+.nav-item.active{color:var(--primary-color);font-weight:700}
 
-/* ===== PANTALLA HERO INTERACTIVA ===== */
-.splash-overlay {
-  position: fixed; inset: 0; z-index: 9999;
-  display: flex; flex-direction: column;
-  justify-content: flex-start; align-items: center;
-  min-height: 100vh; min-height: 100dvh;
-  padding: 20px 12px;
-  background: linear-gradient(160deg, #0d1f17 0%, #1b382b 35%, #2a5a42 65%, #1b4d3e 100%);
-  overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
-}
+/* Sections */
+.section{padding:16px 0;display:none}
+.section.active{display:block;animation:fadeIn 0.25s ease-in-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-size:20px;margin-bottom:16px;position:relative;padding-bottom:8px}
+.section-title:after{content:"";display:block;width:48px;height:4px;background-color:var(--secondary-color);position:absolute;bottom:0;left:0;border-radius:2px}
 
-/* animated background particles */
-.splash-particles {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
-.splash-particles .dot {
-  position: absolute; border-radius: 50%; background: rgba(200,150,62,0.18);
-  animation: float-up linear infinite;
-}
-@keyframes float-up {
-  0%   { transform: translateY(0) scale(1); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
-}
+/* Botón CTA Tienda Kyte */
+.kyte-cta{margin:-4px 0 18px}
+.kyte-cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e7c067 0%,#c8963e 55%,#a9781f 100%);color:#fff;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(168,120,31,0.35);transition:all .25s ease;letter-spacing:.2px}
+.kyte-cta-btn:hover,.kyte-cta-btn:active{transform:translateY(-1px);box-shadow:0 7px 20px rgba(168,120,31,0.45);filter:brightness(1.04)}
+.kyte-cta-ico{font-size:15px;line-height:1}
+.kyte-cta-txt{font-size:12.5px;color:var(--text-muted);margin-top:8px;max-width:520px}
+/* Enlace "Ver en Kyte" dentro de cada tarjeta */
+.product-kyte{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;transition:color .2s ease}
+.product-kyte:hover{color:#a9781f;text-decoration:underline}
+.product-image-link{display:block;width:100%;height:100%}
 
-/* diagonal decorative lines */
-.splash-lines {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent,
-      transparent 80px,
-      rgba(200,150,62,0.04) 80px,
-      rgba(200,150,62,0.04) 81px
-    );
-}
+/* Hero */
+.hero{background:linear-gradient(rgba(46,125,50,0.9),rgba(46,125,50,0.82));color:var(--white);padding:36px 0;text-align:center;margin-bottom:20px;border-radius:0 0 20px 20px}
+.hero h2{font-size:22px;margin-bottom:8px;color:var(--white)}
+.hero p{font-size:14px;margin-bottom:18px;opacity:0.95}
+.btn-hero{display:inline-block;background-color:var(--secondary-color);color:var(--white);padding:12px 24px;border-radius:var(--border-radius);text-decoration:none;font-weight:600;border:none;cursor:pointer;transition:all 0.3s;font-size:15px;width:100%;text-align:center}
+.btn-hero:hover,.btn-hero:active{background-color:#F57C00;transform:translateY(-1px)}
 
-/* corner leaf emblems */
-.splash-leaf-tl, .splash-leaf-br {
-  position: absolute; font-size: clamp(80px, 15vw, 200px);
-  color: rgba(142,176,87,0.08); pointer-events: none;
-  animation: leaf-breathe 6s ease-in-out infinite alternate;
-}
-.splash-leaf-tl { top: -10px; left: -10px; }
-.splash-leaf-br { bottom: -10px; right: -10px; animation-delay: 3s; }
-@keyframes leaf-breathe {
-  0%   { transform: scale(1) rotate(0deg); opacity: 0.06; }
-  100% { transform: scale(1.12) rotate(5deg); opacity: 0.12; }
-}
+/* Products Grid */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-bottom:24px}
+@media(min-width:600px){.products-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}}
+.product-card{background:var(--bg-white);border-radius:var(--radius-lg);border:1px solid rgba(27,56,43,0.08);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,56,43,0.1)}
+.product-image-container{width:100%;aspect-ratio:4/3;background-color:#f8faf8;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--border-color)}
+.product-image{width:100%;height:100%;object-fit:contain;padding:6px}
+.product-image-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--leaf);background-color:#eef0ee}
+.product-info{padding:10px;display:flex;flex-direction:column;flex-grow:1}
+.product-name{font-size:0.85rem;font-weight:700;margin-bottom:4px;color:var(--text-dark);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-price{font-size:0.98rem;font-weight:800;color:var(--primary);margin-top:auto;margin-bottom:8px}
+.btn-add{background-color:var(--primary);color:#fff;border:none;padding:8px;border-radius:var(--radius-md);font-weight:700;cursor:pointer;width:100%;transition:var(--transition);display:flex;justify-content:center;align-items:center;gap:4px;font-size:11.5px}
+.btn-add:hover{background-color:var(--primary-dark)}
+.btn-add:disabled{background-color:#cbd5e1;cursor:not-allowed}
 
-/* content card */
-.splash-card {
-  position: relative; z-index: 2;
-  width: 94%; max-width: 520px;
-  margin: auto;
-  background: rgba(255,255,255,0.06);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 28px;
-  padding: clamp(24px, 5vw, 44px);
-  text-align: center;
-  animation: card-enter 0.8s cubic-bezier(0.16,1,0.3,1) both;
-  box-shadow:
-    0 0 80px rgba(200,150,62,0.08),
-    0 24px 48px rgba(0,0,0,0.25);
-}
-@keyframes card-enter {
-  0%   { opacity: 0; transform: translateY(40px) scale(0.92); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
+/* Cart Panel */
+.cart-panel{background:var(--bg-white);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(27,56,43,0.08);margin-bottom:20px}
+.panel-section-title{font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:12px;border-bottom:2px solid var(--bg-cream);padding-bottom:6px;display:flex;align-items:center;gap:8px}
+.cart-items-container{margin-bottom:15px;max-height:260px;overflow-y:auto}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:12.5px}
+.cart-item-details h4{font-weight:700;color:var(--text-dark);font-size:13px}
+.cart-item-details p{color:var(--text-muted);font-size:11px}
+.cart-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.btn-remove{background:none;border:none;color:#dc3545;font-size:11px;font-weight:600;cursor:pointer;padding:2px 4px}
+.cart-empty{text-align:center;color:var(--text-muted);padding:20px 0;font-size:13px}
 
-.splash-logo {
-  width: clamp(90px, 22vw, 140px);
-  height: auto;
-  filter: drop-shadow(0 4px 14px rgba(0,0,0,0.4));
-  animation: logo-glow 3s ease-in-out infinite alternate;
-  margin-bottom: 8px;
-}
-@keyframes logo-glow {
-  0%   { filter: drop-shadow(0 4px 14px rgba(0,0,0,0.4)) brightness(1); }
-  100% { filter: drop-shadow(0 4px 22px rgba(200,150,62,0.35)) brightness(1.08); }
-}
+/* Stamps / Loyalty */
+.stamp{background:linear-gradient(135deg,var(--primary-dark),#28523f);color:#fff;border-radius:12px;padding:13px;margin-bottom:13px}
+.stamp h3{margin:0 0 5px;color:var(--accent);font-size:12px}
+.sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.sd{aspect-ratio:1;border-radius:50%;border:1px dashed #ffffff77;display:grid;place-items:center;font-size:12px}
+.sd.on{background:#fff;color:#333}
 
-.splash-brand {
-  font-family: 'Fraunces', serif;
-  font-weight: 800;
-  font-size: clamp(22px, 5vw, 32px);
-  color: #fff;
-  letter-spacing: 0.02em;
-  margin-bottom: 4px;
-}
-.splash-tagline {
-  font-size: clamp(11px, 2.5vw, 14px);
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 22px;
-  line-height: 1.5;
-}
+/* Form Groups */
+.form-group{margin-bottom:10px}
+.form-group label{display:block;font-size:11px;font-weight:600;margin-bottom:3px;color:var(--text-dark)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px;border:1px solid var(--border-color);border-radius:var(--radius-md);font-size:12.5px;outline:none;font-family:inherit}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary)}
+.form-group textarea{resize:vertical}
 
-/* benefit pills */
-.splash-benefits {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-.splash-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 30px;
-  padding: 6px 14px;
-  font-size: clamp(10px, 2.2vw, 12.5px);
-  color: rgba(255,255,255,0.9);
-  font-weight: 600;
-  backdrop-filter: blur(6px);
-  transition: var(--transition);
-  cursor: default;
-}
-.splash-pill:hover { background: rgba(200,150,62,0.2); border-color: rgba(200,150,62,0.35); }
-.splash-pill .pill-icon { font-size: 14px; }
+/* Totals */
+.totals-line{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+.totals-line.total{font-size:15px;font-weight:800;color:var(--primary);border-top:2px dashed var(--border-color);padding-top:8px;margin-top:8px}
+.discount-label{color:#28a745;font-weight:600}
 
-/* input group */
-.splash-input-group {
-  display: flex; flex-direction: column; gap: 12px;
-  margin-bottom: 14px;
-}
-.splash-phone-wrap {
-  position: relative;
-  display: flex; align-items: center;
-}
-.splash-prefix {
-  position: absolute; left: 14px;
-  font-size: 14px; font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  pointer-events: none;
-}
-.splash-phone-input {
-  width: 100%;
-  padding: 15px 16px 15px 54px;
-  border: 2px solid rgba(255,255,255,0.2);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  outline: none;
-  transition: var(--transition);
-}
-.splash-phone-input::placeholder { color: rgba(255,255,255,0.35); font-weight: 500; letter-spacing: 0; font-size: 14px; }
-.splash-phone-input:focus { border-color: var(--accent); background: rgba(255,255,255,0.12); box-shadow: 0 0 0 4px rgba(200,150,62,0.15); }
+/* Notices */
+.notice{margin-top:10px;padding:9px;border-radius:8px;font-size:10px}
+.campo-ayuda{display:block;margin-top:5px;font-size:10.5px;line-height:1.35;color:#6b7280}
+.notice-antes-del-boton{margin-top:10px;padding:7px 9px;border-radius:8px;font-size:10px;line-height:1.35;background:#f1f5f9;border:1px dashed #cbd5e1;color:#475569}
+.credit{background:#fff7df;border:1px solid #efd48d;color:#6d520c}
+.cash{background:#e8f6ed;border:1px solid #b9dfc6;color:#176437}
 
-.splash-btn-primary {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #c8963e 0%, #e6b84d 100%);
-  color: #10241c;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: var(--transition);
-  box-shadow: 0 6px 20px rgba(200,150,62,0.3);
-  display: flex; justify-content: center; align-items: center; gap: 8px;
-  position: relative;
-  overflow: hidden;
-}
-.splash-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,150,62,0.4); }
-.splash-btn-primary:active { transform: translateY(0); }
-.splash-btn-primary .btn-shine {
-  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  animation: shine-slide 3s ease-in-out infinite;
-}
-@keyframes shine-slide {
-  0%,100% { left: -100%; }
-  50%     { left: 150%; }
-}
+/* Action Buttons */
+.btn-action{width:100%;padding:12px;border:none;border-radius:var(--radius-md);font-weight:700;font-size:13.5px;cursor:pointer;transition:var(--transition);display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;text-decoration:none}
+.btn-whatsapp{background-color:#25d366;color:white}
+.btn-whatsapp:hover{background-color:#1ebd58}
+.btn-whatsapp:disabled,.btn-recibo:disabled{background-color:#cbd5e1;color:#94a3b8;cursor:not-allowed}
+.btn-recibo{background-color:var(--primary);color:white}
+.btn-recibo:hover{background-color:var(--primary-dark)}
+/* (estilos btn-lafise-direct eliminados — ya no se usa enlace profundo) */
 
-/* skip / guest link */
-.splash-skip {
-  margin-top: 10px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.45);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s;
-  background: none; border: none;
-}
-.splash-skip:hover { color: rgba(255,255,255,0.75); }
+/* LAFISE ACH Card */
+.lafise-ach-card{background-color:#f8faf8;border:1px solid #1B5E20;border-radius:12px;padding:14px;margin:12px 0;font-family:'Plus Jakarta Sans',sans-serif}
+.ach-header{display:flex;align-items:center;gap:8px;color:#1B5E20;font-weight:700;font-size:13.5px;border-bottom:1px dashed #c8963e;padding-bottom:6px;margin-bottom:10px}
+.ach-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px}
+.ach-label{color:#555}
+.ach-value{color:#2c2c2c;font-weight:600}
+.ach-value.highlight{color:#1B5E20;font-size:14px}
+.ach-copy-group{display:flex;align-items:center;gap:8px}
+.btn-copy-alias{background:#1B5E20;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:background 0.2s ease}
+.btn-copy-alias:hover{background:#2E7D32}
+.ach-footer-note{margin-top:8px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:10.5px;color:#6b7c68}
+.qr-payment{text-align:center;margin-top:14px;font-size:11px}
+.qr-payment img{margin:6px 0;border:1px solid var(--border-color);border-radius:8px;padding:4px}
+.qr-payment a{color:#005691;font-weight:bold;text-decoration:none;display:block}
 
-/* result area (stamps) */
-.splash-result {
-  margin-top: 16px;
-  text-align: center;
+/* About / Contact */
+.about-card,.contact-card{background-color:var(--white);border-radius:var(--border-radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.about-card h3,.contact-card h3{margin-bottom:12px;color:var(--primary-color)}
+.about-card p,.contact-card p{margin-bottom:12px;line-height:1.5;font-size:13.5px}
+.contact-info{list-style:none}
+.contact-info li{display:flex;align-items:flex-start;margin-bottom:14px;font-size:13px}
+.contact-info i{color:var(--primary-color);margin-right:12px;font-size:16px;margin-top:3px}
+
+/* Footer */
+footer{background-color:var(--primary-dark);color:var(--white);padding:24px 0 40px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-logo i{font-size:20px}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.footer-column h3{color:var(--white);margin-bottom:8px;font-size:14px}
+.footer-column ul{list-style:none}
+.footer-column li{margin-bottom:6px}
+.footer-column a{color:#ddd;text-decoration:none;font-size:12.5px}
+.social-icons{display:flex;gap:16px;margin-top:16px;justify-content:center}
+.social-icons a{color:var(--white);font-size:18px;display:inline-block;padding:6px}
+.copyright{text-align:center;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;color:#ccc;margin-top:16px}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;justify-content:center;align-items:center;padding:15px}
+.modal-content{background:white;padding:20px;border-radius:var(--radius-lg);max-width:420px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--border-color);padding-bottom:6px}
+.btn-close-modal{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted)}
+
+/* Chatbot */
+#chatbot-launcher{position:fixed;bottom:130px;right:24px;width:62px;height:62px;
+  background:linear-gradient(145deg,#2E7D32 0%,#1B5E20 100%);
+  color:white;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2),0 0 22px rgba(66,165,245,0.28);
+  cursor:pointer;z-index:1050;
+  transition:transform .3s ease,box-shadow .3s ease;
+  border:2.5px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(4px);
+  animation:launcherPulse 3s ease-in-out infinite;
 }
-.splash-result .client-placeholder {
-  color: rgba(255,255,255,0.75); font-size: 13px; line-height: 1.5;
+#chatbot-launcher:hover{transform:scale(1.12);box-shadow:0 6px 22px rgba(0,0,0,0.28),0 0 32px rgba(66,165,245,0.45)}
+#chatbot-launcher:active{transform:scale(1.02)}
+#chatbot-launcher svg{width:36px;height:36px;filter:drop-shadow(0 1px 4px rgba(0,0,0,0.3))}
+@keyframes launcherPulse{
+  0%,100%{box-shadow:0 4px 15px rgba(0,0,0,0.2),0 0 22px rgba(66,165,245,0.28)}
+  50%{box-shadow:0 4px 15px rgba(0,0,0,0.2),0 0 36px rgba(66,165,245,0.5)}
+}
+#chatbot-window{position:fixed;bottom:200px;right:24px;width:340px;max-width:calc(100vw - 48px);height:440px;background:#ffffff;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,0.18);border:1px solid var(--border-color);display:none;flex-direction:column;z-index:1050;overflow:hidden;animation:popUpBot 0.3s ease}
+@keyframes popUpBot{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+#header-bot{display:flex;align-items:center;justify-content:space-between;background:var(--primary-color);color:white;padding:12px 16px}
+.bot-title-area{display:flex;align-items:center;gap:10px}
+#header-bot h3{margin:0;color:white;font-size:15px;display:flex;align-items:center;gap:6px}
+#header-bot span{font-size:10px;color:var(--primary-dark);background:#e2f0d9;padding:2px 6px;border-radius:10px;font-weight:bold}
+.btn-close-bot{background:none;border:none;color:white;font-size:18px;cursor:pointer;opacity:0.8}
+.btn-close-bot:hover{opacity:1}
+#historial{flex:1;overflow-y:auto;padding:12px;background:#fafafa;display:flex;flex-direction:column;gap:8px}
+.mensaje{padding:8px 12px;border-radius:12px;max-width:85%;font-size:13px;line-height:1.4;word-wrap:break-word;white-space:pre-line}
+.usuario{background-color:var(--primary-color);color:white;align-self:flex-end;border-bottom-right-radius:2px}
+.ia{background-color:#eaefe9;color:#233e20;align-self:flex-start;border-bottom-left-radius:2px;border:1px solid #d3ded2}
+#input-area{display:flex;gap:6px;padding:10px;background:#ffffff;border-top:1px solid var(--border-color)}
+#texto{flex-grow:1;padding:8px 12px;border:1px solid #ccc;border-radius:8px;font-size:13px;outline:none}
+#texto:focus{border-color:var(--primary-color)}
+#btn-enviar{background-color:var(--primary-color);color:white;border:none;padding:0 14px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
+#btn-enviar:disabled{background-color:#a0a0a0;cursor:not-allowed}
+
+/* Install Banner */
+.install-banner{position:fixed;bottom:60px;left:0;width:100%;background-color:var(--primary-color);color:white;padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 -2px 10px rgba(0,0,0,0.15);z-index:999}
+.install-banner p{font-size:13px;flex-grow:1}
+.install-banner button{background-color:var(--white);color:var(--primary-color);border:none;padding:6px 14px;border-radius:20px;font-weight:600;font-size:12px;margin-left:10px}
+
+/* ===== Banner Carrusel ===== */
+.carrusel-wrap{position:relative;width:100%;max-width:100%;overflow:hidden;border-radius:0 0 16px 16px;margin-bottom:18px;background:#000}
+.carrusel-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform}
+.carrusel-slide{min-width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.carrusel-slide img{width:100%;height:auto;display:block;object-fit:cover;max-height:220px}
+.carrusel-slide iframe{width:100%;height:220px;border:none}
+.carrusel-slide .slide-overlay{position:absolute;bottom:0;left:0;right:0;padding:12px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.carrusel-slide .slide-overlay h3{font-size:13.5px;font-weight:700;margin-bottom:2px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.carrusel-slide .slide-overlay p{font-size:11px;opacity:.88;line-height:1.3}
+.carrusel-dots{display:flex;justify-content:center;gap:6px;padding:8px 0;background:#1b382b}
+.carrusel-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;padding:0;transition:all .25s}
+.carrusel-dot.active{background:#c8963e;transform:scale(1.25)}
+.carrusel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(27,56,43,.65);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;z-index:5;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.carrusel-btn:hover{background:rgba(27,56,43,.88)}
+.carrusel-btn.prev{left:6px}
+.carrusel-btn.next{right:6px}
+.carrusel-empty{text-align:center;color:var(--text-muted);padding:24px 16px;font-size:12.5px;background:var(--bg-cream);border-radius:0 0 16px 16px;margin-bottom:18px}
+
+/* Print */
+@page{size:80mm auto;margin:0}
+@media print{
+  body *{visibility:hidden!important}
+  #receipt-modal,#receipt-modal *{visibility:visible!important}
+  #receipt-modal{position:absolute!important;left:0!important;top:0!important;width:80mm!important;padding:0!important;margin:0!important;background:none!important}
+  .modal-content{width:80mm!important;max-width:80mm!important;padding:4mm!important;border:none!important;box-shadow:none!important;margin:0!important;border-radius:0!important}
+  .no-print{display:none!important}
 }
 
-.stamp-grid-10 {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 18px 0;
-  padding: 5px 0;
-}
-.stamp-slot-10 {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  border: 2px dashed rgba(255,255,255,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  position: relative;
-  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
-}
-.stamp-slot-10.active {
-  background: var(--accent);
-  border-style: solid;
-  border-color: var(--accent);
-  transform: scale(1.1);
-  box-shadow: 0 4px 14px rgba(200,150,62,0.5);
-  color: #10241c;
-}
-.stamp-number-10 {
-  font-size: 10px;
-  position: absolute;
-  bottom: -17px;
-  opacity: 0.6;
-  color: rgba(255,255,255,0.6);
-  font-weight: 600;
-}
-.stamp-slot-10.active .stamp-number-10 { color: var(--accent); opacity: 0.8; }
-
-.reward-banner-10 {
-  background: linear-gradient(135deg, #fff3cd 0%, #ffe082 100%);
-  color: #856404;
-  padding: 14px;
-  border-radius: 14px;
-  text-align: center;
-  font-weight: bold;
-  margin: 14px 0;
-  font-size: 13px;
-  border: 1px solid #ffeeba;
-  line-height: 1.5;
-  animation: reward-pulse 2s ease-in-out infinite;
-}
-@keyframes reward-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,62,0.3); }
-  50%      { box-shadow: 0 0 0 8px rgba(200,150,62,0); }
-}
-
-.splash-btn-enter {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #28a745 0%, #34d058 100%);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: var(--transition);
-  box-shadow: 0 6px 20px rgba(40,167,69,0.35);
-  margin-top: 6px;
-}
-.splash-btn-enter:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(40,167,69,0.45); }
-.splash-btn-enter.cta-flash { animation: cta-flash-anim 1.1s ease-in-out 2; }
-@keyframes cta-flash-anim {
-  0%, 100% { box-shadow: 0 6px 20px rgba(40,167,69,0.35); }
-  50%      { box-shadow: 0 0 0 6px rgba(52,208,88,0.45), 0 10px 28px rgba(40,167,69,0.55); }
-}
-
-/* splash exit */
-.splash-overlay.leaving {
-  animation: splash-out 0.6s cubic-bezier(0.7,0,0.3,1) forwards;
-}
-@keyframes splash-out {
-  0%   { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.08); filter: blur(6px); }
-}
 
 /* ===== PANTALLA DE BIENVENIDA ANIMADA ===== */
-.intro-splash {
-  position: fixed; inset: 0; z-index: 10000;
-  display: flex; flex-direction: column;
-  justify-content: center; align-items: center;
-  min-height: 100vh; min-height: 100dvh;
-  background: #050e0a;
-  overflow: hidden;
-  transition: opacity 0.8s cubic-bezier(0.7,0,0.3,1), transform 0.8s cubic-bezier(0.7,0,0.3,1);
+.intro-splash{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  min-height:100vh;min-height:100dvh;
+  background:#050e0a;
+  overflow:hidden;
+  transition:opacity .9s cubic-bezier(.7,0,.3,1),transform .9s cubic-bezier(.7,0,.3,1),filter .9s cubic-bezier(.7,0,.3,1);
 }
-.intro-splash.fade-out {
-  opacity: 0;
-  transform: scale(1.15);
-  filter: blur(10px);
-  pointer-events: none;
+.intro-splash.fade-out{
+  opacity:0;transform:scale(1.18);filter:blur(12px);pointer-events:none;
 }
 
-/* ambient radial glow */
-.intro-splash .intro-glow {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 48%, rgba(27,56,43,0.7) 0%, transparent 70%),
-    radial-gradient(circle at 30% 25%, rgba(200,150,62,0.08) 0%, transparent 50%),
-    radial-gradient(circle at 75% 80%, rgba(142,176,87,0.06) 0%, transparent 45%);
-  animation: glow-pulse 4s ease-in-out infinite alternate;
+/* dark overlay that brightens */
+.intro-splash .intro-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 46%,rgba(46,125,50,.55) 0%,rgba(27,94,32,.35) 40%,transparent 75%);
+  animation:bg-breathe 5s ease-in-out infinite alternate;
 }
-@keyframes glow-pulse {
-  0%   { opacity: 0.5; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.05); }
+@keyframes bg-breathe{
+  0%{opacity:.45;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.06)}
 }
 
 /* floating grain particles */
-.intro-splash .intro-particles {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+.intro-splash .intro-particles{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
 }
-.intro-splash .intro-particles .grain {
-  position: absolute; border-radius: 50%;
-  animation: grain-float linear infinite;
+.intro-splash .intro-particles .g{
+  position:absolute;border-radius:50%;
+  animation:gfloat linear infinite;
 }
-@keyframes grain-float {
-  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-  8%   { opacity: 0.7; }
-  92%  { opacity: 0.5; }
-  100% { transform: translateY(-105vh) translateX(30px) scale(0.3); opacity: 0; }
-}
-
-/* decorative golden ring */
-.intro-splash .intro-ring {
-  position: absolute;
-  width: clamp(280px, 55vw, 420px); height: clamp(280px, 55vw, 420px);
-  border: 2px solid rgba(200,150,62,0.12);
-  border-radius: 50%;
-  animation: ring-breathe 5s ease-in-out infinite alternate;
-}
-@keyframes ring-breathe {
-  0%   { transform: scale(1) rotate(0deg); opacity: 0.15; }
-  100% { transform: scale(1.08) rotate(15deg); opacity: 0.25; }
-}
-.intro-splash .intro-ring-2 {
-  position: absolute;
-  width: clamp(320px, 62vw, 500px); height: clamp(320px, 62vw, 500px);
-  border: 1px solid rgba(142,176,87,0.08);
-  border-radius: 50%;
-  animation: ring-breathe 7s ease-in-out infinite alternate-reverse;
+@keyframes gfloat{
+  0%{transform:translateY(0) translateX(0) scale(1);opacity:0}
+  8%{opacity:.65}
+  90%{opacity:.35}
+  100%{transform:translateY(-108vh) translateX(25px) scale(.25);opacity:0}
 }
 
-/* leaf emblems in corners */
+/* golden ring */
+.intro-splash .intro-ring{
+  position:absolute;
+  width:clamp(260px,52vw,400px);height:clamp(260px,52vw,400px);
+  border:2px solid rgba(200,150,62,.1);border-radius:50%;
+  animation:rpulse 6s ease-in-out infinite alternate;
+}
+@keyframes rpulse{
+  0%{transform:scale(1) rotate(0deg);opacity:.08}
+  100%{transform:scale(1.1) rotate(12deg);opacity:.22}
+}
+.intro-splash .intro-ring2{
+  position:absolute;
+  width:clamp(300px,58vw,480px);height:clamp(300px,58vw,480px);
+  border:1.5px solid rgba(200,150,62,.06);border-radius:50%;
+  animation:rpulse 8s ease-in-out infinite alternate-reverse;
+}
+
+/* decorative leaves */
 .intro-splash .intro-leaf-tl,
-.intro-splash .intro-leaf-br {
-  position: absolute; font-size: clamp(100px, 20vw, 220px);
-  color: rgba(142,176,87,0.04); pointer-events: none;
-  animation: leaf-drift 8s ease-in-out infinite alternate;
+.intro-splash .intro-leaf-br{
+  position:absolute;font-size:clamp(90px,18vw,200px);
+  color:rgba(142,176,87,.04);pointer-events:none;
+  animation:ldrift 9s ease-in-out infinite alternate;
 }
-.intro-splash .intro-leaf-tl { top: -15px; left: -15px; }
-.intro-splash .intro-leaf-br { bottom: -15px; right: -15px; animation-delay: 4s; }
-@keyframes leaf-drift {
-  0%   { transform: scale(1) rotate(0deg); opacity: 0.03; }
-  100% { transform: scale(1.15) rotate(8deg); opacity: 0.08; }
+.intro-splash .intro-leaf-tl{top:-12px;left:-12px}
+.intro-splash .intro-leaf-br{bottom:-12px;right:-12px;animation-delay:4.5s}
+@keyframes ldrift{
+  0%{transform:scale(1) rotate(0deg);opacity:.03}
+  100%{transform:scale(1.14) rotate(7deg);opacity:.08}
 }
 
 /* diagonal scan lines */
-.intro-splash .intro-lines {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent,
-      transparent 90px,
-      rgba(200,150,62,0.025) 90px,
-      rgba(200,150,62,0.025) 91px
-    );
+.intro-splash .intro-scan{
+  position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent,transparent 85px,rgba(200,150,62,.02) 85px,rgba(200,150,62,.02) 86px);
 }
 
-/* center content wrapper */
-.intro-splash .intro-center {
-  position: relative; z-index: 3;
-  display: flex; flex-direction: column;
-  align-items: center; gap: 12px;
-  text-align: center;
+/* center wrapper */
+.intro-splash .intro-center{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;
+  align-items:center;gap:10px;text-align:center;
 }
 
-/* logo image — dramatic entrance */
-.intro-splash .intro-logo {
-  width: clamp(110px, 28vw, 180px); height: auto;
-  opacity: 0;
-  transform: scale(0.3) rotate(-8deg);
-  filter: drop-shadow(0 0 30px rgba(200,150,62,0.5)) brightness(0.3);
-  animation: logo-enter 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+/* LOGO: dramatic entrance */
+.intro-splash .intro-logo{
+  width:clamp(100px,26vw,160px);height:auto;
+  opacity:0;
+  transform:scale(.25) rotate(-10deg);
+  filter:drop-shadow(0 0 40px rgba(200,150,62,.6)) brightness(.25);
+  animation:logoIn 1.3s cubic-bezier(.16,1,.3,1) .2s forwards;
 }
-@keyframes logo-enter {
-  0%   { opacity: 0; transform: scale(0.3) rotate(-8deg); filter: drop-shadow(0 0 30px rgba(200,150,62,0.5)) brightness(0.3); }
-  50%  { opacity: 0.8; transform: scale(1.08) rotate(1deg); filter: drop-shadow(0 0 50px rgba(200,150,62,0.8)) brightness(0.85); }
-  75%  { transform: scale(0.97) rotate(-0.5deg); filter: drop-shadow(0 4px 20px rgba(200,150,62,0.6)) brightness(1); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4)) brightness(1); }
-}
-
-/* golden underline bar */
-.intro-splash .intro-bar {
-  width: 0;
-  height: 2.5px;
-  background: linear-gradient(90deg, transparent, #c8963e, #e6c565, #c8963e, transparent);
-  border-radius: 2px;
-  animation: bar-expand 0.8s cubic-bezier(0.16,1,0.3,1) 1.4s forwards;
-}
-@keyframes bar-expand {
-  0%   { width: 0; opacity: 0; }
-  60%  { opacity: 1; }
-  100% { width: clamp(80px, 22vw, 160px); opacity: 1; }
+@keyframes logoIn{
+  0%{opacity:0;transform:scale(.25) rotate(-10deg);filter:drop-shadow(0 0 40px rgba(200,150,62,.6)) brightness(.25)}
+  45%{opacity:.75;transform:scale(1.1) rotate(1deg);filter:drop-shadow(0 0 60px rgba(200,150,62,.9)) brightness(.8)}
+  70%{transform:scale(.96) rotate(-.5deg);filter:drop-shadow(0 4px 22px rgba(200,150,62,.5)) brightness(1)}
+  100%{opacity:1;transform:scale(1) rotate(0deg);filter:drop-shadow(0 4px 16px rgba(0,0,0,.4)) brightness(1)}
 }
 
-/* brand name — character reveal */
-.intro-splash .intro-brand {
-  font-family: 'Fraunces', serif;
-  font-weight: 800;
-  font-size: clamp(28px, 6.5vw, 48px);
-  color: #fff;
-  letter-spacing: 0.03em;
-  clip-path: inset(0 100% 0 0);
-  white-space: nowrap;
-  animation: brand-reveal 1s cubic-bezier(0.65,0,0.35,1) 1.6s forwards;
+/* golden separator bar */
+.intro-splash .intro-bar{
+  width:0;height:2.5px;
+  background:linear-gradient(90deg,transparent,#c8963e,#e6c565,#c8963e,transparent);
+  border-radius:2px;
+  animation:barGrow .8s cubic-bezier(.16,1,.3,1) 1.35s forwards;
 }
-@keyframes brand-reveal {
-  0%   { clip-path: inset(0 100% 0 0); opacity: 0; }
-  15%  { opacity: 1; }
-  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+@keyframes barGrow{
+  0%{width:0;opacity:0}
+  50%{opacity:1}
+  100%{width:clamp(70px,20vw,150px);opacity:1}
 }
 
-/* tagline — fade up */
-.intro-splash .intro-tagline {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 500;
-  font-size: clamp(11px, 2.4vw, 15px);
-  color: rgba(255,255,255,0.6);
-  letter-spacing: 0.04em;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: tagline-in 0.7s cubic-bezier(0.16,1,0.3,1) 2.6s forwards;
+/* BRAND NAME: clip-path reveal */
+.intro-splash .intro-brand{
+  font-family:'Fraunces',serif;
+  font-weight:800;
+  font-size:clamp(26px,6.5vw,52px);
+  color:#fff;letter-spacing:.03em;
+  clip-path:inset(0 100% 0 0);
+  white-space:nowrap;
+  animation:brandReveal 1s cubic-bezier(.65,0,.35,1) 1.55s forwards;
 }
-@keyframes tagline-in {
-  0%   { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* subtle sparkle accent */
-.intro-splash .intro-sparkle {
-  position: absolute; pointer-events: none;
-  font-size: clamp(10px, 2vw, 18px);
-  opacity: 0;
-  animation: sparkle-burst 0.6s ease-out forwards;
-}
-@keyframes sparkle-burst {
-  0%   { opacity: 0; transform: scale(0) translateY(0); }
-  40%  { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.5) translateY(-20px); }
+@keyframes brandReveal{
+  0%{clip-path:inset(0 100% 0 0);opacity:0}
+  15%{opacity:1}
+  100%{clip-path:inset(0 0% 0 0);opacity:1}
 }
 
-/* responsive tweaks */
-@media (max-width: 480px) {
-  .intro-splash .intro-ring  { width: 220px; height: 220px; }
-  .intro-splash .intro-ring-2 { width: 260px; height: 260px; }
+/* TAGLINE: fade up */
+.intro-splash .intro-tagline{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:500;font-size:clamp(10.5px,2.3vw,14px);
+  color:rgba(255,255,255,.55);letter-spacing:.05em;
+  opacity:0;transform:translateY(14px);
+  animation:tagUp .7s cubic-bezier(.16,1,.3,1) 2.5s forwards;
+}
+@keyframes tagUp{
+  0%{opacity:0;transform:translateY(14px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
+/* SUB-TAGLINE: second line fade up */
+.intro-splash .intro-sub{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:400;font-size:clamp(9px,1.8vw,11.5px);
+  color:rgba(255,255,255,.35);letter-spacing:.03em;
+  opacity:0;transform:translateY(10px);
+  animation:tagUp .6s cubic-bezier(.16,1,.3,1) 2.85s forwards;
+}
+
+/* sparkle accents */
+.intro-splash .intro-sp{
+  position:absolute;pointer-events:none;
+  font-size:clamp(9px,1.8vw,16px);
+  opacity:0;animation:spBurst .6s ease-out forwards;
+}
+@keyframes spBurst{
+  0%{opacity:0;transform:scale(0) translateY(0)}
+  35%{opacity:1}
+  100%{opacity:0;transform:scale(1.6) translateY(-22px)}
+}
+
+/* progress indicator at bottom */
+.intro-splash .intro-progress{
+  position:absolute;bottom:clamp(18px,5vw,32px);left:50%;
+  transform:translateX(-50%);
+  width:clamp(80px,22vw,140px);height:3px;
+  background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;
+  z-index:3;
+}
+.intro-splash .intro-progress-bar{
+  width:0%;height:100%;
+  background:linear-gradient(90deg,#c8963e,#e6c565);
+  border-radius:3px;
+  animation:progFill 3.6s linear .3s forwards;
+}
+@keyframes progFill{
+  0%{width:0%}
+  100%{width:100%}
+}
+
+/* responsive */
+@media(max-width:480px){
+  .intro-splash .intro-ring{width:200px;height:200px}
+  .intro-splash .intro-ring2{width:240px;height:240px}
 }
 
 
-/* responsive splash */
-@media (max-width: 480px) {
-  .splash-card { border-radius: 22px; padding: 22px 18px; }
-  .splash-benefits { gap: 6px; }
-  .splash-pill { padding: 5px 10px; font-size: 10px; }
-}
-@media (min-width: 768px) {
-  .splash-card { padding: 44px 48px; }
-}
-
-/* ===== Optimización del tamaño de botones en pantallas pequeñas ===== */
-@media (max-width: 480px) {
-  .splash-phone-input { padding: 13px 14px 13px 50px; font-size: 15px; letter-spacing: 1px; }
-  .splash-prefix { font-size: 13px; left: 12px; }
-  .splash-btn-primary, .splash-btn-enter { padding: 13px 14px; font-size: 13.5px; border-radius: 12px; }
-  .splash-skip { font-size: 11.5px; }
-  .splash-input-group { gap: 10px; }
-  .btn-action { padding: 11px; font-size: 13px; gap: 6px; margin-top: 8px; }
-  .btn-add { padding: 8px; font-size: 11.5px; }
-  .floating-cart-badge { bottom: 72px; right: 14px; padding: 11px 16px; font-size: 13px; }
-  .catalog-title { font-size: 1.1rem; padding: 13px 16px; }
-  .modal-content { padding: 18px; }
-  .stamp-grid-10 { gap: 7px; margin: 12px 0; }
-  .stamp-slot-10 { font-size: 16px; }
-  .splash-result { margin-top: 12px; }
-  .splash-result .client-placeholder { font-size: 12px; margin: 10px 0 8px !important; }
-  .reward-banner-10 { padding: 11px; font-size: 12px; margin: 10px 0; }
-}
-@media (max-width: 360px) {
-  .splash-btn-primary, .splash-btn-enter { padding: 12px; font-size: 12.5px; }
-  .splash-phone-input { font-size: 14px; padding-left: 46px; }
-  .btn-action { padding: 10px; font-size: 12.5px; }
-  .btn-add { padding: 7px; font-size: 11px; }
-}
-
-/* ===== CLIENT-STAMP (kept for JS compat but hidden) ===== */
-.client-stamp-container { display: none; }
-
-/* ===== BANNER PRINCIPAL ===== */
-.banner { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 36px 20px 52px; position: relative; overflow: hidden; }
-.banner::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(200,150,62,0.25) 0%, transparent 70%); }
-.banner-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; position: relative; z-index: 1; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-logo-img { height: 60px; width: auto; object-fit: contain; filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.3)); }
-.banner-hero { margin-top: 26px; max-width: 640px; position: relative; z-index: 1; }
-.banner-hero h1 { font-family: 'Fraunces', serif; font-size: clamp(24px, 4vw, 34px); font-weight: 700; margin-bottom: 8px; }
-.banner-hero p { font-size: 13.5px; opacity: 0.85; max-width: 480px; }
-
-/* ===== LAYOUT PRINCIPAL ===== */
-.shop-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: -26px; padding-bottom: 40px; position: relative; z-index: 2; }
-@media (max-width: 900px) { .shop-layout { grid-template-columns: 1fr; margin-top: 10px; } }
-.catalog-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; background: var(--bg-white); padding: 16px 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-.product-card { background: var(--bg-white); border-radius: var(--radius-lg); border: 1px solid rgba(27,56,43,0.08); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; }
-.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 26px rgba(27,56,43,0.14); }
-.product-image { width: 100%; height: 150px; object-fit: contain; background-color: #ffffff; padding: 8px; }
-.product-image-fallback { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 36px; background-color: #eef0ee; color: var(--leaf); }
-@media (max-width: 768px) {
-  .products-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-  .product-image, .product-image-fallback { height: 125px; padding: 6px; }
-}
-.product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; }
-.product-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; color: var(--text-dark); }
-.product-price { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-top: auto; margin-bottom: 10px; }
-.btn-add { background-color: var(--primary); color: #fff; border: none; padding: 9px; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; width: 100%; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12px; }
-.btn-add:hover { background-color: var(--primary-dark); }
-
-/* ===== PANEL DE PEDIDO Y RESUMEN ===== */
-.cart-panel { background: var(--bg-white); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow); border: 1px solid rgba(27,56,43,0.08); height: fit-content; }
-.panel-section-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--bg-cream); padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-.internal-stamp-card { background: linear-gradient(135deg, #10241c 0%, #1b382b 100%); color: white; padding: 16px; border-radius: var(--radius-md); margin-bottom: 20px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.2); }
-.internal-stamp-card h4 { font-size: 13px; margin-bottom: 8px; letter-spacing: 0.03em; color: var(--accent); text-transform: uppercase; }
-.cart-items-container { margin-bottom: 15px; max-height: 280px; overflow-y: auto; }
-.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; }
-.cart-item-details h4 { font-weight: 700; color: var(--text-dark); font-size: 13.5px; }
-.cart-item-details p { color: var(--text-muted); font-size: 11px; }
-.cart-item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.btn-remove { background: none; border: none; color: #dc3545; font-size: 11px; font-weight: 600; cursor: pointer; }
-.cart-empty { text-align: center; color: var(--text-muted); padding: 20px 0; font-size: 13px; }
-.form-group { margin-bottom: 12px; }
-.form-group label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; color: var(--text-dark); }
-.form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 13px; outline: none; }
-.form-group input:focus, .form-group select:focus { border-color: var(--primary); }
-.totals-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
-.totals-line.total { font-size: 16px; font-weight: 800; color: var(--primary); border-top: 2px dashed var(--border-color); padding-top: 10px; margin-top: 10px; }
-.discount-label { color: #28a745; font-weight: 600; }
-.btn-action { width: 100%; padding: 12px; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 14px; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
-.campo-ayuda { display:block; margin-top:5px; font-size:10.5px; line-height:1.35; color:#6b7280; }
-.notice-cash { margin-top:10px; padding:9px; border-radius:8px; font-size:10px; line-height:1.35; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
-.notice-antes-del-boton { margin-top:8px; padding:7px 9px; border-radius:8px; font-size:10px; line-height:1.35; background:#f1f5f9; border:1px dashed #cbd5e1; color:#475569; }
-.btn-whatsapp { background-color: #25d366; color: white; }
-.btn-whatsapp:hover { background-color: #1ebd58; }
-.btn-whatsapp:disabled, .btn-recibo:disabled { background-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
-.btn-recibo { background-color: var(--primary); color: white; }
-.btn-recibo:hover { background-color: var(--primary-dark); }
-.btn-lafise-direct { background-color: #005691; color: white; margin-top: 8px; text-decoration: none; text-align: center; }
-.btn-lafise-direct:hover { background-color: #003d66; }
-.floating-cart-badge { position: fixed; bottom: 80px; right: 24px; background-color: var(--leaf); color: white; padding: 14px 20px; border-radius: 30px; box-shadow: 0 6px 20px rgba(142,176,87,0.4); display: none; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 1000; text-decoration: none; transition: var(--transition); }
-.floating-cart-badge:hover { transform: scale(1.05); background-color: #7da049; }
-.floating-count { background-color: #dc3545; color: white; border-radius: 50%; padding: 2px 8px; font-size: 11px; }
-@media (max-width: 900px) { .floating-cart-badge { display: flex; } }
-
-/* ===== MODAL Y CONFIGURACIÓN ESPECIAL DE IMPRESIÓN TÉRMICA ===== */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
-.modal-content { background: white; padding: 24px; border-radius: var(--radius-lg); max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
-.btn-close-modal { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
-
-/* REGLAS ESTRICTAS DE IMPRESIÓN PARA TICKET TÉRMICO (80mm) */
-@page { size: 80mm auto; margin: 0; }
-@media print {
-  body * { visibility: hidden !important; }
-  #receipt-modal, #receipt-modal * { visibility: visible !important; }
-  #receipt-modal { position: absolute !important; left: 0 !important; top: 0 !important; width: 80mm !important; padding: 0 !important; margin: 0 !important; background: none !important; }
-  .modal-content { width: 80mm !important; max-width: 80mm !important; padding: 4mm !important; border: none !important; box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; }
-  #rec-lafise-qr { width: 110px !important; height: 110px !important; }
-  .no-print { display: none !important; }
-}
-
-.pie-pagina { text-align: center; font-size: 0.85rem; color: #555555; margin-top: 30px; }
-.pie-pagina p { margin: 5px 0; }
+/* Banner principal: sin estrella decorativa. */
+.hero-new::after{content:none!important;display:none!important}
 </style>
 <style>
-#clubPin{position:static;pointer-events:auto;align-self:stretch;flex:0 0 110px;outline:none;border:2px solid rgba(255,255,255,.2)!important;}
-.splash-phone-wrap #clientPhone{flex:1;min-width:0;width:0;padding-left:12px;border-radius:0 12px 12px 0;}
-#clubPin:focus{border-color:#e6b84d!important;}
+#chatbot-launcher{width:48px;height:48px;right:12px;bottom:80px}
+#chatbot-launcher svg{width:30px;height:30px}
+.pg-catalog-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.pg-catalog-tools input,.pg-catalog-tools select,.pg-catalog-tools button{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border-color);border-radius:10px;font:inherit;font-size:12.5px;background:#fff;color:var(--text-dark)}
+.pg-catalog-tools button{background:var(--primary);color:#fff;border:0;font-weight:700;cursor:pointer}
+@media(min-width:900px){.pg-catalog-tools{grid-template-columns:2fr 1.2fr 1fr 1fr .9fr .9fr auto auto}}
+.pg-cat-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.pg-cat-chips::-webkit-scrollbar{display:none}
+.pg-cat-chips button{flex:0 0 auto;border:1px solid var(--border-color);background:#fff;color:var(--primary);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.pg-cat-chips button.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pg-check{display:flex;align-items:center;gap:6px;font-size:12px;padding:0 4px}
+.pg-check input{width:auto}
+.pg-resultados,.pg-carrito-aviso{margin:0 0 10px;font-size:12px;color:var(--text-muted)}
+.pg-carrito-aviso:empty{display:none}
+.pg-carrito-aviso{color:var(--primary-dark);font-weight:600}
+.pg-product-category{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#8a6a24;background:#fbf3e2;border-radius:999px;padding:2px 7px;margin-bottom:5px}
+.pg-product-stock{font-size:10.5px;color:var(--text-muted);margin:0 0 5px}
+.pg-product-quantity{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 7px}
+.pg-product-quantity label{font-size:10.5px;color:var(--text-muted)}
+.pg-product-quantity input{width:64px;padding:6px 8px;border:1px solid var(--border-color);border-radius:8px;font:inherit;font-size:12.5px;text-align:center}
+.pg-product-details{font-size:11px;color:var(--text-muted);margin-top:6px}
+.pg-product-details summary{cursor:pointer;color:var(--primary);font-weight:700}
+.pg-product-details p{margin:5px 0 0;line-height:1.45}
+.pg-empty-results{grid-column:1/-1;text-align:center;padding:24px 12px;color:var(--text-muted);font-size:13px}
+.pg-kyte-alt{font-size:11.5px;color:var(--text-muted);text-align:center;margin:6px 0 20px}
+.pg-kyte-alt a{color:var(--accent);font-weight:700;text-decoration:none}
+.pg-cart-quantity{display:flex;align-items:center;gap:5px;margin:3px 0}
+.pg-cart-quantity button{width:28px;height:28px;border-radius:6px;border:1px solid var(--border-color);background:#fff;color:var(--primary);font-weight:800;line-height:1;cursor:pointer}
+.pg-cart-quantity span{min-width:18px;text-align:center;font-size:12px;font-weight:700}
 </style>
-<style id="pg-account-visible-styles">
-.pg-account{background:#fdfbf7;color:#19352a;border:1px solid #dfc58f;border-radius:16px;padding:16px;margin:14px 0;text-align:left}.pg-account h3{font-size:17px;margin:0 0 8px}.pg-account p{font-size:13px;line-height:1.5;margin:9px 0;overflow-wrap:anywhere}.pg-account label{display:block;font-size:13px;font-weight:700;margin:10px 0}.pg-account input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:5px;padding:11px;border:1px solid #afc1b3;border-radius:9px;background:white;color:#19352a;font-size:16px}.pg-account button{display:block;width:100%;margin:9px 0 0;padding:11px;border:0;border-radius:10px;background:#1b382b;color:white;font-size:14px;font-weight:700;cursor:pointer}.pg-account button:disabled{opacity:.5;cursor:wait}.pg-account .pg-consent{font-weight:400;line-height:1.5}.pg-account .pg-consent input{margin-right:7px}.pg-account .pg-error{color:#9c2525}.pg-account [hidden]{display:none!important}.pg-account form{border-bottom:1px solid #ddd;padding-bottom:10px}#clubPin{letter-spacing:1px}#clientPhone{letter-spacing:1px;font-size:15px}.splash-card{max-height:none}
+<style>
+        .nos-sub{font-size:13px;color:var(--text-muted);margin:-4px 0 10px}
+        .nos-row{display:flex;justify-content:space-between;gap:10px;margin:6px 0;flex-wrap:wrap;font-size:13px}
+        .nos-row span:first-child{color:var(--text-muted)}
+        .nos-steps{list-style:none;padding:0;margin:10px 0}
+        .nos-steps li{display:flex;gap:10px;margin-bottom:10px;font-size:13px;align-items:flex-start}
+        .nos-steps .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--primary-color);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+        .nos-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;color:#fff !important;text-decoration:none;font-size:13px;font-weight:600;margin:6px 6px 0 0}
+        .nos-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+        .nos-table th,.nos-table td{border:1px solid var(--border-color);padding:7px 10px;text-align:left}
+        .nos-table th{background:var(--primary-dark);color:#fff;font-weight:600}
+        .nos-img{width:100%;border-radius:12px;margin:10px 0;display:block}
+        .nos-datos{border:1.5px solid var(--primary-color);border-radius:12px;padding:14px;margin-top:12px;font-size:13px}
+        .nos-copy{background:var(--primary-color);color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+        .nos-note{font-size:12px;color:var(--text-muted);font-style:italic;margin-top:8px}
+        .nos-details summary{cursor:pointer;color:var(--primary-color);font-weight:600;font-size:13px}
+      </style>
+<style>
+        .ase-hero{background:linear-gradient(135deg,var(--primary-dark),#28523f);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+        .ase-hero h3{color:var(--accent);margin:0 0 6px;font-size:16px}
+        .ase-hero p{font-size:13px;line-height:1.55;margin:0;color:#eef3ee}
+        .ase-pres{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+        .ase-chip{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+        .ase-frase{background:#fff7df;border:1px solid #efd48d;color:#6d520c;border-radius:12px;padding:12px;font-size:13px;margin:12px 0;font-style:italic}
+        .ase-list{list-style:none;padding:0;margin:8px 0}
+        .ase-list li{position:relative;padding:4px 0 4px 20px;font-size:13px;line-height:1.5}
+        .ase-list li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+        .ase-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+        .ase-table th,.ase-table td{border:1px solid var(--border-color);padding:7px 9px;text-align:left;vertical-align:top}
+        .ase-table th{background:var(--primary-dark);color:#fff;font-weight:600}
+        .ase-table tr:nth-child(even) td{background:#f6f9f6}
+        .ase-steps{list-style:none;padding:0;margin:10px 0;counter-reset:ase}
+        .ase-steps li{display:flex;gap:10px;margin-bottom:10px;font-size:13px;align-items:flex-start}
+        .ase-steps .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--primary-color);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+        .ase-note{font-size:12px;color:var(--text-muted);font-style:italic;margin-top:8px}
+        .ase-warn{background:#fdeaea;border:1px solid #f3b4b4;color:#8a2b2b;border-radius:10px;padding:10px;font-size:12.5px;margin-top:10px}
+        .ase-details{border:1px solid var(--border-color);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff}
+        .ase-details>summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:700;color:var(--primary-dark);font-size:14px;display:flex;align-items:center;gap:9px;background:#f8faf8}
+        .ase-details>summary::-webkit-details-marker{display:none}
+        .ase-details>summary i:first-child{color:var(--primary-color);width:18px;text-align:center}
+        .ase-details>summary .chev{margin-left:auto;transition:transform .2s;color:var(--text-muted)}
+        .ase-details[open]>summary .chev{transform:rotate(180deg)}
+        .ase-body{padding:4px 14px 14px}
+        .ase-body h4{font-size:13.5px;color:var(--primary-dark);margin:12px 0 4px}
+        .ase-body p{font-size:13px;line-height:1.55;margin:4px 0}
+        .ase-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+        .ase-cta a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 15px;border-radius:10px;color:#fff !important;text-decoration:none;font-size:13px;font-weight:700;flex:1;min-width:150px}
+      </style>
+<style>
+/* Estilos del contenedor principal */
+.lista-contacto {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: sans-serif;
+}
 
-/* La bienvenida no puede ocultar el formulario si Firebase no carga. */
-#pantalla-bienvenida{animation:pg-intro-release .8s ease 3.8s forwards}
-@keyframes pg-intro-release{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden;pointer-events:none}}
+/* Formato y alineación de las filas */
+.lista-contacto li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #333333;
+}
+
+/* Estilos base de los iconos */
+.lista-contacto i {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+  margin-top: 3px;
+}
+
+/* --- COLORES INDIVIDUALES --- */
+.color-mapa     { color: #E44D26; } /* Rojo ubicación */
+.color-whatsapp { color: #25D366; } /* Verde WhatsApp */
+.color-correo   { color: #EA4335; } /* Rojo Gmail */
+.color-horario  { color: #4A5568; } /* Gris oscuro neutro */
+.color-envios   { color: #3182CE; } /* Azul transporte */
+
+/* Estilos para los enlaces clicables */
+.enlace-contacto {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.enlace-contacto:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* --- ANIMACIÓN INTERMITENTE --- */
+.icono-animado {
+  animation: vibrarIntermitente 4s ease-in-out infinite;
+}
+
+/* Detiene la vibración si pasas el mouse sobre el texto o el icono */
+.lista-contacto li:hover .icono-animado {
+  animation-play-state: paused;
+}
+
+/* Movimiento de vibración (Primeros segundos, luego pausa) */
+@keyframes vibrarIntermitente {
+  0%, 15%, 100% { transform: rotate(0deg); }
+  2%  { transform: rotate(-12deg); }
+  4%  { transform: rotate(12deg); }
+  6%  { transform: rotate(-10deg); }
+  8%  { transform: rotate(10deg); }
+  10% { transform: rotate(-6deg); }
+  12% { transform: rotate(6deg); }
+}
+
+/* --- HORARIO ALINEADO (día a la izquierda, hora alineada a la derecha) --- */
+.horario-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin-top: 6px;
+  align-items: baseline;
+}
+.horario-grid .dia  { font-weight: 600; color: #333; }
+.horario-grid .hora { text-align: right; color: #333; white-space: nowrap; }
+.horario-grid .hora.cerrado { color: #c0392b; font-style: italic; }
 
 </style>
-<link rel="stylesheet" href="pg-cuenta.css?v=171">
-</head>
-<body>
+<style>
+#welcome-modal{display:none;position:fixed;inset:0;background:rgba(15,25,20,.62);backdrop-filter:blur(3px);z-index:3000;justify-content:center;align-items:center;padding:16px;opacity:0;transition:opacity .35s ease}
+#welcome-modal.show{display:flex;opacity:1}
+#welcome-modal .wm-card{position:relative;width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:20px;background:radial-gradient(circle at 50% 0%,#28523f 0%,#1b382b 70%);color:#f4f4f0;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(200,150,62,.35);transform:translateY(18px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.25,1);text-align:center;padding:26px 22px 22px}
+#welcome-modal.show .wm-card{transform:translateY(0) scale(1)}
+#welcome-modal .wm-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.08);border:none;color:#f4f4f0;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+#welcome-modal .wm-star{font-size:26px;color:#c8963e;filter:drop-shadow(0 0 6px rgba(200,150,62,.6));margin-bottom:2px}
+#welcome-modal .wm-badge{width:64px;height:64px;margin:2px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:#1b382b;background:linear-gradient(145deg,#f7ef8a,#c8963e 55%,#a9781f);border:3px solid rgba(244,244,240,.85);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#welcome-modal h2{font-family:'Fraunces',serif;font-size:20px;line-height:1.25;margin:0 0 4px}
+#welcome-modal h2 span{color:#c8963e}
+#welcome-modal .wm-sub{font-size:12.5px;opacity:.82;margin-bottom:16px}
+#welcome-modal .wm-list{text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+#welcome-modal .wm-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(200,150,62,.18);border-radius:12px;padding:11px 12px}
+#welcome-modal .wm-ic{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1b382b;background:linear-gradient(145deg,#f7ef8a,#c8963e);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#welcome-modal .wm-tx b{display:block;font-size:13px;color:#fff;margin-bottom:1px}
+#welcome-modal .wm-tx small{font-size:11.5px;opacity:.8;line-height:1.35;display:block}
+#welcome-modal .wm-tiers{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+#welcome-modal .wm-tier{font-size:10.5px;font-weight:700;color:#1b382b;background:#8eb057;border-radius:20px;padding:2px 8px}
+#welcome-modal .wm-cta{width:100%;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;color:#1b382b;cursor:pointer;background:linear-gradient(145deg,#f7ef8a,#c8963e 55%,#a9781f);box-shadow:0 4px 14px rgba(200,150,62,.35)}
+#welcome-modal .wm-cta:active{transform:translateY(1px)}
+#welcome-modal .wm-skip{margin-top:12px;font-size:11.5px;opacity:.7;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+#welcome-modal .wm-skip input{accent-color:#c8963e}
+</style>
+<style>
+#gw-btn{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:1200;
+  display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:none;text-decoration:none;
+  background:#000;color:#fff;padding:11px 18px;border-radius:999px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s ease}
+#gw-btn:hover{transform:translateX(-50%) translateY(-2px)}
+#gw-btn svg{width:20px;height:20px}
+@media(max-width:380px){#gw-btn{font-size:12px;padding:10px 14px;bottom:70px}}
+</style>
+<style id="pg-burbujas-posicion">
+#gw-btn{left:12px;right:auto;bottom:74px;transform:none;max-width:calc(100vw - 84px);box-sizing:border-box}
+#gw-btn:hover{transform:translateY(-2px)}
+#chatbot-launcher{right:12px;bottom:74px}
+/* Suben solo mientras está visible la barra de instalación. */
+body:has(#installBanner[style*="display: flex"]) #gw-btn,
+body:has(#installBanner[style*="display:flex"]) #gw-btn,
+body:has(#installBanner[style*="display: flex"]) #chatbot-launcher,
+body:has(#installBanner[style*="display:flex"]) #chatbot-launcher{bottom:118px}
+@media(max-width:359px){
+ body:has(#installBanner[style*="display: flex"]) #gw-btn,
+ body:has(#installBanner[style*="display:flex"]) #gw-btn,
+ body:has(#installBanner[style*="display: flex"]) #chatbot-launcher,
+ body:has(#installBanner[style*="display:flex"]) #chatbot-launcher{bottom:132px}
+}
+</style><link href="./pg-web.css?v=kyte-club-v1" rel="stylesheet"/><style id="pg-ajustes">
+details.about-card>summary{cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:var(--primary-dark);list-style-position:inside;min-height:44px;display:flex;align-items:center}
+details.about-card[open]>summary{margin-bottom:10px}
+details.about-card:focus-within>summary:focus-visible{outline:3px solid #c8963e;outline-offset:2px;border-radius:6px}
+.app-install-box .app-install-button{background:transparent!important;color:var(--primary-dark)!important;border:1px solid var(--border-color)!important;box-shadow:none!important;font-size:13px!important;padding:8px 14px!important;width:auto!important;min-height:44px}
+.wm-close{width:44px;height:44px;font-size:22px}
+</style>
+<style>
 
-<!-- PANTALLA HERO INTERACTIVA -->
-<!-- PANTALLA DE BIENVENIDA ANIMADA -->
-<div id="pantalla-bienvenida" class="intro-splash">
-  <div class="intro-glow"></div>
-  <div class="intro-particles" id="introParticles"></div>
-  <div class="intro-lines"></div>
-  <div class="intro-ring"></div>
-  <div class="intro-ring-2"></div>
-  <div class="intro-leaf-tl">🌿</div>
-  <div class="intro-leaf-br">🌿</div>
+#welcome-modal{display:none;position:fixed;inset:0;background:rgba(15,25,20,.62);backdrop-filter:blur(3px);z-index:3000;justify-content:center;align-items:center;padding:16px;opacity:0;transition:opacity .35s ease}
+#welcome-modal.show{display:flex;opacity:1}
+#welcome-modal .wm-card{position:relative;width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:20px;background:radial-gradient(circle at 50% 0%,#28523f 0%,#1b382b 70%);color:#f4f4f0;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(200,150,62,.35);transform:translateY(18px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.25,1);text-align:center;padding:26px 22px 22px}
+#welcome-modal.show .wm-card{transform:translateY(0) scale(1)}
+#welcome-modal .wm-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.08);border:none;color:#f4f4f0;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+#welcome-modal .wm-star{font-size:26px;color:#c8963e;filter:drop-shadow(0 0 6px rgba(200,150,62,.6));margin-bottom:2px}
+#welcome-modal .wm-badge{width:64px;height:64px;margin:2px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:#1b382b;background:linear-gradient(145deg,#f7ef8a,#c8963e 55%,#a9781f);border:3px solid rgba(244,244,240,.85);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#welcome-modal h2{font-family:'Fraunces',serif;font-size:20px;line-height:1.25;margin:0 0 4px}
+#welcome-modal h2 span{color:#c8963e}
+#welcome-modal .wm-sub{font-size:12.5px;opacity:.82;margin-bottom:16px}
+#welcome-modal .wm-list{text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+#welcome-modal .wm-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(200,150,62,.18);border-radius:12px;padding:11px 12px}
+#welcome-modal .wm-ic{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1b382b;background:linear-gradient(145deg,#f7ef8a,#c8963e);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#welcome-modal .wm-tx b{display:block;font-size:13px;color:#fff;margin-bottom:1px}
+#welcome-modal .wm-tx small{font-size:11.5px;opacity:.8;line-height:1.35;display:block}
+#welcome-modal .wm-tiers{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+#welcome-modal .wm-tier{font-size:10.5px;font-weight:700;color:#1b382b;background:#8eb057;border-radius:20px;padding:2px 8px}
+#welcome-modal .wm-cta{width:100%;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;color:#1b382b;cursor:pointer;background:linear-gradient(145deg,#f7ef8a,#c8963e 55%,#a9781f);box-shadow:0 4px 14px rgba(200,150,62,.35)}
+#welcome-modal .wm-cta:active{transform:translateY(1px)}
+#welcome-modal .wm-skip{margin-top:12px;font-size:11.5px;opacity:.7;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+#welcome-modal .wm-skip input{accent-color:#c8963e}
 
-  <div class="intro-center">
-    <img src="logo.png" alt="PG del Campo" class="intro-logo">
-    <div class="intro-bar"></div>
-    <h1 class="intro-brand">PG del Campo</h1>
-    <p class="intro-tagline">Distribución inteligente del campo a tu hogar</p>
-  </div>
+#chatbot-launcher{bottom:82px;right:14px;width:52px;height:52px;background:linear-gradient(145deg,#28523f,#1b382b);border:2px solid #c8963e}
+#chatbot-window{bottom:146px;right:14px;width:360px;max-width:calc(100vw - 28px);height:450px;max-height:calc(100dvh - 165px)}
+#texto{min-width:0} #header-bot{background:#1b382b} #header-bot span{color:#1b382b;background:#e7c067}
+#welcome-modal h2{color:#f7efcf} #welcome-modal h2 span{color:#e7c067} #welcome-modal .wm-tx small{color:#f4e7c7;opacity:1}
+#welcome-modal .wm-cta{margin-top:20px} #welcome-modal .wm-card{max-height:calc(100dvh - 32px)}
+#welcome-modal .wm-close{width:38px;height:38px;font-size:24px}
+.carrusel-slide{flex:0 0 100%;min-width:100%;overflow:hidden}
+.carrusel-slide>a{display:block;width:100%;position:relative}
+.carrusel-slide video{width:100%;max-height:220px;display:block}
+.carrusel-slide iframe{height:220px;width:100%;border:0}
+.carrusel-slide .slide-overlay{pointer-events:none}
+.carrusel-btn{font-size:24px}.carrusel-dot{min-width:12px;min-height:12px}
+.carrusel-wrap{margin-bottom:0}.carrusel-dots{margin-bottom:18px}.carrusel-empty{background:#edf2eb;color:#1b382b}
+@media(prefers-reduced-motion:reduce){.intro-splash *{animation:none!important}.intro-splash.fade-out{transition:none!important}.carrusel-track{transition:none}}
+
+</style>
+<style>.carrusel-slide .slide-overlay h3{color:#fff}@media(prefers-reduced-motion:reduce){.intro-splash .intro-logo,.intro-splash .intro-brand,.intro-splash .intro-tagline,.intro-splash .intro-sub{opacity:1;transform:none;clip-path:none}}</style>
+<style>
+body:has(#tarjeta:target) .home-page{display:none}#tarjeta:target{display:block}#tarjeta{max-width:1100px;margin:0 auto;padding:24px 20px;scroll-margin-top:100px}
+#tarjeta .section-head{margin-bottom:24px}#tarjeta .section-head h1{font-size:clamp(28px,4vw,40px);color:#1b382b;line-height:1.2;margin:8px 0 12px}#tarjeta .eyebrow{color:#9b7429;font-size:12px;letter-spacing:1px;font-weight:800}
+#tarjeta .card-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}#tarjeta .panel{background:white;padding:24px;border:1px solid #dce4d7;border-radius:20px;margin-bottom:24px;min-width:0}#tarjeta h2{font-size:23px;color:#1b382b;margin:0 0 12px;line-height:1.3}#tarjeta p{font-size:14px;line-height:1.6;margin:10px 0 16px}#tarjeta small{display:block;font-size:12px;line-height:1.5;color:#60725d;margin-top:12px}
+#tarjeta .loyalty-card{padding:28px;border:1px solid #c8963e;border-radius:22px;background:radial-gradient(circle at 0 0,#28523f,#1b382b);color:#f4e7c7;min-width:0;margin-bottom:24px}#tarjeta .loyalty-card h2{color:#fff;font-size:clamp(23px,3vw,30px);margin-top:24px}#tarjeta .loyalty-brand{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:1px;color:#e7c067}#tarjeta .loyalty-card small{color:#ead6a7}
+#tarjeta .stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0}#tarjeta .stars span{display:grid;place-items:center;aspect-ratio:1;font-size:30px;border:1px dashed #c7b77a88;border-radius:50%;color:#b3b79f}#tarjeta .stars span.active{color:#ffe6a6;background:#c8963e33;border:1px solid #e7c067}#tarjeta .progress{height:10px;border-radius:10px;background:#ffffff20;overflow:hidden}#tarjeta .progress span{display:block;width:0;height:100%;background:#e7c067}#tarjeta .card-status{color:#ffe6a6}
+#tarjeta label{display:block;font-size:13px;font-weight:700;color:#1b382b;margin:12px 0 6px}#tarjeta input,#tarjeta textarea,#tarjeta select{width:100%;min-width:0;min-height:48px;font:inherit;font-size:16px;padding:12px;border:1px solid #b8c4b3;border-radius:10px;background:#fff;color:#1b382b}#tarjeta input:focus,#tarjeta textarea:focus,#tarjeta select:focus{outline:3px solid #e7c067;outline-offset:2px}#tarjeta .phone{display:flex;align-items:center;gap:10px}#tarjeta .phone>span{font-size:14px;font-weight:700;color:#6a785f}#tarjeta .phone input{flex:1}#tarjeta .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#tarjeta .btn{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:48px;width:100%;padding:13px 18px;border:0;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;white-space:normal;margin:20px 0 0}#tarjeta .btn.green{color:#fff;background:#1b382b}#tarjeta .btn.gold{background:linear-gradient(135deg,#ffe6a6,#e7c067);color:#1b382b;box-shadow:0 5px 15px #c8963e33}#tarjeta .btn.wallet{background:#171717;color:#ffe6a6;border:1px solid #c8963e;margin-top:24px}#tarjeta .btn.whatsapp{background:#167a43;color:white}#tarjeta .btn:focus-visible{outline:3px solid #c8963e;outline-offset:3px}#tarjeta .status{font-size:12px;color:#425c39;overflow-wrap:anywhere;min-height:22px}#tarjeta .status.error{color:#a62525}#tarjeta .textlink{color:#8e651c;font-weight:700;font-size:14px;text-decoration:underline;display:inline-block;margin:10px 0}#tarjeta .muted{color:#60725d}#tarjeta .soft{background:#f6f0e1}#tarjeta .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#tarjeta .tier{padding:14px;border:1px solid #dfc88a;border-radius:12px;background:#fff8e7;font-size:13px;color:#1b382b}#tarjeta .order{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px}
+.app-install-box{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px;border:1px solid #d8c08e;border-radius:16px;background:#edf1e8;margin:20px 0}.app-install-button{color:#ffe6a6;background:#1b382b;min-height:48px;text-align:center}.app-install-box p{font-size:12px;color:#38533e;margin:0;max-width:460px}
+#nos-nutri-img{width:100%;max-width:460px;height:auto;display:block;margin:16px auto;object-fit:contain;border-radius:12px}
+@media(max-width:760px){#tarjeta{padding:20px 16px}#tarjeta .card-columns,#tarjeta .order{grid-template-columns:1fr;gap:0}#tarjeta .form-grid{grid-template-columns:1fr;gap:0}#tarjeta .panel,#tarjeta .loyalty-card{padding:22px}#tarjeta .tiers{grid-template-columns:1fr}.app-install-box{flex-direction:column;align-items:stretch;gap:12px}.app-install-button{width:100%}}
+</style>
+<style>
+.hero-new h1{font-size:clamp(26px,3vw,36px);line-height:1.2;max-width:600px}
+.compromisos-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}.compromiso-card{padding:24px;background:#fff;border:1px solid #d9e3d4;border-radius:18px;min-width:0}.compromiso-icon{display:block;font-size:28px;margin-bottom:10px}.compromiso-card h2{color:#1b382b;font-size:21px;line-height:1.3;margin:0 0 12px}.compromiso-card p{font-size:14px;line-height:1.65;color:#42513c;margin:10px 0}.compromiso-card .compromiso-nota{font-size:12px;color:#42513c;border-left:3px solid #c8963e;padding-left:12px;margin-top:16px}
+@media(max-width:760px){.hero-new h1{font-size:28px;line-height:1.2;max-width:none}.compromisos-grid{grid-template-columns:1fr;gap:18px}.compromiso-card{padding:22px}.compromiso-card h2{font-size:20px}}
+@media(max-width:380px){.hero-new h1{font-size:25px}}
+</style>
+<style>
+/* Ajustes visuales finales: títulos compactos y cuatro esquinas del banner. */
+#carrusel-container{border-radius:18px;overflow:hidden;isolation:isolate;margin-bottom:18px}
+#carrusel-container .carrusel-wrap{border-radius:18px;overflow:hidden;margin-bottom:0}
+#carrusel-container .carrusel-slide,#carrusel-container .carrusel-slide>a{border-radius:18px;overflow:hidden}
+#carrusel-container .carrusel-dots{margin-bottom:0;border-radius:0 0 18px 18px}
+#carrusel-container .carrusel-empty{border-radius:18px;margin-bottom:0}
+.hero-new h1{font-size:26px;line-height:1.25;max-width:540px}
+#tarjeta .section-head h1{font-size:26px;line-height:1.25}
+#inicio h2,#tarjeta h2,#asesoria h2,#contacto h2,#welcome-modal h2{font-size:20px;line-height:1.35}
+#tarjeta .loyalty-card h2{font-size:22px;line-height:1.35}
+#inicio h3,#tarjeta h3,#asesoria h3,#contacto h3{font-size:17px;line-height:1.4}
+#chatbot-window h3{font-size:15px}
+@media(max-width:760px){.hero-new h1,#tarjeta .section-head h1{font-size:23px;line-height:1.3}#inicio h2,#tarjeta h2,#asesoria h2,#contacto h2,#welcome-modal h2{font-size:18px}#tarjeta .loyalty-card h2{font-size:20px}#inicio h3,#tarjeta h3,#asesoria h3,#contacto h3{font-size:16px}}
+@media(max-width:380px){.hero-new h1,#tarjeta .section-head h1{font-size:22px}}
+</style>
+<style id="pg-productos">
+.pg-productos{margin:22px 0 6px}
+.pg-productos h2{font-size:20px;line-height:1.25;margin:0 0 4px;text-align:center}
+.pg-productos-sub{font-size:14px;color:var(--text-muted);text-align:center;margin:0 0 14px}
+.pg-prod-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.pg-prod{margin:0;min-width:0}
+.pg-prod-link{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--border-color);border-radius:var(--radius-md);overflow:hidden;text-decoration:none;color:var(--text-dark);box-shadow:var(--shadow)}
+.pg-prod-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pg-prod-foto{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;object-fit:cover;font-size:44px;background:linear-gradient(135deg,#f1f6ec,#e6efdc)}
+.pg-prod-nombre{font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;color:var(--primary-dark);padding:10px 12px 0}
+.pg-prod-desc{font-size:13px;line-height:1.4;color:var(--text-muted);padding:2px 12px 0;flex:1}
+.pg-prod-precio{font-weight:700;font-size:15px;color:var(--primary-dark);padding:6px 12px 0}
+.pg-prod-precio:empty{display:none}
+.pg-prod-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin:10px 12px 12px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:14px}
+.pg-productos-nota{font-size:13px;color:var(--text-muted);text-align:center;margin:12px 0 0}
+@media(min-width:720px){.pg-prod-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.pg-prod-link{transition:transform .2s ease,box-shadow .2s ease}.pg-prod-link:hover{transform:translateY(-2px)}}
+</style>
+<style id="pg-tienda-seccion">
+body:has(#tienda:target) .home-page{display:none}
+body:has(#tienda:target) .bottom-nav-new a[href="#inicio"]{background:transparent;color:#f4e5c7;font-weight:normal}
+body:has(#tienda:target) .bottom-nav-new a[href="#tienda"]{background:#ffffff12;color:#ffe6a6;font-weight:bold}
+#tienda:target{display:block}
+#tienda{max-width:1100px;margin:0 auto;padding:24px 20px;scroll-margin-top:100px}
+#tienda .pg-tienda-titulo{font-size:26px;line-height:1.25;margin:0 0 8px;color:var(--primary-dark)}
+#tienda .pg-tienda-intro{font-size:14px;line-height:1.6;margin:0 0 18px;color:var(--text-muted)}
+#tienda .pg-tienda-cta{display:flex;align-items:center;justify-content:center;min-height:48px;width:fit-content;max-width:100%;padding:12px 24px;border-radius:13px;background:var(--primary);color:#ffe6a6;font-size:16px;font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+#tienda .pg-tienda-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){#tienda{padding:22px 16px}#tienda .pg-tienda-titulo{font-size:23px}#tienda .pg-tienda-cta{width:100%}}
+</style>
+<style id="pg-bot-protagonismo">
+#chatbot-launcher{width:68px;height:68px;right:18px;bottom:92px;border:3px solid #e7c067;box-shadow:0 6px 22px #1b382b55,0 0 0 7px #c8963e22;overflow:visible;animation:pg-bot-halo 3s ease-in-out infinite}
+#chatbot-launcher svg{width:46px;height:46px}
+#chatbot-launcher::before{content:'BotsPG · Preguntame';position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:200px;padding:8px 13px;background:#1b382b;color:#fff4d7;border:1px solid #c8963e;border-radius:12px;font:700 12px/1.4 sans-serif;box-shadow:0 4px 12px #0002;pointer-events:none}
+#chatbot-launcher[aria-expanded="true"]::before{display:none}
+@keyframes pg-bot-halo{50%{box-shadow:0 6px 22px #1b382b55,0 0 0 11px #c8963e0d}}
+@media(max-width:600px){#chatbot-launcher{width:62px;height:62px;right:12px;bottom:90px}#chatbot-launcher svg{width:41px;height:41px}}
+body:has(#card-form:focus-within) #chatbot-launcher{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#chatbot-launcher{animation:none}}
+#chatbot-launcher{padding:0;gap:0;border-radius:50%;background:linear-gradient(145deg,#28523f,#1b382b)}
+#chatbot-launcher::after{content:none;display:none}
+#chatbot-launcher svg{flex:0 0 auto}
+#chatbot-window{bottom:174px;max-height:calc(100dvh - 194px)}
+#chatbot-launcher:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #c8963e66}
+@media(max-width:600px){#chatbot-window{bottom:166px;max-height:calc(100dvh - 186px)}}
+body:has(#installBanner[style*="display: flex"]) #chatbot-launcher,
+body:has(#installBanner[style*="display:flex"]) #chatbot-launcher{bottom:132px}
+body:has(#installBanner[style*="display: flex"]) #chatbot-window,
+body:has(#installBanner[style*="display:flex"]) #chatbot-window{bottom:214px;max-height:calc(100dvh - 234px)}
+</style>
+<link rel="stylesheet" href="./pg-cuenta.css?v=18"></head><body>
+<div aria-label="Bienvenido a PG del Campo" class="intro-splash" id="pantalla-bienvenida">
+<div class="intro-bg"></div>
+<div class="intro-particles" id="introParticles"></div>
+<div class="intro-scan"></div>
+<div class="intro-ring"></div>
+<div class="intro-ring2"></div>
+<div class="intro-leaf-tl">🌿</div>
+<div class="intro-leaf-br">🌿</div>
+<div class="intro-center">
+<img alt="PG del Campo" class="intro-logo" src="./logo.png"/>
+<div class="intro-bar"></div>
+<h1 class="intro-brand">PG del Campo</h1>
+<p class="intro-tagline">Del campo a su mesa</p>
+<p class="intro-sub">Café · Pinolillo · Pinol · Humus</p>
 </div>
-
-<div id="pantalla-fidelidad-inicial" class="splash-overlay">
-  <div class="splash-particles" id="splashParticles"></div>
-  <div class="splash-lines"></div>
-  <div class="splash-leaf-tl">🌿</div>
-  <div class="splash-leaf-br">🌿</div>
-
-  <div class="splash-card">
-    <img src="logo.png" alt="Productos Globales del Campo" class="splash-logo">
-    <h2 class="splash-brand">PG del Campo</h2>
-    <p class="splash-tagline">Distribución inteligente del campo a tu hogar.<br>Estrellas, promociones y despacho directo en un solo lugar.</p>
-
-    <div class="splash-benefits">
-      <span class="splash-pill"><span class="pill-icon">⭐</span> 1 estrella por compra confirmada</span>
-      <span class="splash-pill"><span class="pill-icon">🏷️</span> Hasta 3% dto.</span>
-      <span class="splash-pill"><span class="pill-icon">🎁</span> Premio por fidelidad</span>
-      <span class="splash-pill"><span class="pill-icon">🛒</span> Envío C$20</span>
-      <span class="splash-pill"><span class="pill-icon">📱</span> WhatsApp</span>
-      <span class="splash-pill"><span class="pill-icon">💳</span> LAFISE QR</span>
-    </div>
-    <div style="margin:10px auto 4px;max-width:340px;font-size:11.5px;line-height:1.5;color:#ffe6a6;text-align:center">
-      Descuentos por monto: <b>1% en compras de más de C$600</b> · <b>2% de más de C$1,200</b> · <b>3% de más de C$1,800</b>.<br>
-      Ingresá tu correo y PIN para ver tus estrellas acumuladas y avanzar hacia tu premio.
-    </div>
-
-    <div id="pg-cuenta">
+<div class="intro-progress">
+<div class="intro-progress-bar"></div>
+</div>
+</div>
+<div aria-label='בס"ד - Con la ayuda de Dios todo es posible realizar - BS"D' class="ticker"><div class="ticker-track"><span>בס"ד - Con la ayuda de Dios todo es posible realizar - BS"D</span><span aria-hidden="true">בס"ד - Con la ayuda de Dios todo es posible realizar - BS"D</span></div></div><header class="site-header"><a class="brand-link" href="#inicio"><img alt="PG del Campo" class="brand-logo" src="./logo.png"/><span class="brand-copy"><strong>PG DEL CAMPO</strong><small>Productos naturales de Nicaragua</small></span></a><a class="head-shop" href="https://pgdelcampo.catalog.kyte.site" target="_blank" rel="noopener noreferrer">🛒 Tienda</a></header>
+<main>
+<section class="page home-page" id="inicio"><div class="wrap">
+<div class="hero-new"><div class="eyebrow">Del campo a tu hogar</div><h1>El sabor de nuestra tierra.</h1><p>Café, pinolillo, pinol y humus de Nicaragua, con entrega en 1 a 3 días. Elegí tus productos y hacé tu pedido en nuestra tienda en línea.</p><a class="cta cta-gold" href="https://pgdelcampo.catalog.kyte.site" target="_blank" rel="noopener noreferrer">🛒 Ver productos y pedir</a><small class="hero-note">Entrega en 1 a 3 días · Pago con LAFISE · Atención por WhatsApp</small><a class="hero-secondary" href="#tarjeta">⭐ Consultar mis estrellas</a></div>
+<div id="carrusel-container" role="region" aria-label="Anuncios y promociones"><div class="carrusel-empty">Cargando anuncios…</div></div>
+<div class="app-install-box"><button class="cta app-install-button" id="installBtn" type="button">📲 Instalar PG del Campo como app</button><p id="install-status" role="status" aria-live="polite">Acceso directo a la tienda y a tu Tarjeta.</p></div><div class="info-box"><h2>Cómo funciona</h2>
+<ol class="nos-steps">
+<li><span class="num">1</span><span><strong>Pedí en la tienda.</strong> Elegí tus productos; el envío aparece en tu pedido cuando aplica en tu zona.</span></li>
+<li><span class="num">2</span><span><strong>Pagá y confirmá.</strong> Podés pagar por LAFISE, transferencia, contra entrega o cheque. Avisanos por WhatsApp.</span></li>
+<li><span class="num">3</span><span><strong>Recibí tus descuentos y tu estrella.</strong> Al confirmar tu pago aplicamos tus descuentos en el recibo y sumamos tu estrella.</span></li>
+</ol>
+<p class="online-note">Usá siempre el mismo WhatsApp de 8 dígitos al pedir: con ese número registramos tus estrellas.</p><a class="hero-secondary" href="https://wa.me/50557973097?text=Hola%20PG%20del%20Campo%2C%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" style="color:#1b382b">💬 Escribinos por WhatsApp</a></div>
+<div class="compromisos-grid" aria-label="Nuestro compromiso con vos y el ambiente">
+<article class="compromiso-card"><h2>🌿 Responsabilidad ambiental</h2><p>Promovemos el uso responsable del papel: <strong>usando menos papel, se talan menos árboles.</strong> Cada pequeño cambio ayuda a cuidar nuestros bosques.</p><p class="compromiso-nota">Emitimos recibos digitales por WhatsApp.</p></article>
+<article class="compromiso-card"><h2>🚚 Frescura en cada pedido</h2><p><strong>Entregamos tus pedidos de 1 a 3 días.</strong> Preparamos cada pedido con productos frescos, recién elaborados, para conservar su sabor y pureza.</p><p class="compromiso-nota">Vendemos únicamente en línea. Podés comprar nuestros productos en establecimientos a los que abastecemos.</p></article>
+</div>
+<h2 style="margin-top:28px">Nosotros</h2><div class="about-card">
+<h3>Nuestra Historia</h3>
+<p>En PG del Campo nos dedicamos a llevar los auténticos sabores de Nicaragua directamente desde nuestras tierras en Jinotega, Matagalpa y Carazo, hasta tu mesa. Cada producto es cultivado, cosechado y procesado con el mayor cuidado para garantizar su calidad y frescura.</p>
+<p>Trabajamos la tierra con gratitud y respeto. Desde el grano de café que despierta tus mañanas y el sabor tradicional de nuestro pinol y pinolillo, hasta el humus que nutre tus cultivos; cada producto es elaborado con el compromiso de ofrecerte lo mejor de la naturaleza.</p>
+<h3>Nuestra Misión</h3>
+<p>Promover los productos tradicionales nicaragüenses, apoyando a los agricultores locales y ofreciéndote lo mejor de nuestra tierra, llevando nuestros productos ¡¡Del Campo a su Mesa!!.</p>
+<h3>Nuestra Esencia</h3>
+<p>Creemos firmemente que cada cosecha y cada proyecto prosperan con la ayuda de Dios y el esfuerzo de manos dedicadas. Llevamos el campo a tu hogar, cuidando la vida desde la raíz.</p>
+</div><section class="nosotros-extra">
+<div class="container">
+<!-- Club de Fidelidad -->
+<!-- Información Nutricional -->
+<details class="about-card">
+<summary>☕ Información nutricional del café</summary>
+<p class="nos-sub" id="nos-nutri-sub">Valores nutricionales del café tostado y molido</p>
+<p style="font-size:13px">El café tostado y molido es una fuente natural de antioxidantes y cafeína. En promedio, una taza de café negro contiene 2 kcal, 0.3 g de proteínas, 4.7 mg de sodio y 94.8 mg de potasio.</p>
+<details class="nos-details">
+<summary>Ver tabla detallada de nutrientes (por 100 g)</summary>
+<table class="nos-table">
+<thead><tr><th>Nutriente</th><th>Valor por 100 g</th></tr></thead>
+<tbody>
+<tr><td>Calorías</td><td>201 kcal</td></tr>
+<tr><td>Proteínas</td><td>12.6 g</td></tr>
+<tr><td>Grasas totales</td><td>14.2 g</td></tr>
+<tr><td>Carbohidratos</td><td>28.3 g</td></tr>
+<tr><td>Fibra</td><td>18.5 g</td></tr>
+<tr><td>Azúcares</td><td>0 g</td></tr>
+<tr><td>Sodio</td><td>67 mg</td></tr>
+<tr><td>Potasio</td><td>4 025 mg</td></tr>
+<tr><td>Cafeína</td><td>2 650 mg</td></tr>
+</tbody>
+</table>
+</details>
+<p class="nos-note">Estos valores pueden variar según la variedad del café y el método de preparación. En general, el café es una bebida baja en calorías y rica en antioxidantes.</p>
+</details>
+<!-- Paga con QR -->
+<details class="about-card" id="como-pagar">
+<summary>💳 Cómo pagar: LAFISE, transferencia o contra entrega</summary>
+<p class="nos-sub">Pagá de forma cómoda y segura en LAFISE Digital. Tus descuentos se aplican en el recibo cuando confirmamos el pago, sea cual sea el método.</p>
+<ol class="nos-steps">
+<li><span class="num">1</span><span>Verificá tu app — Asegurate de tener instalada y activa tu aplicación de LAFISE en tu celular.</span></li>
+<li><span class="num">2</span><span>Escaneá o hacé clic — Abrí el escáner de LAFISE y apuntá al código, o usá el link de pago.</span></li>
+<li><span class="num">3</span><span>Confirmá — Revisá los datos de PG del Campo, ingresá el total de tu pedido y tu código de seguridad (o huella) ¡y listo!</span></li>
+</ol>
+<a class="nos-btn" href="https://digital.lafise.com/?BANK=BLNI&amp;ACCOUNT_NUMBER=140051265&amp;CONCEPT=Compra%20Productos%20PG%20del%20Campo" id="nos-link-qr" rel="noopener noreferrer" style="background:var(--primary-color)" target="_blank"><i aria-hidden="true" class="fas fa-qrcode">📱</i> Pagar en LAFISE Digital</a>
+<p style="font-size:12px;color:var(--text-muted);margin-top:10px"><strong>Seguridad:</strong> Los pagos a través de LAFISE utilizan protocolos de seguridad bancaria como el código OTP y estándares IBAN para transferencias.</p>
+<div class="nos-datos">
+<p style="color:var(--primary-color);font-weight:700;margin-bottom:8px"><i aria-hidden="true" class="fas fa-university" style="margin-right:6px">🏛️</i>Transferencia Directa / ACH — <span id="nos-pago-banco">Bancentro LAFISE</span></p>
+<div class="nos-row"><span>Titular:</span><strong id="nos-pago-titular">Fernando F. Martínez Flores</strong></div>
+<div class="nos-row"><span>Alias ACH / Móvil:</span><span style="display:inline-flex;align-items:center;gap:8px"><strong id="nos-pago-ach">5797 3097</strong></span></div>
+<div class="nos-row"><span>Número de Cuenta:</span><strong id="nos-pago-cuenta">140051265</strong></div>
+</div>
+<div class="nos-datos">
+<p style="font-weight:700;margin-bottom:4px">Pago Contra Entrega</p>
+<p id="nos-pago-entrega" style="margin-bottom:10px">Pagá tu pedido al momento de recibirlo. Pago directo al agente designado.</p>
+<p style="font-weight:700;margin-bottom:4px">Cheque</p>
+<p id="nos-pago-cheque">Girado a nombre de Fernando F. Martínez Flores (Representante Legal).</p>
+</div>
+</details>
+</div>
+</section>
+</div></section>
+<section class="page tienda-page" id="tienda" aria-labelledby="pg-tienda-title">
+<h1 class="pg-tienda-titulo" id="pg-tienda-title">Tienda</h1>
+<p class="pg-tienda-intro">Elegí nuestros productos y comprá desde el catálogo en línea.</p>
+<a class="pg-tienda-cta" href="https://pgdelcampo.catalog.kyte.site" target="_blank" rel="noopener noreferrer">🛒 Tienda en Línea</a>
+<section class="pg-productos" aria-labelledby="pg-productos-title">
+<h2 id="pg-productos-title">Nuestros productos</h2>
+<p class="pg-productos-sub">Elegí y pedí en la tienda en línea.</p>
+<ul class="pg-prod-grid">
+<li class="pg-prod"><a class="pg-prod-link" href="https://pgdelcampo.catalog.kyte.site/cafe" target="_blank" rel="noopener noreferrer" aria-label="Café: ver en la tienda y pedir"><span class="pg-prod-foto" aria-hidden="true">☕</span><span class="pg-prod-nombre">Café</span><span class="pg-prod-desc">Tostado y molido.</span><span class="pg-prod-precio"></span><span class="pg-prod-btn">Ver y pedir</span></a></li>
+<li class="pg-prod"><a class="pg-prod-link" href="https://pgdelcampo.catalog.kyte.site/cereales" target="_blank" rel="noopener noreferrer" aria-label="Pinolillo: ver en la tienda y pedir"><span class="pg-prod-foto" aria-hidden="true">🥣</span><span class="pg-prod-nombre">Pinolillo</span><span class="pg-prod-desc">Bebida tradicional nicaragüense.</span><span class="pg-prod-precio"></span><span class="pg-prod-btn">Ver y pedir</span></a></li>
+<li class="pg-prod"><a class="pg-prod-link" href="https://pgdelcampo.catalog.kyte.site/cereales" target="_blank" rel="noopener noreferrer" aria-label="Pinol: ver en la tienda y pedir"><span class="pg-prod-foto" aria-hidden="true">🌾</span><span class="pg-prod-nombre">Pinol</span><span class="pg-prod-desc">El sabor tradicional de Nicaragua.</span><span class="pg-prod-precio"></span><span class="pg-prod-btn">Ver y pedir</span></a></li>
+<li class="pg-prod"><a class="pg-prod-link" href="https://pgdelcampo.catalog.kyte.site/humus" target="_blank" rel="noopener noreferrer" aria-label="Humus de lombriz: ver en la tienda y pedir"><span class="pg-prod-foto" aria-hidden="true">🌱</span><span class="pg-prod-nombre">Humus de lombriz</span><span class="pg-prod-desc">Abono 100% orgánico. Presentaciones de 11, 25, 50 y 100 libras.</span><span class="pg-prod-precio"></span><span class="pg-prod-btn">Ver y pedir</span></a></li>
+</ul>
+<p class="pg-productos-nota">Precios y presentaciones en la tienda · Entrega en 1 a 3 días</p>
+</section>
+</section>
+<section aria-labelledby="tarjeta-title" class="page tarjeta-page" id="tarjeta"><div class="section-head"><div class="eyebrow">CLUB PG DEL CAMPO</div><h1 id="tarjeta-title">Mi Tarjeta <span>⭐</span></h1><p>Consultá tus estrellas y guardá tu pase de Google Wallet. Ganás una estrella por cada compra confirmada.</p></div>
+<div class="card-columns"><article class="loyalty-card"><div class="loyalty-brand"><span>PG DEL CAMPO</span><span>CLIENTE FRECUENTE</span></div><h2>Tu progreso</h2><p>Consultá cuántas compras llevás hacia la 10.ª.</p><div aria-label="Consultá tu saldo para ver tus estrellas" class="stars" id="stars"><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span></div><div class="progress"><span id="progress-fill"></span></div><p aria-live="polite" class="card-status" id="card-summary">Tu saldo aparecerá después de una consulta válida.</p><small>Las solicitudes y las compras sin confirmar no suman estrellas.</small></article>
+<article class="panel"><div id="pg-cuenta">
       <section class="pg-account" aria-labelledby="pg-account-heading">
         <h3 id="pg-account-heading">Ingresar o crear mi usuario</h3>
-        <p>Usá tu correo y contraseña. Para consultar tu Tarjeta necesitás verificar el correo, la aprobación del negocio y tu PIN de 6 dígitos.</p>
+        <p>Usá tu correo y contraseña. Para consultar tu Tarjeta necesitás verificar el correo, la aprobación del negocio. No necesitás PIN ni SMS.</p>
         <form id="pg-login-form">
           <label for="pg-email">Correo electrónico<input id="pg-email" type="email" autocomplete="username" placeholder="Tu correo electrónico" required></label>
           <label for="pg-password">Contraseña<input id="pg-password" type="password" autocomplete="current-password" maxlength="256" placeholder="Mínimo 12 caracteres para crear cuenta" required></label>
+          <div class="pg-registration-details"><h4>Datos para crear tu usuario</h4><label for="pg-reg-name">Nombre del cliente<input id="pg-reg-name" type="text" maxlength="80" autocomplete="name" placeholder="Tu nombre"></label><label for="pg-reg-phone">WhatsApp asociado a tus compras<input id="pg-reg-phone" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" placeholder="8 dígitos"></label></div>
           <label for="pg-repeat">Confirmar contraseña (para crear cuenta)<input id="pg-repeat" type="password" autocomplete="new-password" maxlength="256" placeholder="Repetí la contraseña"></label>
           <label class="pg-consent" for="pg-consent"><input id="pg-consent" type="checkbox">Acepto el uso de mi correo y WhatsApp para gestionar el acceso a mi Tarjeta.</label>
           <button id="pg-login" type="submit" disabled>Ingresar</button>
@@ -730,914 +914,346 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
         <form id="pg-request-form" hidden>
           <label for="pg-name">Nombre del cliente<input id="pg-name" type="text" maxlength="80" placeholder="Tu nombre"></label>
           <label for="pg-phone">WhatsApp a vincular<input id="pg-phone" type="tel" inputmode="numeric" maxlength="8" placeholder="8 dígitos"></label>
-          <button id="pg-request" type="submit" disabled>Solicitar vinculación</button>
-        </form>
-        <form id="pg-pin-form" hidden>
-          <label for="pg-new-pin">Crear PIN de 6 dígitos<input id="pg-new-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 dígitos"></label>
-          <label for="pg-confirm-pin">Confirmar PIN<input id="pg-confirm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repetí el PIN"></label>
-          <button id="pg-save-pin" type="submit" disabled>Guardar mi PIN</button>
+          <label class="pg-consent" for="pg-request-consent"><input id="pg-request-consent" type="checkbox">Acepto el uso de mi correo y WhatsApp para vincular mi Tarjeta.</label><button id="pg-request" type="submit" disabled>Guardar datos y solicitar aprobación</button>
         </form>
         <p id="pg-account-status" role="status" aria-live="polite">Cargando acceso seguro. Si no se habilitan los botones, comprobá la conexión y que todos los archivos de acceso estén publicados.</p>
         <noscript>Las casillas están disponibles, pero necesitás habilitar JavaScript para crear una cuenta o iniciar sesión.</noscript>
       </section>
-    </div>
-    <div class="splash-input-group">
-      <div class="splash-phone-wrap">
-        <input type="password" id="clubPin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-label="PIN de 6 dígitos" placeholder="PIN" class="splash-prefix" style="width:110px;min-width:110px;border:0;background:#244a38;color:#fff;text-align:center;border-radius:12px 0 0 12px;font-size:18px">
-        <input type="tel" id="clientPhone" readonly aria-label="WhatsApp de la Tarjeta aprobada" class="splash-phone-input" placeholder="WhatsApp vinculado" maxlength="8" onkeypress="evaluarEnterAcceso(event)">
-      </div>
-      <button class="splash-btn-primary" onclick="verMisSellosYEntrar()">
-        <span class="btn-shine"></span>
-        Consultar Estrellas y Comprar →
-      </button>
-    </div>
-
-    <button class="splash-skip" onclick="entrarComoInvitado()">Continuar sin fidelidad →</button>
-
-    <div id="clientStampResult" class="splash-result"></div>
-    
-  </div>
+    </div><h2>Consultá tu tarjeta</h2><p>Ingresá con tu correo verificado y cuenta aprobada. El WhatsApp vinculado aparece automáticamente.</p><form action="#tarjeta" id="card-form" method="get"><label for="card-phone">Número de WhatsApp</label><div class="phone"><span>+505</span><input autocomplete="tel-national" id="card-phone" readonly inputmode="numeric" maxlength="8" name="telefono" pattern="[5678][0-9]{7}" placeholder="8 dígitos" required="" type="tel"/></div><button class="btn green" id="lookup-button" type="submit">Consultar estrellas</button></form><p class="status" id="lookup-status" role="status">Verificá tu correo y esperá la aprobación para consultar tus estrellas.</p><button class="btn wallet" id="wallet-button" type="button">⭐ Guardar en Google Wallet</button><small id="wallet-status">Se abre tu Tarjeta del Club, donde podés guardar el pase en Google Wallet.</small></article></div>
+<article class="panel"><h2>Descuentos y premio</h2><div id="discount-summary"><p>Hay dos tipos de descuento y se suman:</p><ul style="margin:8px 0 8px 20px"><li><strong>Por monto de compra:</strong> 1% desde C$600, 2% desde C$1,200 y 3% desde C$1,800.</li><li><strong>Por fidelidad:</strong> 2% adicional en tu compra siguiente, después de completar 10 compras confirmadas.</li></ul></div><div class="tiers" id="discount-tiers"></div><p class="muted">Los descuentos se aplican en tu recibo una vez confirmado el pago, por cualquier método. El envío aparece en tu pedido cuando aplica en tu zona.</p></article>
+<article class="panel order"><div><div class="eyebrow">PARA CLIENTES RECURRENTES</div><h2>Pedí por WhatsApp</h2><p>Revisá los productos en la tienda y contanos qué querés. Nosotros registramos tu pedido con tus descuentos y sumamos tu estrella cuando confirmamos el pago.</p><a class="textlink" href="https://pgdelcampo.catalog.kyte.site" rel="noopener noreferrer" target="_blank">Ver productos en la tienda</a></div><form action="#tarjeta" id="request-form" method="get"><div class="form-grid"><div><label for="request-name">Nombre</label><input autocomplete="name" id="request-name" maxlength="80" name="nombre" required=""/></div><div><label for="request-phone">WhatsApp · 8 dígitos</label><input id="request-phone" inputmode="numeric" maxlength="8" name="whatsapp" pattern="[5678][0-9]{7}" required="" type="tel"/></div></div><label for="request-items">Productos y cantidades</label><textarea id="request-items" maxlength="1000" name="detalle" placeholder="Escribí qué productos querés y sus cantidades." required="" rows="3"></textarea><div class="form-grid"><div><label for="request-zone">Entrega</label><select id="request-zone" name="entrega"><option>Entrega a coordinar</option><option>Jinotepe</option><option>Dolores</option><option>Diriamba</option><option>San Marcos</option><option>Otro destino a convenir</option></select></div><div><label for="request-address">Dirección o referencia</label><input id="request-address" maxlength="240" name="direccion"/></div></div><button class="btn whatsapp" id="request-button" type="submit">Abrir WhatsApp con mi pedido</button><p class="status" id="request-status" role="status">Abrir WhatsApp no envía el mensaje: debés tocar Enviar. No registra una compra ni una estrella.</p></form></article>
+<div class="panel soft"><strong>¿Preferís comprar directamente?</strong><p>Comprá en la tienda en línea y usá siempre el mismo WhatsApp de 8 dígitos. Cuando confirmemos tu pago, aplicamos tus descuentos en el recibo y sumamos tu estrella.</p><a class="btn gold" href="https://pgdelcampo.catalog.kyte.site" rel="noopener noreferrer" target="_blank">Ir a la tienda</a></div>
+</section>
+<section class="page asesoria-page" id="asesoria">
+<div class="container">
+<h2 class="section-title">Asesoría Digital</h2>
+<div class="ase-hero">
+<h3><i aria-hidden="true" class="fas fa-seedling">🌱</i> Manual Técnico — Humus de Lombriz Orgánico</h3>
+<p>Elemento, propiedades, métodos de elaboración y aplicación. Producto 100% natural de Productos Globales del Campo, Jinotepe–Carazo, Nicaragua.</p>
+<div class="ase-pres">
+<span class="ase-chip">11 Libras</span>
+<span class="ase-chip">25 Libras</span>
+<span class="ase-chip">50 Libras</span>
+<span class="ase-chip">100 Libras</span>
 </div>
-
-<!-- CONTENEDOR PRINCIPAL DEL CATÁLOGO DE LA TIENDA -->
-<div id="contenedor-catalogo-principal" style="display: none;">
-  <header class="banner">
-    <div class="banner-inner">
-      <div class="brand">
-        <img src="logo.png" alt="Productos Globales del Campo" class="brand-logo-img">
-      </div>
-    </div>
-    <div class="container">
-      <div class="banner-hero">
-        <h1>Catálogo Digital de Distribución</h1>
-        <p>Arma tu orden en línea, gestiona tus beneficios de lealtad exclusivos para clientes minoristas a domicilio y despacha de forma directa mediante nuestra pasarela WhatsApp.</p>
-      </div>
-    </div>
-  </header>
-
-  <main class="container" style="margin-top: 40px;">
-    <div class="shop-layout">
-      <div>
-        <div class="catalog-title">Catálogo de Productos Disponibles</div>
-        <div id="products-grid" class="products-grid">
-          <p style="padding: 20px; color: var(--text-muted);">Cargando catálogo oficial de productos...</p>
-        </div>
-      </div>
-
-      <div id="seccion-pedido-checkout">
-        <div class="cart-panel">
-          <div class="internal-stamp-card">
-            <h4>Panel de Fidelidad Activo</h4>
-            <div id="internalStampContent">
-              <p style="font-size: 12px; opacity:0.85;">Sesión de cliente enlazada correctamente.</p>
-            </div>
-          </div>
-
-          <div class="panel-section-title">Resumen de Pedido <span id="cart-count" style="font-size: 12px; font-weight:normal; margin-left:auto;">0 Items</span></div>
-          <div id="cart-items" class="cart-items-container">
-            <div class="cart-empty">El carrito está vacío</div>
-          </div>
-
-          <div class="panel-section-title" style="margin-top: 20px;">Datos de Envío y Pago</div>
-          <div class="form-group">
-            <label>Nombre Completo / Razón Social:</label>
-            <input type="text" id="cliente-nombre" placeholder="Ej: Fernando Gutiérrez">
-          </div>
-          <div class="form-group">
-            <label>Número Telefónico (Fidelizado):</label>
-            <input type="tel" id="cliente-tel" readonly style="background-color:#eef0ee; cursor:not-allowed;">
-            <small class="campo-ayuda">Usamos tu WhatsApp para avisarte cuando el pedido esté listo.</small>
-          </div>
-          <div class="form-group">
-            <label>Dirección Física de Destino:</label>
-            <input type="text" id="cliente-dir" placeholder="Ej: Costado sur de Iglesia San Antonio">
-            <small class="campo-ayuda">Dirección exacta: barrio, frente a qué, o punto de referencia.</small>
-          </div>
-          <div class="form-group">
-            <label>Zona / Modalidad de Envío:</label>
-            <select id="zona-envio" onchange="calcularTotales()">
-              <option value="0" data-nombre="Comercios y Distribuidores">Comercios y Distribuidores (Sin Fidelidad)</option>
-              <option value="20" data-nombre="Envío a Domicilio / Jinotepe">Envío a Domicilio - Jinotepe, Dolores, Diriamba, San Marcos (C$ 20.00)</option>
-              <option value="-1" data-nombre="Envío a Convenir (Departamentos)">Departamentos - A Convenir</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Método de Pago Preferido:</label>
-            <select id="metodo-pago">
-              <option value="lafise">Transferencia / QR / Alias ACH LAFISE Bancentro</option>
-              <option value="contra_entrega">Pago Contra Entrega (Efectivo / Transferencia al recibir)</option>
-            </select>
-          </div>
-
-          <div class="panel-section-title" style="margin-top: 20px;">Desglose de Cuenta</div>
-          <div class="totals-line"><span>Subtotal Neto:</span><strong id="subtotal">C$ 0.00</strong></div>
-          <div class="totals-line" id="linea-desc-aplicado" style="display:none;">
-            <span id="label-porcentaje-desc" class="discount-label">Descuento Aplicado:</span>
-            <strong id="monto-desc-aplicado" class="discount-label">- C$ 0.00</strong>
-          </div>
-          <div class="totals-line"><span>Costo de Envío:</span><strong id="costo-envio">C$ 0.00</strong></div>
-          <div class="totals-line total"><span>TOTAL NETO A PAGAR:</span><strong id="total-pagar">C$ 0.00</strong></div>
-
-          <div class="notice-cash"><b>CONTADO:</b> tu pedido queda registrado como orden. El pago se coordina al confirmar — por WhatsApp te decimos cómo seguimos.</div>
-          <div class="notice-antes-del-boton">Revisá tus datos antes de confirmar. El pedido se cierra cuando nos escribís por WhatsApp.</div>
-
-          <button id="btn-whatsapp" class="btn-action btn-whatsapp" onclick="procesarPagoWhatsApp()" disabled>
-            Confirmar Pedido por WhatsApp
-          </button>
-          <button id="btn-recibo" class="btn-action btn-recibo" onclick="generarEImprimirRecibo()" disabled>
-            Generar Orden de Pedido
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <a href="#seccion-pedido-checkout" class="floating-cart-badge" id="floatingCartBadge">
-    <span>Ver Orden</span>
-    <span class="floating-count" id="cart-count-badge">0</span>
-  </a>
-
-  <footer class="pie-pagina">
-    <p>© Productos Globales del Campo 2025 - Todos los derechos Reservados.</p>
-    <p>Carazo/Jinotepe, Nicaragua</p>
-    <p>WhatsApp: 505 5797 3097</p>
-    <p style="font-size:10px;opacity:.75;">Versión 2026-11-24 · estrellas por compra confirmada</p>
-  </footer>
 </div>
-
-<!-- MODAL DE RECIBO DIGITAL -->
-<div id="receipt-modal" class="modal">
-  <div class="modal-content">
-    <div class="modal-header no-print">
-      <h3 style="font-family: 'Fraunces', serif; color:var(--primary);">Orden de Pedido</h3>
-      <button class="btn-close-modal" onclick="cerrarModalRecibo()">X</button>
-    </div>
-
-    <div id="rec-body" style="font-size: 12.5px; font-family:monospace; color:#333; line-height:1.4;">
-      <div style="text-align:center; font-weight:bold; margin-bottom:2px;">PG DEL CAMPO</div>
-      <div style="text-align:center; font-size:10.5px;">RÚC: 0452907730000U</div>
-      <div style="text-align:center; font-size:10px; font-weight:bold; margin-bottom:2px;">Régimen de Cuota Fija</div>
-      <div style="text-align:center; font-size:10.5px; margin-bottom:8px;">Jinotepe, Carazo, Nicaragua</div>
-
-      <div style="margin-bottom:4px;"><strong>Pedido No.:</strong> <span id="rec-num">0000000</span></div>
-      <div style="margin-bottom:8px;"><strong>Fecha Emisión:</strong> <span id="rec-date">--/--/----</span></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div id="rec-cliente-info" style="margin-bottom:8px;"></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="font-weight:bold; margin-bottom:4px;">ITEMS COMPRADOS:</div>
-      <div id="rec-items-list"></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="display: flex; justify-content:space-between;"><span>SUBTOTAL:</span><span id="rec-subtotal">C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between; display:none;" id="rec-linea-desc"><span id="rec-desc-label">DESCUENTO:</span><span id="rec-desc-monto">- C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between;"><span>ENVÍO:</span><span id="rec-envio">C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between; font-weight:bold; font-size:14px; margin-top:6px;"><span>TOTAL COMPRA:</span><span id="rec-total-monto">C$ 0.00</span></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="background:#f4f4f6; padding:10px; border-radius:6px; margin:8px 0; font-size: 11px; text-align:center;">
-        <p style="font-size:10.5px; color:#444; margin-bottom: 6px;">
-          <strong>Titular:</strong> Fernando Martínez. <br>
-          <em>Representante Legal PG del Campo. </em><br>
-          <strong>Cuenta LAFISE:</strong> 140051265 <br>
-          <strong>Alias ACH/Móvil LAFISE:</strong> <span style="background:#e0e7ff; color:#1e40af; padding:2px 6px; border-radius:4px; font-weight:bold;">5797 3097</span>
-        </p>
-        <div class="no-print">
-          <strong>Pago Directo LAFISE:</strong><br>
-          <a id="rec-lafise-link" href="#" target="_blank" style="color:var(--primary); font-weight:bold; word-break:break-all; display:inline-block; margin-top:4px;">---</a>
-          <a id="rec-lafise-btn" href="#" target="_blank" class="btn-action btn-lafise-direct">Ahora con LAFISE</a>
-        </div>
-        <div style="margin-top:10px;">
-          <p style="font-size: 10px; font-weight:bold; color: #555; margin-bottom:4px;">Escanea para pagar el monto exacto:</p>
-          <img id="rec-lafise-qr" src="" alt="QR Pago LAFISE" style="width:140px; height: 140px; border:1px solid #ddd; padding: 4px; background:#fff; border-radius:6px;">
-        </div>
-      </div>
-
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-      <p style="text-align:center; font-size:11px; font-weight:bold; color:var(--primary); margin-top:8px;">BS"D<br>Todo lo Bueno viene de Dios, con su ayuda todo es posible realizar!</p>
-    </div>
-    
-    <button class="btn-action btn-recibo no-print" style="margin-top:15px;" onclick="window.print()">Mandar a Impresora</button>
-  </div>
+<!-- 1. ¿Qué es? -->
+<details class="ase-details" open="">
+<summary><i aria-hidden="true" class="fas fa-circle-question">❓</i> 1. ¿Qué es el Humus de Lombriz?<i aria-hidden="true" class="fas fa-chevron-down chev">⌄</i></summary>
+<div class="ase-body">
+<p>El Humus de Lombriz (también llamado vermicompost o lombricompost) es un abono orgánico 100% natural que resulta de la digestión de materia orgánica por parte de la lombriz roja californiana (<em>Eisenia foetida</em>). Durante su paso por el tubo digestivo de la lombriz, los residuos vegetales se transforman en un material estable, fino, inodoro y de color oscuro, cargado de nutrientes y de una enorme población de microorganismos benéficos.</p>
+<p>A diferencia de los fertilizantes químicos, el humus de lombriz no quema las plantas, mejora la estructura del suelo y libera sus nutrientes de forma gradual. Es apto para agricultura orgánica, hortalizas, frutales, café, ornamentales, viveros y jardinería.</p>
+<div class="ase-frase"><strong>En una frase:</strong> El Humus de Lombriz Orgánico PG del Campo es un mejorador de suelo y abono completo que nutre la planta y, al mismo tiempo, regenera la vida del suelo.</div>
+<h4>Elemento y naturaleza del producto</h4>
+<ul class="ase-list">
+<li><strong>Origen:</strong> 100% orgánico, obtenido por lombricultura controlada.</li>
+<li><strong>Aspecto:</strong> material granular fino, suelto, color café oscuro a negro.</li>
+<li><strong>Olor:</strong> a tierra de bosque; sin olores desagradables.</li>
+<li><strong>Reacción (pH):</strong> neutro, entre 6,5 y 7,5.</li>
+<li><strong>Seguridad:</strong> inocuo para personas, animales y plantas; no tóxico.</li>
+</ul>
 </div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, child, set, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBfPmfE6axd_W0Z80b0L-Jbjy6q7l9_NTk",
-  authDomain: "productos-globales-campo.firebaseapp.com",
-  databaseURL: "https://productos-globales-campo-default-rtdb.firebaseio.com",
-  projectId: "productos-globales-campo",
-  storageBucket: "productos-globales-campo.firebasestorage.app",
-  messagingSenderId: "938958452862",
-  appId: "1:938958452862:web:3b618567dae9aa01b7c02f",
-  measurementId: "G-MKD9T10DP3"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-/* Ayudante expuesto para que el boton de Google Wallet (script normal) pueda
-   leer las estrellas/compras REALES del cliente desde Firebase. */
-/* El saldo y Wallet solo salen del servidor después de validar el PIN. */
-window.PG_walletData = async function(tel){ return window.PGClub.consultar(tel); };
-window.PG_walletUpdate = function(tel){ return window.PGClub.wallet(tel,'update').catch(()=>{}); };
-
-/* Autenticación anónima requerida por las reglas de la base de datos. */
-
-
-let carrito = [];
-let productosData = {};
-/* ---- Enlaces a productos en Kyte ---- */
-const KYTE_STORE_URL='https://pgdelcampo.kyte.site';
-const KYTE_SEED={'café del campo clásico 400gr':'https://pgdelcampo.kyte.site'};
-function kyteDe(p){ var u=(p&&(p.kyteUrl||p.kyte_url))||''; if(u&&u.trim()) return /^https:\/\/proglodelcampo(?:\.catalog)?\.kyte\.site(?:\/|$)/i.test(u.trim()) ? KYTE_STORE_URL : u.trim(); var n=((p&&p.nombre)||'').trim().toLowerCase(); return KYTE_SEED[n]||KYTE_STORE_URL; }
-let clienteTotalComprasHistorial = 0;
-let clienteMontoTotalHistorial = 0;
-let tienePremioActivo = false;
-window.PG_clearClubState=function(){tienePremioActivo=false;clienteTotalComprasHistorial=0;clienteMontoTotalHistorial=0;};
-const numeroDestinoWhatsApp = "50557973097";
-
-/* ===== CONFIG DE FIDELIDAD (editable desde panel.html) ===== */
-let configFidelidad = {
-  comprasPorPremio: 10,
-  porcentajePremio: 2,
-  alertaCerca: 2,
-  volumen: [ {min:600,pct:1}, {min:1200,pct:2}, {min:1800,pct:3} ]
-};
-async function cargarConfigFidelidad(){
-  try{
-    const snap = await get(child(ref(db),'config/fidelidad'));
-    if(snap.exists()){
-      const c = snap.val();
-      if(c.comprasPorPremio) configFidelidad.comprasPorPremio = parseInt(c.comprasPorPremio);
-      if(c.porcentajePremio!=null) configFidelidad.porcentajePremio = parseFloat(c.porcentajePremio);
-      if(c.alertaCerca!=null) configFidelidad.alertaCerca = parseInt(c.alertaCerca);
-      if(Array.isArray(c.volumen) && c.volumen.length) configFidelidad.volumen = c.volumen;
-    }
-  }catch(e){ console.warn('config fidelidad:', e); }
-}
-function calcDescuentos(subtotal, esDistribuidor){
-  let porcVolumen = 0;
-  const tiers = [...configFidelidad.volumen].sort((a,b)=>parseFloat(a.min)-parseFloat(b.min));
-  for(const t of tiers){ if(subtotal > parseFloat(t.min)) porcVolumen = (parseFloat(t.pct)||0)/100; }
-  const porcFidelidad = (tienePremioActivo && !esDistribuidor) ? ((configFidelidad.porcentajePremio||0)/100) : 0;
-  const porcVolumenEfectivo = esDistribuidor ? 0 : porcVolumen;
-  return { porcTotal: porcVolumenEfectivo + porcFidelidad };
-}
-
-/* ===== INTRO SPLASH ANIMATION ===== */
-(function() {
-  // Generate ambient particles
-  var pc = document.getElementById('introParticles');
-  if (pc) {
-    var count = window.innerWidth < 500 ? 18 : 40;
-    for (var i = 0; i < count; i++) {
-      var g = document.createElement('div');
-      g.className = 'grain';
-      var sz = Math.random() * 4 + 1;
-      g.style.width = sz + 'px';
-      g.style.height = sz + 'px';
-      g.style.left = Math.random() * 100 + '%';
-      g.style.bottom = -(Math.random() * 15) + '%';
-      g.style.animationDuration = (Math.random() * 14 + 7) + 's';
-      g.style.animationDelay = (Math.random() * 6) + 's';
-      // Randomize colors between gold and green
-      var isGold = Math.random() > 0.55;
-      g.style.background = isGold
-        ? 'rgba(200,150,62,' + (Math.random()*0.3+0.1).toFixed(2) + ')'
-        : 'rgba(142,176,87,' + (Math.random()*0.2+0.06).toFixed(2) + ')';
-      pc.appendChild(g);
-    }
-  }
-
-  // Spawn sparkle accents after logo lands
-  var logo = document.querySelector('.intro-logo');
-  if (logo) {
-    logo.addEventListener('animationend', function() {
-      var sparkles = ['✦', '✧', '⟡', '·'];
-      var splash = document.getElementById('pantalla-bienvenida');
-      for (var s = 0; s < 8; s++) {
-        var sp = document.createElement('div');
-        sp.className = 'intro-sparkle';
-        sp.textContent = sparkles[Math.floor(Math.random()*sparkles.length)];
-        sp.style.left = (Math.random() * 50 + 25) + '%';
-        sp.style.top = (Math.random() * 25 + 22) + '%';
-        sp.style.animationDelay = (Math.random() * 0.4) + 's';
-        sp.style.color = Math.random() > 0.5 ? '#c8963e' : '#8eb057';
-        splash.appendChild(sp);
-        // Cleanup
-        (function(el){ setTimeout(function(){ el.remove(); }, 1400); })(sp);
-      }
-    }, { once: true });
-  }
-
-  // Auto-transition to loyalty screen
-  var introEl = document.getElementById('pantalla-bienvenida');
-  var INTRO_DURATION = 3800; // ms
-  setTimeout(function() {
-    if (introEl) {
-      introEl.classList.add('fade-out');
-      setTimeout(function() {
-        introEl.style.display = 'none';
-      }, 850);
-    }
-  }, INTRO_DURATION);
-
-  // Allow skip on tap/click
-  if (introEl) {
-    introEl.addEventListener('click', function() {
-      introEl.classList.add('fade-out');
-      setTimeout(function() {
-        introEl.style.display = 'none';
-      }, 850);
-    }, { once: true });
-  }
-})();
-
-/* ===== PARTICLES GENERATOR ===== */
-(function generateParticles() {
-  const container = document.getElementById('splashParticles');
-  if (!container) return;
-  const count = window.innerWidth < 500 ? 15 : 30;
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot';
-    const size = Math.random() * 6 + 2;
-    dot.style.width = size + 'px';
-    dot.style.height = size + 'px';
-    dot.style.left = Math.random() * 100 + '%';
-    dot.style.bottom = -(Math.random() * 20) + '%';
-    dot.style.animationDuration = (Math.random() * 12 + 8) + 's';
-    dot.style.animationDelay = (Math.random() * 8) + 's';
-    container.appendChild(dot);
-  }
-})();
-
-/* ===== GENERADOR DINÁMICO DE ENLACE Y QR LAFISE BANCENTRO ===== */
-function generarUrlLafise(monto, numeroRecibo) {
-  const montoFormateado = monto.toFixed(2);
-  const referenciaFactura = `REC-${numeroRecibo}`;
-  const concepto = encodeURIComponent('Compra Productos PG del Campo');
-  return `https://digital.lafise.com/?BANK=BLNI&ACCOUNT_NUMBER=140051265&AMOUNT=${montoFormateado}&REFERENCE=${encodeURIComponent(referenciaFactura)}&CONCEPT=${concepto}`;
-}
-
-window.evaluarEnterAcceso = function(event) {
-  if (event.key === "Enter") { window.verMisSellosYEntrar(); }
-};
-
-/* ===== GUEST ENTRY ===== */
-window.entrarComoInvitado = function() {
-  window.PGClub.reset();
-  tienePremioActivo=false;clienteTotalComprasHistorial=0;clienteMontoTotalHistorial=0;
-  const overlay = document.getElementById('pantalla-fidelidad-inicial');
-  overlay.classList.add('leaving');
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('contenedor-catalogo-principal').style.display = 'block';
-    document.getElementById('cliente-tel').value = '';
-    document.getElementById('cliente-tel').readOnly=false;
-    document.getElementById('cliente-tel').style.cssText='background-color:white;cursor:text';
-    document.getElementById('cliente-nombre').value = '';
-    const miniPanel = document.getElementById('internalStampContent');
-    miniPanel.innerHTML = `<div style="font-size:12.5px;line-height:1.4;"><p><strong>Modo:</strong> Invitado (Sin fidelidad)</p><p style="opacity:0.7;font-size:11px;">Registra tu teléfono la próxima vez para acumular estrellas.</p></div>`;
-  }, 550);
-};
-
-async function cargarCatalogoProductos() {
-  const grid = document.getElementById("products-grid");
-  try {
-    const snapshot = await get(child(ref(db), "productos"));
-    if (snapshot.exists()) {
-      productosData = snapshot.val();
-      grid.innerHTML = "";
-      Object.keys(productosData).forEach(key => {
-        const item = productosData[key];
-        const stock = parseInt(item.stock || 0);
-        const precio = parseFloat(item.precio || 0);
-        grid.innerHTML += `
-        <div class="product-card">
-          <a href="${kyteDe(item)}" target="_blank" rel="noopener" title="Ver este producto en Kyte">${item.imagen ? `<img class="product-image" src="${item.imagen}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="product-image-fallback" style="display:none;"></div>` : '<div class="product-image-fallback"></div>'}</a>
-          <div class="product-info">
-            <h4 class="product-name">${item.nombre}</h4>
-            <p style="font-size:10.5px; color:var(--text-muted); margin-bottom:5px;">Disponibles: ${stock} unidades</p>
-            <div class="product-price">C$ ${precio.toFixed(2)}</div>
-            <button class="btn-add" ${stock <= 0 ? 'disabled' : ''} onclick="agregarAlCarrito('${key}')">
-              ${stock <= 0 ? 'Agotado' : '+ Anexar Pedido'}
-            </button>
-            ${`<a href="${kyteDe(item)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:6px;font-size:11px;color:var(--accent,#c8963e);text-decoration:none;font-weight:600;">Ver en Kyte ↗</a>`}
-          </div>
-        </div>`;
-      });
-    } else {
-      grid.innerHTML = "<p style='padding:20px; color:var(--text-muted);'>No hay productos registrados en el inventario actual.</p>";
-    }
-  } catch (err) {
-    console.error("Error catálogo:", err);
-    grid.innerHTML = "<p style='padding:20px; color:#dc3545;'>Error al sincronizar inventario</p>";
-  }
-}
-
-window.verMisSellosYEntrar = async function() {
-  const telefono = document.getElementById("clientPhone").value.trim();
-  const resultadoDiv = document.getElementById("clientStampResult");
-  if (!/^[5678]\d{7}$/.test(telefono) || !/^\d{6}$/.test(document.getElementById("clubPin").value)) {
-    alert("Ingresá con tu correo, actualizá tu vinculación e introducí el PIN de 6 dígitos.");
-    return;
-  }
-  resultadoDiv.innerHTML = "<p class='client-placeholder'>Estableciendo conexión segura...</p>";
-  try {
-    const data = await window.PGClub.consultar(telefono);
-    let totalCompras = data.compras;
-    let nombreCliente = data.nombre || 'Cliente Frecuente';
-    let estrellasEnRevision = data.pendientes || 0;
-    clienteTotalComprasHistorial = totalCompras;
-    clienteMontoTotalHistorial = data.monto_total || 0;
-    const nombreSeguro = nombreCliente.replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-    const N = data.ciclo || configFidelidad.comprasPorPremio || 10;
-    let sellosActuales = totalCompras % N;
-    if (sellosActuales === 0 && totalCompras > 0) {
-      sellosActuales = N;
-      tienePremioActivo = true;
-    } else {
-      tienePremioActivo = false;
-    }
-    let resumenTexto = totalCompras === 0
-      ? "¡Bienvenido a PG del Campo! Estás por iniciar tu primera tarjeta digital de estrellas."
-      : `¡Hola de nuevo, <strong>${nombreSeguro}</strong>! Cuentas con <strong>${totalCompras}</strong> compras en nuestro registro histórico.`;
-    
-    let html = `<p class='client-placeholder' style='margin:15px 0 10px;'>${resumenTexto}</p>`;
-    if (estrellasEnRevision > 0) {
-      html += `<div class='purchase-review-notice' role='status'>⏳ Tienes <b>${estrellasEnRevision}</b> compra${estrellasEnRevision===1?'':'s'} en revisi\u00f3n. La estrella se suma cuando confirmamos el pago.</div>`;
-    }
-    html += '<div class="stamp-grid-10">';
-    for (let i = 1; i <= N; i++) {
-      if (i <= sellosActuales) {
-        html += `<div class="stamp-slot-10 active">⭐<span class="stamp-number-10">${i}</span></div>`;
-      } else {
-        html += `<div class="stamp-slot-10">◯<span class="stamp-number-10">${i}</span></div>`;
-      }
-    }
-    html += '</div>';
-
-    if (tienePremioActivo) {
-      html += `
-      <div class="reward-banner-10">
-        ¡PROMO FIDELIDAD ACTIVADA!<br>
-        Completaste tus ${configFidelidad.comprasPorPremio || 10} compras consecutivas. Se aplicará un beneficio especial en tu carrito de compras de hoy de forma automática.
-      </div>`;
-    } else {
-      let restantes = N - sellosActuales;
-      const alertaCerca = parseInt(configFidelidad.alertaCerca || 0);
-      if (alertaCerca > 0 && restantes <= alertaCerca) {
-        html += `
-        <div class="reward-banner-10" style="background:linear-gradient(135deg,#fff3cd 0%,#ffd54f 100%);color:#7a4f00;">
-          🔔 ¡Estás muy cerca de tu premio!<br>
-          Solo te falta${restantes===1?'':'n'} <b>${restantes}</b> compra${restantes===1?'':'s'} para desbloquear tu beneficio de la ${N}ª compra.
-        </div>`;
-      } else {
-        html += `<p class='client-placeholder' style='margin-bottom:20px;font-weight:bold;color:#ffca28;'>Te faltan únicamente ${restantes} compras para desbloquear tu próximo descuento.</p>`;
-      }
-    }
-    html += `<button class="splash-btn-enter">Acceder al Catálogo de Compra</button>`;
-    resultadoDiv.innerHTML = html;
-    resultadoDiv.querySelector(".splash-btn-enter").addEventListener("click",()=>desbloquearTiendaCatalogo(telefono,nombreCliente,sellosActuales));
-    /* Asegura que el botón verde quede a la vista en pantallas pequeñas */
-    const btnEntrar = resultadoDiv.querySelector('.splash-btn-enter');
-    if (btnEntrar) {
-      setTimeout(function(){
-        try { btnEntrar.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ btnEntrar.scrollIntoView(); }
-        const ov = document.getElementById('pantalla-fidelidad-inicial');
-        if (ov) { try { ov.scrollTo({ top: ov.scrollHeight, behavior: 'smooth' }); } catch(e){ ov.scrollTop = ov.scrollHeight; } }
-        btnEntrar.classList.add('cta-flash');
-      }, 150);
-    }
-  } catch (err) {
-    console.error(err);
-    resultadoDiv.replaceChildren();
-    const aviso=document.createElement("p");aviso.className="client-placeholder";aviso.style.color="#ff8a80";aviso.textContent=err.message||"No se pudo validar el acceso.";resultadoDiv.append(aviso);
-  }
-};
-
-window.desbloquearTiendaCatalogo = function(telefono, nombre, sellos) {
-  if(!window.PGClub.autorizado(telefono)) return alert("Consultá primero con tu correo y PIN.");
-  const overlay = document.getElementById('pantalla-fidelidad-inicial');
-  overlay.classList.add('leaving');
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('contenedor-catalogo-principal').style.display = 'block';
-    document.getElementById('cliente-tel').value = telefono;
-    document.getElementById('cliente-tel').readOnly=true;
-    document.getElementById('cliente-tel').style.cssText='background-color:#eef0ee;cursor:not-allowed';
-    document.getElementById('cliente-nombre').value = nombre === 'Cliente Frecuente' ? '' : nombre;
-    const miniPanel = document.getElementById('internalStampContent');
-    miniPanel.innerHTML = `
-    <div style="font-size:12.5px;line-height:1.4;">
-      <p><strong>Teléfono:</strong> ${telefono}</p>
-      <p><strong>Estrellas Ciclo:</strong> ${sellos} de ${configFidelidad.comprasPorPremio || 10} acumuladas</p>
-      ${tienePremioActivo ? '<span style="display:inline-block;background:#ffca28;color:#10241c;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:4px;margin-top:4px;">Beneficio 10ma Compra Habilitado</span>' : ''}
-    </div>`;
-  }, 550);
-};
-
-cargarConfigFidelidad();
-cargarCatalogoProductos();
-
-window.agregarAlCarrito = function(key) {
-  const p = productosData[key];
-  if (!p) return;
-  const stock = parseInt(p.stock || 0);
-  const existing = carrito.find(i => i.key === key);
-  const cantidadActual = existing ? existing.cant : 0;
-  if (cantidadActual + 1 > stock) {
-    alert('No se puede anexar más unidades. Ha alcanzado el límite de stock de este producto.');
-    return;
-  }
-  if (existing) {
-    existing.cant += 1;
-  } else {
-    carrito.push({ key, nombre: p.nombre, precio: parseFloat(p.precio || 0), cant: 1 });
-  }
-  calcularTotales();
-};
-
-window.quitarDelCarrito = function(key) {
-  carrito = carrito.filter(i => i.key !== key);
-  calcularTotales();
-};
-
-window.calcularTotales = function() {
-  const cartContainer = document.getElementById('cart-items');
-  const totalItemsCount = carrito.reduce((acc, i) => acc + i.cant, 0);
-  document.getElementById('cart-count').innerText = `${totalItemsCount} Items`;
-  document.getElementById('cart-count-badge').innerText = totalItemsCount;
-
-  if (carrito.length === 0) {
-    cartContainer.innerHTML = '<div class="cart-empty">El carrito está vacío</div>';
-    document.getElementById('btn-whatsapp').disabled = true;
-    document.getElementById('btn-recibo').disabled = true;
-  } else {
-    document.getElementById('btn-whatsapp').disabled = false;
-    document.getElementById('btn-recibo').disabled = false;
-    cartContainer.innerHTML = "";
-    carrito.forEach(i => {
-      cartContainer.innerHTML += `
-      <div class="cart-item">
-        <div class="cart-item-details">
-          <h4>${i.nombre}</h4>
-          <p>C$ ${i.precio.toFixed(2)} x ${i.cant}</p>
-        </div>
-        <div class="cart-item-actions">
-          <strong>C$ ${(i.precio * i.cant).toFixed(2)}</strong>
-          <button class="btn-remove" onclick="quitarDelCarrito('${i.key}')">Quitar</button>
-        </div>
-      </div>`;
-    });
-  }
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const selectEnvio = document.getElementById('zona-envio');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const envio = (esAConvenir || subtotal === 0) ? 0 : envioValor;
-
-  let esDistribuidor = (envioValor === 0);
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  document.getElementById('subtotal').innerText = `C$ ${subtotal.toFixed(2)}`;
-  document.getElementById('costo-envio').innerText = esAConvenir && subtotal > 0 ? 'A convenir' : `C$ ${envio.toFixed(2)}`;
-
-  if (porcTotal > 0 && subtotal > 0) {
-    document.getElementById('linea-desc-aplicado').style.display = 'flex';
-    document.getElementById('label-porcentaje-desc').innerText = `Descuento Aplicado (${(porcTotal * 100).toFixed(0)}%):`;
-    document.getElementById('monto-desc-aplicado').innerText = `- C$ ${montoDescuento.toFixed(2)}`;
-  } else {
-    document.getElementById('linea-desc-aplicado').style.display = 'none';
-  }
-
-  document.getElementById('total-pagar').innerText = esAConvenir && subtotal > 0
-    ? `C$ ${(subtotal - montoDescuento).toFixed(2)} + envío a convenir`
-    : `C$ ${totalPagar.toFixed(2)}`;
-};
-
-async function registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, datosEnvio) {
-  const datosE = datosEnvio || {};
-  const costoEnvio = +datosE.envio || 0;
-  const zonaEnvio = datosE.zona || '';
-  const dirEnvio = datosE.dir || '';
-  const subEnvio = (datosE.subtotal != null) ? +datosE.subtotal : null;
-  const descEnvio = +datosE.descuento || 0;
-  const convEnvio = !!datosE.convenir;
-  const tel = document.getElementById('cliente-tel').value.trim();
-  const nombre = document.getElementById('cliente-nombre').value.trim() || 'Cliente General';
-  if (!tel || carrito.length === 0) return;
-
-  /* LA ESTRELLA NO SE SUMA SOLA: queda pendiente hasta que el negocio
-     confirme el pago desde el Panel Admin. */
-  const now = new Date().toISOString();
-  const compraId = 'recibo_' + numeroReciboFormateado;
-
-  // Detalle de items para el historial del cliente y los recibos del panel
-  const itemsDetalle = {};
-  carrito.forEach(item => {
-    itemsDetalle[item.key] = { cantidad: item.cant, nombre: item.nombre, precio: item.precio };
-  });
-
-  // IMPORTANTE: escritura NO destructiva con rutas especificas (update por hojas).
-  // Antes se usaba set() sobre todo el nodo del cliente y borraba su historial.
-  const u = {};
-  u['clientes/' + tel + '/nombre'] = nombre;
-  /* La estrella nace 'pendiente' dentro de la propia compra: se suma recien
-     cuando el negocio confirma el pago en el Panel Admin. */
-  u['clientes/' + tel + '/ultima_compra'] = now;
-  u['clientes/' + tel + '/ultima_compra_id'] = compraId;
-  u['clientes/' + tel + '/compras/' + compraId] = {
-    id: numeroReciboFormateado, fecha: now, numero_recibo: numeroReciboFormateado,
-    tipo: 'Venta al contado', estado: 'pendiente', total: totalPagar,
-    monto_pagado: 0, saldo_pendiente: totalPagar, origen: 'Tarjeta Fidelidad',
-    items: itemsDetalle,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    estrella: 'pendiente', estrella_monto: totalPagar, estrella_origen: 'Tarjeta Fidelidad', estrella_fecha: now
-  };
-
-  // Registro de compra (el Panel lo lee para armar Pedidos y Recibos)
-  u['compras_registro/' + compraId] = {
-    id: numeroReciboFormateado, numero_recibo: numeroReciboFormateado,
-    fecha: new Date().toLocaleString('es-NI', { timeZone: 'America/Managua' }),
-    whatsapp_cliente: tel, nombre_cliente: nombre, cliente_nombre: nombre,
-    items: itemsDetalle, total: totalPagar, monto_revertir: totalPagar,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    origen: 'Tarjeta Fidelidad'
-  };
-
-  // Transaccion (el Panel la lee en su vista de Transacciones e Inicio)
-  u['transacciones/' + compraId] = {
-    id: numeroReciboFormateado, numero_recibo: numeroReciboFormateado, fecha: now,
-    cliente: nombre, whatsapp: tel, tipo: 'Venta al contado',
-    monto: totalPagar, monto_pagado: 0, saldo_pendiente: totalPagar,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    estado: 'pendiente', metodo_pago: 'Transferencia', origen: 'Tarjeta Fidelidad'
-  };
-
-  // Descuento de inventario por ruta especifica (no sobreescribe todo el producto)
-  for (let item of carrito) {
-    const currentProd = productosData[item.key];
-    if (currentProd) {
-      const nuevoStock = Math.max(0, parseInt(currentProd.stock || 0) - item.cant);
-      u['productos/' + item.key + '/stock'] = nuevoStock;
-    }
-  }
-
-  try {
-    await window.PGClub.pedido({tel,nombre,u,recibo:numeroReciboFormateado});
-    // Mantener sincronizados los totales de esta sesion
-    /* monto_total y total_compras solo cambian cuando el negocio confirma el pago. */
-    // Refrescar el saldo del pase de Google Wallet (si el cliente ya lo guardo)
-    try{ if(typeof window.PG_walletUpdate==='function'){ window.PG_walletUpdate(tel); } }catch(e){}
-  } catch (e) {
-    console.error("Error al asentar transacciones en Firebase:", e);
-    alert('\u26a0\ufe0f No se pudo registrar la compra en el sistema: ' + (e && e.message ? e.message : e) + '\n\nRevisa tu conexi\u00f3n a internet o los permisos de la base de datos.');
-    throw e;
-  }
-}
-
-async function obtenerSiguienteRecibo() {
-  return (await window.PGClub.request('/club/recibo',{})).recibo;
-}
-
-window.procesarPagoWhatsApp = async function() {
-  if (carrito.length === 0) return alert('El carrito de compras se encuentra vacío.');
-  const cliente = document.getElementById('cliente-nombre').value.trim();
-  const telf = document.getElementById('cliente-tel').value.trim();
-  const dir = document.getElementById('cliente-dir').value.trim();
-  const selectEnvio = document.getElementById('zona-envio');
-  const nombreZona = selectEnvio.options[selectEnvio.selectedIndex].getAttribute('data-nombre');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const esDistribuidor = (envioValor === 0);
-  const metodoPago = document.getElementById('metodo-pago').value;
-
-  if (!cliente || !telf) return alert('Por favor completa los campos obligatorios de Nombre y Teléfono.');
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const envio = esAConvenir ? 0 : envioValor;
-
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
-  const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
-
-  let msj = '*PG DEL CAMPO*\n';
-  msj += '=============================\n';
-  msj += `*PEDIDO No.:* ${numeroReciboFormateado}\n`;
-  msj += `*Cliente:* ${cliente}\n`;
-  msj += `*Teléfono:* ${telf}\n`;
-  msj += '=============================\n\n';
-
-  msj += '*DETALLE DE PRODUCTOS:*\n';
-  carrito.forEach(i => {
-    msj += `${i.nombre}\n`;
-    msj += `Cantidad: ${i.cant} | Subtotal: C$ ${(i.precio * i.cant).toFixed(2)}\n`;
-  });
-
-  msj += '\n=============================\n';
-  msj += `*Subtotal:* C$ ${subtotal.toFixed(2)}\n`;
-  if (porcTotal > 0) msj += `*Descuento (${(porcTotal * 100).toFixed(0)}%):* -C$ ${montoDescuento.toFixed(2)}\n`;
-  msj += `*Modalidad Envío:* ${nombreZona}\n`;
-  msj += esAConvenir
-    ? `*Costo de Envío:* A convenir (se coordina por WhatsApp)\n`
-    : `*Costo de Envío:* C$ ${envio.toFixed(2)}${envio > 0 ? '' : ' (sin costo)'}\n`;
-  msj += `*Dirección:* ${dir || 'Comercios y Distribuidores'}\n\n`;
-
-  msj += esAConvenir
-    ? `*TOTAL (Envío por definir):* C$ ${(subtotal - montoDescuento).toFixed(2)}\n`
-    : `*TOTAL DEL PEDIDO:* C$ ${totalPagar.toFixed(2)}\n`;
-  msj += esAConvenir
-    ? '*ESTADO:* Orden registrada — falta confirmar el envío y el pago por WhatsApp\n'
-    : '*ESTADO:* Orden registrada — falta confirmar por WhatsApp\n';
-  msj += '=============================\n\n';
-
-  if (metodoPago === 'lafise') {
-    msj += '*MÉTODO DE PAGO: Transferencia / LAFISE Digital*\n';
-    msj += 'Titular de la Cuenta: *Fernando Martínez* (Representante Legal PG del Campo)\n';
-    msj += 'Cuenta N°: *140051265*\n';
-    msj += 'Alias ACH/Móvil LAFISE: *5797 3097*\n\n';
-    msj += 'Puedes realizar tu pago directo haciendo clic en el siguiente enlace:\n';
-    msj += `${urlLafiseDinamico}\n\n`;
-    msj += '_Si elegiste transferencia, podés pagar ya con el enlace o el alias de arriba._\n\n';
-  } else {
-    msj += '*MÉTODO DE PAGO: Pago Contra Entrega*\n';
-    msj += 'El cliente abonará el monto total en efectivo o mediante transferencia al momento de recibir su pedido.\n';
-    msj += '_Si elegiste contra entrega, pagás al recibir._\n\n';
-  }
-  msj += '*CÓMO SEGUIMOS*\n';
-  msj += '=============================\n';
-  msj += '1. Revisá que tus datos estén correctos.\n';
-  msj += '2. Enviá este mensaje.\n';
-  msj += '3. Te contestamos por aquí con el total final y la forma de entrega.\n\n';
-
-  msj += 'BS"D\n';
-  msj += 'Todo lo Bueno viene de Dios, con su ayuda todo es posible realizar\n';
-
-  await registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, {
-    envio: envio, zona: nombreZona, dir: dir || 'Comercios y Distribuidores',
-    subtotal: subtotal, descuento: montoDescuento, porcTotal: porcTotal,
-    convenir: esAConvenir
-  });
-
-  const mensajeFinalCodificado = encodeURIComponent(msj);
-  const ventanaWa = window.open(`https://wa.me/${numeroDestinoWhatsApp}?text=${mensajeFinalCodificado}`, '_blank');
-
-  carrito = [];
-  localStorage.removeItem('carrito');
-  document.getElementById('cliente-dir').value = "";
-  calcularTotales();
-
-  alert(`Orden ${numeroReciboFormateado} registrada ✅\nAbrimos WhatsApp para que la envíes. El pedido queda confirmado cuando nos contestás por ahí.`);
-
-  /* Si cierran WhatsApp sin enviar: la orden queda guardada pero no nos llega */
-  try{
-    let avisado = false;
-    const timer = setInterval(() => {
-      if(ventanaWa && ventanaWa.closed){
-        clearInterval(timer);
-        if(avisado) return; avisado = true;
-        setTimeout(() => {
-          alert(`Tu orden ${numeroReciboFormateado} sigue guardada, pero todavía no nos llegó.\nAbrí WhatsApp de nuevo desde el botón y dale enviar — si no, no nos enteramos.`);
-        }, 800);
-      }
-    }, 1000);
-    setTimeout(() => clearInterval(timer), 600000);
-  }catch(e){}
-};
-
-window.generarEImprimirRecibo = async function() {
-  if (carrito.length === 0) return alert('No existen artículos en tránsito.');
-  const cliente = document.getElementById('cliente-nombre').value.trim() || 'Cliente General';
-  const telf = document.getElementById('cliente-tel').value.trim() || 'N/A';
-  const dir = document.getElementById('cliente-dir').value.trim() || 'Envío Convencional';
-
-  const selectEnvio = document.getElementById('zona-envio');
-  const nombreZona = selectEnvio.options[selectEnvio.selectedIndex].getAttribute('data-nombre');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const esDistribuidor = (envioValor === 0);
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const envio = esAConvenir ? 0 : envioValor;
-
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
-  const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
-
-  document.getElementById('rec-num').innerText = numeroReciboFormateado;
-  document.getElementById('rec-date').innerText = new Date().toLocaleDateString('es-NI');
-  document.getElementById('rec-cliente-info').innerHTML = `<strong>Cliente:</strong> ${cliente}<br><strong>Teléfono:</strong> ${telf}<br><strong>Dirección:</strong> ${dir}`;
-
-  const recItems = document.getElementById('rec-items-list');
-  recItems.innerHTML = "";
-  carrito.forEach(i => {
-    recItems.innerHTML += `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${i.cant}x ${i.nombre}</span><span>C$ ${(i.precio * i.cant).toFixed(2)}</span></div>`;
-  });
-
-  document.getElementById('rec-subtotal').innerText = `C$ ${subtotal.toFixed(2)}`;
-  document.getElementById('rec-envio').innerText = esAConvenir ? 'A convenir' : `C$ ${envio.toFixed(2)}`;
-
-  if (porcTotal > 0) {
-    document.getElementById('rec-linea-desc').style.display = 'flex';
-    document.getElementById('rec-desc-label').innerText = `Descuento (${(porcTotal * 100).toFixed(0)}%):`;
-    document.getElementById('rec-desc-monto').innerText = `- C$ ${montoDescuento.toFixed(2)}`;
-  } else {
-    document.getElementById('rec-linea-desc').style.display = 'none';
-  }
-
-  document.getElementById('rec-total-monto').innerText = esAConvenir
-    ? `C$ ${(subtotal - montoDescuento).toFixed(2)} + envío a convenir`
-    : `C$ ${totalPagar.toFixed(2)}`;
-
-  const linkModal = document.getElementById('rec-lafise-link');
-  linkModal.href = urlLafiseDinamico;
-  linkModal.innerText = urlLafiseDinamico;
-
-  const btnLafise = document.getElementById('rec-lafise-btn');
-  btnLafise.href = urlLafiseDinamico;
-
-  const imgQr = document.getElementById('rec-lafise-qr');
-  imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlLafiseDinamico)}`;
-
-  await registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, {
-    envio: envio, zona: nombreZona, dir: dir || 'Comercios y Distribuidores',
-    subtotal: subtotal, descuento: montoDescuento, porcTotal: porcTotal,
-    convenir: esAConvenir
-  });
-
-  document.getElementById('receipt-modal').style.display = 'flex';
-
-  carrito = [];
-  localStorage.removeItem('carrito');
-  document.getElementById('cliente-dir').value = "";
-  calcularTotales();
-};
-
-window.cerrarModalRecibo = function() {
-  document.getElementById('receipt-modal').style.display = 'none';
-};
-</script>
-
-<!-- PWA Service Worker -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=171').then(reg => {
-      console.log('PG del Campo SW registrado:', reg.scope);
-    }).catch(err => console.warn('SW error:', err));
-  });
-}
-</script>
-<!-- ===== Boton "Agregar a Google Wallet" (PG del Campo) ===== -->
-<style>
-/* Wallet abajo; carrito en una fila superior sin superposición. */
-#gw-btn{position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:1200;
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  cursor:pointer;border:none;background:#000;color:#fff;
-  padding:10px 18px;border-radius:999px;min-height:44px;height:44px;
-  max-width:calc(100vw - 32px);white-space:nowrap;
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;
-  box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s ease}
-#gw-btn:hover{transform:translateX(-50%) translateY(-2px)}
-#gw-btn svg{width:20px;height:20px;flex-shrink:0}
-.floating-cart-badge{bottom:calc(80px + env(safe-area-inset-bottom, 0px))}
-body{padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px))}
-@media(max-width:380px){#gw-btn{font-size:12px;padding:10px 14px}}
-/* Dorado claro legible en las dos vistas de fidelidad. */
-.purchase-review-notice{
-  margin:0 0 12px;padding:10px 12px;border-radius:10px;
-  background:#253d2c;border:1px solid #d9b665;color:#ffe6a6;
-  font-size:13px;font-weight:400;line-height:1.4;text-align:left;
-}
-.purchase-review-notice b{color:#fff1c9;font-weight:800}
-
-</style>
-<button id="gw-btn" type="button" aria-label="Agregar al Google Wallet">
-  <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="#fff" stroke-width="1.6"/><path d="M3 10h18" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14" r="1.4" fill="#c8963e"/></svg>
-  Agregar a Google Wallet
+</details>
+<!-- 2. Composición y propiedades -->
+<details class="ase-details">
+<summary><i aria-hidden="true" class="fas fa-flask">🧪</i> 2. Composición y propiedades<i aria-hidden="true" class="fas fa-chevron-down chev">⌄</i></summary>
+<div class="ase-body">
+<p>La composición varía según el sustrato de origen, pero el Humus de Lombriz Orgánico PG del Campo presenta valores típicos dentro de los siguientes rangos:</p>
+<h4>Composición química (valores típicos)</h4>
+<table class="ase-table">
+<thead><tr><th>Parámetro</th><th>Rango típico</th><th>Función principal</th></tr></thead>
+<tbody>
+<tr><td>Nitrógeno total (N)</td><td>1,0–2,5%</td><td>Crecimiento y follaje</td></tr>
+<tr><td>Fósforo (P₂O₅)</td><td>0,8–2,0%</td><td>Raíces, flor y fruto</td></tr>
+<tr><td>Potasio (K₂O)</td><td>1,0–2,0%</td><td>Vigor, resistencia, calidad</td></tr>
+<tr><td>Calcio (Ca)</td><td>2,0–8,0%</td><td>Estructura celular</td></tr>
+<tr><td>Magnesio (Mg)</td><td>0,5–1,0%</td><td>Fotosíntesis (clorofila)</td></tr>
+<tr><td>Materia orgánica</td><td>30–50%</td><td>Vida y estructura del suelo</td></tr>
+<tr><td>Ácidos húmicos y fúlvicos</td><td>presentes</td><td>Absorción de nutrientes</td></tr>
+<tr><td>pH</td><td>6,5–7,5</td><td>Reacción neutra</td></tr>
+<tr><td>Humedad</td><td>30–40%</td><td>Estado del material</td></tr>
+<tr><td>Relación C/N</td><td>10–15</td><td>Abono estable y maduro</td></tr>
+</tbody>
+</table>
+<h4>Propiedades biológicas</h4>
+<p>El humus es un producto vivo: contiene miles de millones de bacterias, hongos y actinomicetos benéficos por gramo, además de enzimas y hormonas vegetales naturales (auxinas, giberelinas y citoquininas) que estimulan la germinación y el enraizamiento.</p>
+<h4>Beneficios para el suelo y la planta</h4>
+<ul class="ase-list">
+<li>Aporta nutrientes de liberación lenta: alimenta por semanas y no se lava con facilidad.</li>
+<li>No quema las raíces; se puede usar en contacto directo con la planta.</li>
+<li>Mejora la retención de agua y la aireación del suelo.</li>
+<li>Aumenta la población de microorganismos benéficos.</li>
+<li>Favorece la resistencia natural de la planta a plagas y enfermedades.</li>
+<li>Regenera suelos cansados, compactados o salinizados.</li>
+</ul>
+</div>
+</details>
+<!-- 3. Métodos de elaboración -->
+<details class="ase-details">
+<summary><i aria-hidden="true" class="fas fa-recycle">♻️</i> 3. Métodos de elaboración<i aria-hidden="true" class="fas fa-chevron-down chev">⌄</i></summary>
+<div class="ase-body">
+<p>El humus se produce mediante lombricultura: la cría controlada de la lombriz roja californiana (<em>Eisenia foetida</em>) para que transforme residuos orgánicos en abono. El proceso es sencillo pero requiere control de humedad, temperatura y alimentación.</p>
+<h4>Materiales e insumos</h4>
+<ul class="ase-list">
+<li>Lombriz roja californiana (pie de cría).</li>
+<li>Lechos, canteros o camas (madera, ladrillo, plástico o concreto) con drenaje.</li>
+<li>Estiércol maduro de ganado, caballo o cerdo; restos vegetales, cáscaras y residuos de cocina (sin cítricos ni sal en exceso).</li>
+<li>Agua limpia, malla o zaranda para el cernido y sombra (techo o malla).</li>
+</ul>
+<h4>Condiciones óptimas de crianza</h4>
+<table class="ase-table">
+<thead><tr><th>Factor</th><th>Rango recomendado</th></tr></thead>
+<tbody>
+<tr><td>Humedad del lecho</td><td>70–80% (al apretar un puñado escurren pocas gotas)</td></tr>
+<tr><td>Temperatura</td><td>15–25 °C (evitar sol directo y encharcamiento)</td></tr>
+<tr><td>pH del sustrato</td><td>6,5–7,5</td></tr>
+<tr><td>Luz</td><td>la lombriz huye de la luz; mantener el lecho sombreado</td></tr>
+<tr><td>Alimento</td><td>estiércol o residuos pre-descompuestos (nunca frescos)</td></tr>
+</tbody>
+</table>
+<h4>Proceso paso a paso</h4>
+<ol class="ase-steps">
+<li><span class="num">1</span><span><strong>Preparación del sustrato:</strong> dejar fermentar (pre-compostar) el estiércol y los residuos de 10 a 20 días, volteando y regando, hasta que pierdan el calor y el olor fuerte.</span></li>
+<li><span class="num">2</span><span><strong>Prueba de caña / pie de cría:</strong> colocar una pequeña porción de lombrices sobre el sustrato; si al día siguiente permanecen dentro, el material es seguro.</span></li>
+<li><span class="num">3</span><span><strong>Siembra de lombrices:</strong> distribuir el pie de cría sobre el lecho preparado (capa de 20–30 cm).</span></li>
+<li><span class="num">4</span><span><strong>Alimentación:</strong> añadir una capa nueva de alimento cada 8–15 días, siempre encima del lecho.</span></li>
+<li><span class="num">5</span><span><strong>Riego y control:</strong> mantener la humedad del 70–80% regando suavemente; proteger de sol, lluvia directa y hormigas.</span></li>
+<li><span class="num">6</span><span><strong>Cosecha:</strong> a los 2–3 meses, dejar de alimentar unos días y colocar alimento fresco a un lado: las lombrices migran hacia él y se retira el humus ya procesado.</span></li>
+<li><span class="num">7</span><span><strong>Maduración y secado:</strong> orear el humus a la sombra hasta un 30–40% de humedad.</span></li>
+<li><span class="num">8</span><span><strong>Cernido (zarandeo):</strong> pasar por malla fina para obtener un producto homogéneo y retirar lombrices y restos.</span></li>
+<li><span class="num">9</span><span><strong>Empaque:</strong> envasar en las presentaciones de 11, 25, 50 y 100 libras.</span></li>
+</ol>
+<div class="ase-warn"><strong>Buenas prácticas:</strong> No usar alimento fresco (quema y genera calor); evitar cítricos, cebolla, ajo, carne, lácteos y sal. Nunca dejar el lecho encharcado: la falta de oxígeno mata la lombriz.</div>
+</div>
+</details>
+<!-- 4. Formas de aplicación -->
+<details class="ase-details">
+<summary><i aria-hidden="true" class="fas fa-hand-holding-droplet">💧</i> 4. Formas de aplicación<i aria-hidden="true" class="fas fa-chevron-down chev">⌄</i></summary>
+<div class="ase-body">
+<p>El humus de lombriz se puede aplicar en cualquier etapa del cultivo. Al no quemar, se mezcla directamente con el suelo o el sustrato. A continuación se indican las dosis orientativas más usadas.</p>
+<h4>Dosis recomendadas por uso</h4>
+<table class="ase-table">
+<thead><tr><th>Cultivo / uso</th><th>Dosis orientativa</th></tr></thead>
+<tbody>
+<tr><td>Almácigos y semilleros</td><td>20–30% del volumen del sustrato</td></tr>
+<tr><td>Macetas y jardineras</td><td>1 puñado por litro de sustrato; mezclar bien</td></tr>
+<tr><td>Hortalizas (al trasplante)</td><td>100–200 g por planta en el hoyo</td></tr>
+<tr><td>Frutales y café (jóvenes)</td><td>0,5–1 lb por planta, 1–2 veces al año</td></tr>
+<tr><td>Frutales adultos</td><td>2–4 lb por árbol alrededor del tronco</td></tr>
+<tr><td>Césped y jardín</td><td>1–2 lb por m² al establecer o renovar</td></tr>
+<tr><td>Mantenimiento general</td><td>reponer cada 2–3 meses según el cultivo</td></tr>
+</tbody>
+</table>
+<h4>Métodos de aplicación</h4>
+<ul class="ase-list">
+<li><strong>Al suelo (fondo):</strong> colocar el humus en el hoyo de siembra o surco, mezclar con la tierra y sembrar encima.</li>
+<li><strong>En cobertura (top-dressing):</strong> esparcir sobre la superficie alrededor de la planta y regar; ideal para cultivos ya establecidos.</li>
+<li><strong>En sustrato de macetas y viveros:</strong> mezclar con tierra, arena o fibra antes de llenar los recipientes.</li>
+<li><strong>Enmienda de suelo:</strong> incorporar al preparar la cama de cultivo para mejorar estructura y fertilidad.</li>
+</ul>
+<h4>Té de humus (lixiviado foliar y de riego)</h4>
+<p>Se puede preparar un abono líquido: disolver 1 parte de humus en 5–10 partes de agua, dejar reposar de 12 a 24 horas, colar y aplicar al pie de la planta o foliar (en horas frescas). Potencia la nutrición y la actividad microbiana del suelo.</p>
+</div>
+</details>
+<!-- 5. Presentaciones comerciales -->
+<details class="ase-details">
+<summary><i aria-hidden="true" class="fas fa-box-open">📦</i> 5. Presentaciones comerciales<i aria-hidden="true" class="fas fa-chevron-down chev">⌄</i></summary>
+<div class="ase-body">
+<p>El Humus de Lombriz Orgánico PG del Campo se ofrece en cuatro presentaciones según la escala de uso, desde el jardinero doméstico hasta el productor:</p>
+<table class="ase-table">
+<thead><tr><th>Presentación</th><th>Uso recomendado</th></tr></thead>
+<tbody>
+<tr><td>11 Libras</td><td>Jardines domésticos, macetas y huertos pequeños</td></tr>
+<tr><td>25 Libras</td><td>Huertos familiares y viveros pequeños</td></tr>
+<tr><td>50 Libras</td><td>Productores medianos, hortalizas y frutales</td></tr>
+<tr><td>100 Libras</td><td>Uso agrícola a mayor escala y café</td></tr>
+</tbody>
+</table>
+<h4>Almacenamiento y conservación</h4>
+<ul class="ase-list">
+<li>Guardar en lugar fresco, a la sombra y protegido de la lluvia.</li>
+<li>Mantener el saco cerrado para conservar la humedad y la vida microbiana.</li>
+<li>Producto estable: conserva sus propiedades por meses si no se seca ni se encharca.</li>
+</ul>
+</div>
+</details>
+<div class="ase-frase" style="background:#e8f6ed;border-color:#b9dfc6;color:#176437;font-style:normal">
+<strong><i aria-hidden="true" class="fas fa-cart-shopping">🛒</i> Hacé tu pedido:</strong> Comprá en línea o escribinos. Productos Globales del Campo — Jinotepe–Carazo, Nicaragua · Tel. (505) 5797 3097.
+      </div>
+<div class="ase-cta">
+<a href="https://pgdelcampo.catalog.kyte.site" rel="noopener noreferrer" style="background:var(--primary-color)" target="_blank"><i aria-hidden="true" class="fas fa-store">🛒</i> Comprar en línea</a>
+<a href="https://wa.me/50557973097?text=Hola%20PG%20del%20Campo,%20quiero%20asesor%C3%ADa%20sobre%20el%20Humus%20de%20Lombriz" rel="noopener noreferrer" style="background:#25D366" target="_blank"><i aria-hidden="true" class="fab fa-whatsapp">💬</i> Consultar por WhatsApp</a>
+</div>
+</div>
+</section><section class="page contact-page" id="contacto">
+<div class="container">
+<h2 class="section-title">Contactanos</h2>
+<div class="contact-card">
+<h3>Información de Atención</h3>
+<!-- Lista de Contacto Completa e Interactiva -->
+<ul class="lista-contacto">
+<!-- Ubicación -->
+<li>
+<i aria-hidden="true" class="fas fa-map-marker-alt icono-animado color-mapa">📍</i>
+<div>
+<strong>Zona de operación:</strong><br/>
+      Jinotepe, Carazo, Nicaragua
+    </div>
+</li>
+<!-- WhatsApp / Teléfono -->
+<li>
+<i aria-hidden="true" class="fab fa-whatsapp icono-animado color-whatsapp">💬</i>
+<div>
+<strong>Línea de Atención / WhatsApp:</strong><br/>
+<a class="enlace-contacto enlace-whatsapp" href="https://wa.me/50557973097?text=Hola%20PG%20del%20Campo%2C%20necesito%20información" rel="noopener noreferrer" target="_blank">
+        +505 5797 3097
+      </a>
+</div>
+</li>
+<!-- Correo Electrónico -->
+<li>
+<i aria-hidden="true" class="fas fa-envelope icono-animado color-correo">✉️</i>
+<div>
+<strong>Correo Electrónico:</strong><br/>
+<a class="enlace-contacto" href="mailto:proglodelcam@gmail.com">
+        proglodelcam@gmail.com
+      </a>
+</div>
+</li>
+<!-- Horario -->
+<li>
+<i aria-hidden="true" class="fas fa-clock icono-animado color-horario">🕒</i>
+<div>
+<strong>Horario de atención por WhatsApp:</strong><br/>
+<span class="horario-grid" id="horario-atencion"><span class="dia">Lunes</span><span class="hora">8:30 a.m. – 4:30 p.m.</span><span class="dia">Martes</span><span class="hora">8:30 a.m. – 4:30 p.m.</span><span class="dia">Miércoles</span><span class="hora">8:30 a.m. – 4:30 p.m.</span><span class="dia">Jueves</span><span class="hora">8:30 a.m. – 4:30 p.m.</span><span class="dia">Viernes</span><span class="hora">8:30 a.m. – 4:30 p.m.</span><span class="dia">Sábado</span><span class="hora">8:30 a.m. – 12:00 m.</span><span class="dia">Domingos</span><span class="hora cerrado">Cerrado</span></span>
+</div>
+</li>
+<!-- Cobertura -->
+<li>
+<i aria-hidden="true" class="fas fa-truck icono-animado color-envios">🚚</i>
+<div>
+<strong>Cobertura de Envíos:</strong><br/>
+      Entregas locales en Jinotepe, Diriamba, Dolores y San Marcos. Envíos nacionales a convenir.
+    </div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer-new">© 2026 PG del Campo · Jinotepe, Carazo, Nicaragua<br/>Tienda 100% en línea · Atención: +505 5797 3097</footer><nav aria-label="Navegación principal" class="bottom-nav-new"><a aria-current="page" href="#inicio"><span class="nav-icon">🏠</span><span>Inicio</span></a><a href="#tienda"><span class="nav-icon">🛒</span><span>Tienda</span></a><a href="#tarjeta"><span class="nav-icon">⭐</span><span>Mi Tarjeta</span></a><a href="#asesoria"><span class="nav-icon">🌱</span><span>Asesoría</span></a><a href="#contacto"><span class="nav-icon">📞</span><span>Contacto</span></a></nav>
+
+<div aria-label="Bienvenido al Club PG del Campo" aria-modal="true" id="welcome-modal" role="dialog">
+<div class="wm-card">
+<button aria-label="Cerrar" class="wm-close">×</button>
+<div class="wm-star">★</div>
+<div class="wm-badge">PG</div>
+<h2>¡Bienvenido al <span>Club PG del Campo</span>!</h2>
+<p class="wm-sub">Comprá y ganá: estos son tus beneficios como cliente frecuente.</p>
+<div class="wm-list">
+<div class="wm-item">
+<div class="wm-ic"><i class="fas fa-star">★</i></div>
+<div class="wm-tx"><b>Acumula estrellas</b><small>Ganás 1 estrella por cada compra confirmada. Se suma cuando confirmamos tu pago.</small></div>
+</div>
+<div class="wm-item">
+<div class="wm-ic"><i class="fas fa-percent">%</i></div>
+<div class="wm-tx"><b>Descuentos por monto</b><small>Mientras más comprás, más ahorrás. Se aplican en tu recibo al confirmar el pago:</small>
+<div class="wm-tiers"><span class="wm-tier">1% ≥ C$600</span><span class="wm-tier">2% ≥ C$1,200</span><span class="wm-tier">3% ≥ C$1,800</span></div>
+</div>
+</div>
+<div class="wm-item">
+<div class="wm-ic"><i class="fas fa-gift">🎁</i></div>
+<div class="wm-tx"><b>Premio de fidelidad</b><small>2% de descuento adicional en tu compra siguiente después de completar 10 compras.</small></div>
+</div>
+<div class="wm-item">
+<div class="wm-ic"><i class="fas fa-truck">🚚</i></div>
+<div class="wm-tx"><b>Envíos a tu conveniencia</b><small>Despacho directo del campo a tu puerta:</small>
+<div class="wm-tiers"><span class="wm-tier">Domicilio C$20</span><span class="wm-tier">Comercios gratis</span><span class="wm-tier">Empresas C$20</span></div>
+<small style="margin-top:6px">Domicilio C$20 en Jinotepe, Dolores, Diriamba y San Marcos (otras zonas a convenir). Empresas: retención del 2% I.R. en compras mayores a C$1,000.</small>
+</div>
+</div>
+<div class="wm-item">
+<div class="wm-ic"><i class="fas fa-crown">♛</i></div>
+<div class="wm-tx"><b>Beneficios exclusivos</b><small>Promociones especiales reservadas para clientes del Club.</small></div>
+</div>
+</div>
+<button class="wm-cta">Entendido</button>
+
+</div>
+</div>
+<button aria-controls="chatbot-window" aria-expanded="false" aria-label="Abrir BotsPG" id="chatbot-launcher" title="Consultar a BotsPG" type="button">
+<svg fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Bot body / droplet shape -->
+<ellipse cx="60" cy="68" fill="url(#botBody)" rx="34" ry="30" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"></ellipse>
+<!-- Head visor -->
+<rect fill="#263238" height="32" rx="16" ry="16" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" width="60" x="30" y="34"></rect>
+<!-- Left eye glow -->
+<ellipse cx="45" cy="49" fill="#42a5f5" opacity="0.92" rx="6.5" ry="7">
+<animate attributename="opacity" dur="2.5s" repeatcount="indefinite" values="0.92;0.55;0.92"></animate>
+</ellipse>
+<ellipse cx="45" cy="49" fill="#ffffff" opacity="0.7" rx="3" ry="3.5"></ellipse>
+<!-- Right eye glow -->
+<ellipse cx="75" cy="49" fill="#42a5f5" opacity="0.92" rx="6.5" ry="7">
+<animate attributename="opacity" begin="0.3s" dur="2.5s" repeatcount="indefinite" values="0.92;0.55;0.92"></animate>
+</ellipse>
+<ellipse cx="75" cy="49" fill="#ffffff" opacity="0.7" rx="3" ry="3.5"></ellipse>
+<!-- Smile -->
+<path d="M46 60 Q60 70 74 60" fill="none" opacity="0.7" stroke="#42a5f5" stroke-linecap="round" stroke-width="2.2">
+<animate attributename="d" dur="3s" repeatcount="indefinite" values="M46 60 Q60 70 74 60;M46 61 Q60 68 74 61;M46 60 Q60 70 74 60"></animate>
+</path>
+<!-- Headset mic -->
+<path d="M86 42 Q92 42 92 50 L92 54 Q92 58 88 58" fill="none" opacity="0.85" stroke="#c8963e" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="88" cy="58" fill="#c8963e" opacity="0.9" r="3"></circle>
+<!-- Antenna -->
+<line stroke="rgba(255,255,255,0.5)" stroke-linecap="round" stroke-width="1.5" x1="60" x2="60" y1="34" y2="26"></line>
+<circle cx="60" cy="24" fill="#42a5f5" opacity="0.8" r="2.5">
+<animate attributename="opacity" dur="1.8s" repeatcount="indefinite" values="0.8;0.4;0.8"></animate>
+</circle>
+<!-- Arms -->
+<path d="M28 64 Q22 58 24 52" fill="none" stroke="rgba(255,255,255,0.35)" stroke-linecap="round" stroke-width="2"></path>
+<path d="M92 64 Q98 58 96 52" fill="none" stroke="rgba(255,255,255,0.35)" stroke-linecap="round" stroke-width="2"></path>
+<!-- Hover glow at base -->
+<ellipse cx="60" cy="98" fill="#42a5f5" opacity="0.18" rx="18" ry="4">
+<animate attributename="opacity" dur="2.5s" repeatcount="indefinite" values="0.18;0.35;0.18"></animate>
+</ellipse>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="botBody" x1="30" x2="90" y1="40" y2="98">
+<stop stop-color="#b0bec5"></stop>
+<stop offset="1" stop-color="#78909c"></stop>
+</lineargradient>
+</defs>
+</svg>
 </button>
-<script type="module" src="pg-cuenta-loader.js?v=171"></script>
-
-</body>
-</html>
+<div aria-label="Asistente BotsPG" id="chatbot-window" role="dialog">
+<div id="header-bot">
+<div class="bot-title-area">
+<h3>
+<svg fill="none" height="26" viewbox="0 0 120 120" width="26" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="68" fill="#b0bec5" rx="34" ry="30" stroke="rgba(255,255,255,0.35)" stroke-width="2"></ellipse>
+<rect fill="#263238" height="32" rx="16" ry="16" stroke="rgba(255,255,255,0.4)" stroke-width="2" width="60" x="30" y="34"></rect>
+<ellipse cx="45" cy="49" fill="#42a5f5" opacity="0.9" rx="6" ry="6.5"></ellipse>
+<ellipse cx="45" cy="49" fill="#fff" opacity="0.7" rx="2.8" ry="3.2"></ellipse>
+<ellipse cx="75" cy="49" fill="#42a5f5" opacity="0.9" rx="6" ry="6.5"></ellipse>
+<ellipse cx="75" cy="49" fill="#fff" opacity="0.7" rx="2.8" ry="3.2"></ellipse>
+<path d="M46 60 Q60 70 74 60" fill="none" opacity="0.7" stroke="#42a5f5" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M86 42 Q92 42 92 50 L92 54 Q92 58 88 58" fill="none" opacity="0.8" stroke="#c8963e" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="88" cy="58" fill="#c8963e" opacity="0.85" r="3.5"></circle>
+<line stroke="rgba(255,255,255,0.5)" stroke-linecap="round" stroke-width="1.8" x1="60" x2="60" y1="34" y2="27"></line>
+<circle cx="60" cy="25" fill="#42a5f5" opacity="0.75" r="2.8"></circle>
+</svg>
+        BotsPG
+      </h3>
+<span>Asistente Virtual</span>
+</div>
+<button aria-label="Cerrar asistente" class="btn-close-bot">×</button>
+</div>
+<div aria-live="polite" id="historial">
+<div class="mensaje ia">¡Hola! Soy <b>BotsPG</b>, asistente de PG del Campo. Nuestra tienda es 100% en línea: no tenemos local de atención ni punto de retiro. Entregamos tus pedidos de 1 a 3 días, preparados con productos frescos, recién elaborados.<br><br>Podés comprar en <a href="https://pgdelcampo.catalog.kyte.site" target="_blank" rel="noopener noreferrer">la tienda en línea</a>, y consultar tus estrellas y tu Google Wallet en <a href="#tarjeta">Mi Tarjeta</a>.</div>
+</div>
+<div id="input-area">
+<input aria-label="Consulta para BotsPG" id="texto" maxlength="1500" placeholder="Preguntame por precios, productos..." type="text"/>
+<button id="btn-enviar">Enviar</button>
+</div>
+</div>
+<script defer="" src="./pg-web.js?v=visual-carrito-v7"></script>
+<script type="module" src="./pg-tienda-club.js?v=18"></script></body></html>
