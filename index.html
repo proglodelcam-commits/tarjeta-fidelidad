@@ -1,37 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Club PG del Campo | Clientes Frecuentes</title>
-
 <!-- PWA / App Install -->
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1b382b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Club PG">
-<meta name="application-name" content="Club PG">
-<meta name="description" content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios en cada compra.">
-<meta name="msapplication-TileColor" content="#1b382b">
-<meta name="msapplication-navbutton-color" content="#1b382b">
-
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#1b382b" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Club PG" name="apple-mobile-web-app-title"/>
+<meta content="Club PG" name="application-name"/>
+<meta content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios en cada compra." name="description"/>
+<meta content="#1b382b" name="msapplication-TileColor"/>
+<meta content="#1b382b" name="msapplication-navbutton-color"/>
 <!-- App Icons -->
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="favicon.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
 <!-- Open Graph / Social -->
-<meta property="og:title" content="Club PG del Campo - Clientes Frecuentes">
-<meta property="og:description" content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="android-chrome-512x512.png">
-
-<link href="vendor/fonts/fonts.css" rel="stylesheet">
+<meta content="Club PG del Campo - Clientes Frecuentes" property="og:title"/>
+<meta content="Tu Club de Clientes frecuentes. Acumula estrellas, accede a promociones exclusivas y disfruta beneficios." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="android-chrome-512x512.png" property="og:image"/>
+<link href="vendor/fonts/fonts.css" rel="stylesheet"/>
 <style>
 :root {
   --primary: #1b382b;
@@ -661,948 +658,206 @@ body { background-color: var(--bg-cream); color: var(--text-dark); line-height: 
 @keyframes pg-intro-release{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden;pointer-events:none}}
 
 </style>
-<link rel="stylesheet" href="pg-cuenta.css?v=18">
 </head>
 <body>
-
 <!-- PANTALLA HERO INTERACTIVA -->
 <!-- PANTALLA DE BIENVENIDA ANIMADA -->
-<div id="pantalla-bienvenida" class="intro-splash">
-  <div class="intro-glow"></div>
-  <div class="intro-particles" id="introParticles"></div>
-  <div class="intro-lines"></div>
-  <div class="intro-ring"></div>
-  <div class="intro-ring-2"></div>
-  <div class="intro-leaf-tl">🌿</div>
-  <div class="intro-leaf-br">🌿</div>
-
-  <div class="intro-center">
-    <img src="logo.png" alt="PG del Campo" class="intro-logo">
-    <div class="intro-bar"></div>
-    <h1 class="intro-brand">PG del Campo</h1>
-    <p class="intro-tagline">Distribución inteligente del campo a tu hogar</p>
-  </div>
+<div class="intro-splash" id="pantalla-bienvenida">
+<div class="intro-glow"></div>
+<div class="intro-particles" id="introParticles"></div>
+<div class="intro-lines"></div>
+<div class="intro-ring"></div>
+<div class="intro-ring-2"></div>
+<div class="intro-leaf-tl">🌿</div>
+<div class="intro-leaf-br">🌿</div>
+<div class="intro-center">
+<img alt="PG del Campo" class="intro-logo" src="logo.png"/>
+<div class="intro-bar"></div>
+<h1 class="intro-brand">PG del Campo</h1>
+<p class="intro-tagline">Distribución inteligente del campo a tu hogar</p>
 </div>
-
-<div id="pantalla-fidelidad-inicial" class="splash-overlay">
-  <div class="splash-particles" id="splashParticles"></div>
-  <div class="splash-lines"></div>
-  <div class="splash-leaf-tl">🌿</div>
-  <div class="splash-leaf-br">🌿</div>
-
-  <div class="splash-card">
-    <img src="logo.png" alt="Productos Globales del Campo" class="splash-logo">
-    <h2 class="splash-brand">PG del Campo</h2>
-    <p class="splash-tagline">Distribución inteligente del campo a tu hogar.<br>Estrellas, promociones y despacho directo en un solo lugar.</p>
-
-    <div class="splash-benefits">
-      <span class="splash-pill"><span class="pill-icon">⭐</span> 1 estrella por compra confirmada</span>
-      <span class="splash-pill"><span class="pill-icon">🏷️</span> Hasta 3% dto.</span>
-      <span class="splash-pill"><span class="pill-icon">🎁</span> Premio por fidelidad</span>
-      <span class="splash-pill"><span class="pill-icon">🛒</span> Envío C$20</span>
-      <span class="splash-pill"><span class="pill-icon">📱</span> WhatsApp</span>
-      <span class="splash-pill"><span class="pill-icon">💳</span> LAFISE QR</span>
+</div>
+<div class="splash-overlay" id="pantalla-fidelidad-inicial">
+<div class="splash-particles" id="splashParticles"></div>
+<div class="splash-lines"></div>
+<div class="splash-leaf-tl">🌿</div>
+<div class="splash-leaf-br">🌿</div>
+<div class="splash-card">
+<img alt="Productos Globales del Campo" class="splash-logo" src="logo.png"/>
+<h2 class="splash-brand">PG del Campo</h2>
+<p class="splash-tagline">Distribución inteligente del campo a tu hogar.<br/>Estrellas, promociones y despacho directo en un solo lugar.</p>
+<div class="splash-benefits">
+<span class="splash-pill"><span class="pill-icon">⭐</span> 1 estrella por compra confirmada</span>
+<span class="splash-pill"><span class="pill-icon">🏷️</span> Hasta 3% dto.</span>
+<span class="splash-pill"><span class="pill-icon">🎁</span> Premio por fidelidad</span>
+<span class="splash-pill"><span class="pill-icon">🛒</span> Envío C$20</span>
+<span class="splash-pill"><span class="pill-icon">📱</span> WhatsApp</span>
+<span class="splash-pill"><span class="pill-icon">💳</span> LAFISE QR</span>
+</div>
+<div style="margin:10px auto 4px;max-width:340px;font-size:11.5px;line-height:1.5;color:#ffe6a6;text-align:center">
+      Descuentos por monto: <b>1% en compras de más de C$600</b> · <b>2% de más de C$1,200</b> · <b>3% de más de C$1,800</b>.<br/>
+      Ingresá tu WhatsApp de 8 dígitos para ver tus estrellas acumuladas y avanzar hacia tu premio.
     </div>
-    <div style="margin:10px auto 4px;max-width:340px;font-size:11.5px;line-height:1.5;color:#ffe6a6;text-align:center">
-      Descuentos por monto: <b>1% en compras de más de C$600</b> · <b>2% de más de C$1,200</b> · <b>3% de más de C$1,800</b>.<br>
-      Ingresá con tu correo y contraseña para ver tus estrellas acumuladas y avanzar hacia tu premio.
-    </div>
-
-    <div id="pg-cuenta">
-      <section class="pg-account" aria-labelledby="pg-account-heading">
-        <h3 id="pg-account-heading">Ingresar o crear mi usuario</h3>
-        <p>Usá tu correo y contraseña. Para consultar tu Tarjeta necesitás verificar el correo, la aprobación del negocio. No necesitás PIN ni SMS.</p>
-        <form id="pg-login-form">
-          <label for="pg-email">Correo electrónico<input id="pg-email" type="email" autocomplete="username" placeholder="Tu correo electrónico" required></label>
-          <label for="pg-password">Contraseña<input id="pg-password" type="password" autocomplete="current-password" maxlength="256" placeholder="Mínimo 12 caracteres para crear cuenta" required></label>
-          <div class="pg-registration-details"><h4>Datos para crear tu usuario</h4><label for="pg-reg-name">Nombre del cliente<input id="pg-reg-name" type="text" maxlength="80" autocomplete="name" placeholder="Tu nombre"></label><label for="pg-reg-phone">WhatsApp asociado a tus compras<input id="pg-reg-phone" type="tel" inputmode="numeric" maxlength="8" autocomplete="tel-national" placeholder="8 dígitos"></label></div>
-          <label for="pg-repeat">Confirmar contraseña (para crear cuenta)<input id="pg-repeat" type="password" autocomplete="new-password" maxlength="256" placeholder="Repetí la contraseña"></label>
-          <label class="pg-consent" for="pg-consent"><input id="pg-consent" type="checkbox">Acepto el uso de mi correo y WhatsApp para gestionar el acceso a mi Tarjeta.</label>
-          <button id="pg-login" type="submit" disabled>Ingresar</button>
-          <button id="pg-register" type="button" disabled>Crear cuenta</button>
-          <button id="pg-forgot" type="button" disabled>Olvidé mi contraseña</button>
-        </form>
-        <div id="pg-session" hidden>
-          <p id="pg-account-email"></p>
-          <button id="pg-verify" type="button" disabled>Enviar enlace de verificación</button>
-          <button id="pg-refresh" type="button" disabled>Ya verifiqué / Actualizar estado</button>
-          <button id="pg-logout" type="button" disabled>Cerrar sesión</button>
-        </div>
-        <form id="pg-request-form" hidden>
-          <label for="pg-name">Nombre del cliente<input id="pg-name" type="text" maxlength="80" placeholder="Tu nombre"></label>
-          <label for="pg-phone">WhatsApp a vincular<input id="pg-phone" type="tel" inputmode="numeric" maxlength="8" placeholder="8 dígitos"></label>
-          <label class="pg-consent" for="pg-request-consent"><input id="pg-request-consent" type="checkbox">Acepto el uso de mi correo y WhatsApp para vincular mi Tarjeta.</label><button id="pg-request" type="submit" disabled>Guardar datos y solicitar aprobación</button>
-        </form>
-        <p id="pg-account-status" role="status" aria-live="polite">Cargando acceso seguro. Si no se habilitan los botones, comprobá la conexión y que todos los archivos de acceso estén publicados.</p>
-        <noscript>Las casillas están disponibles, pero necesitás habilitar JavaScript para crear una cuenta o iniciar sesión.</noscript>
-      </section>
-    </div>
-    <div class="splash-input-group">
-      <div class="splash-phone-wrap">
-        <input type="tel" id="clientPhone" readonly aria-label="WhatsApp de la Tarjeta aprobada" class="splash-phone-input" placeholder="WhatsApp vinculado" maxlength="8" onkeypress="evaluarEnterAcceso(event)">
-      </div>
-      <button class="splash-btn-primary" onclick="verMisSellosYEntrar()">
-        <span class="btn-shine"></span>
+<div class="splash-input-group">
+<div class="splash-phone-wrap">
+<input aria-label="Tu número de WhatsApp" class="splash-phone-input" data-pg-keypress="tarjeta-1" id="clientPhone" inputmode="numeric" maxlength="8" placeholder="8 dígitos" type="tel"/>
+</div>
+<button class="splash-btn-primary" data-pg-click="tarjeta-2">
+<span class="btn-shine"></span>
         Consultar Estrellas y Comprar →
       </button>
-    </div>
-
-    <button class="splash-skip" onclick="entrarComoInvitado()">Continuar sin fidelidad →</button>
-
-    <div id="clientStampResult" class="splash-result"></div>
-    
-  </div>
 </div>
-
+<button class="splash-skip" data-pg-click="tarjeta-3">Continuar sin fidelidad →</button>
+<div class="splash-result" id="clientStampResult"></div>
+</div>
+</div>
 <!-- CONTENEDOR PRINCIPAL DEL CATÁLOGO DE LA TIENDA -->
 <div id="contenedor-catalogo-principal" style="display: none;">
-  <header class="banner">
-    <div class="banner-inner">
-      <div class="brand">
-        <img src="logo.png" alt="Productos Globales del Campo" class="brand-logo-img">
-      </div>
-    </div>
-    <div class="container">
-      <div class="banner-hero">
-        <h1>Catálogo Digital de Distribución</h1>
-        <p>Arma tu orden en línea, gestiona tus beneficios de lealtad exclusivos para clientes minoristas a domicilio y despacha de forma directa mediante nuestra pasarela WhatsApp.</p>
-      </div>
-    </div>
-  </header>
-
-  <main class="container" style="margin-top: 40px;">
-    <div class="shop-layout">
-      <div>
-        <div class="catalog-title">Catálogo de Productos Disponibles</div>
-        <div id="products-grid" class="products-grid">
-          <p style="padding: 20px; color: var(--text-muted);">Cargando catálogo oficial de productos...</p>
-        </div>
-      </div>
-
-      <div id="seccion-pedido-checkout">
-        <div class="cart-panel">
-          <div class="internal-stamp-card">
-            <h4>Panel de Fidelidad Activo</h4>
-            <div id="internalStampContent">
-              <p style="font-size: 12px; opacity:0.85;">Sesión de cliente enlazada correctamente.</p>
-            </div>
-          </div>
-
-          <div class="panel-section-title">Resumen de Pedido <span id="cart-count" style="font-size: 12px; font-weight:normal; margin-left:auto;">0 Items</span></div>
-          <div id="cart-items" class="cart-items-container">
-            <div class="cart-empty">El carrito está vacío</div>
-          </div>
-
-          <div class="panel-section-title" style="margin-top: 20px;">Datos de Envío y Pago</div>
-          <div class="form-group">
-            <label>Nombre Completo / Razón Social:</label>
-            <input type="text" id="cliente-nombre" placeholder="Ej: Fernando Gutiérrez">
-          </div>
-          <div class="form-group">
-            <label>Número Telefónico (Fidelizado):</label>
-            <input type="tel" id="cliente-tel" readonly style="background-color:#eef0ee; cursor:not-allowed;">
-            <small class="campo-ayuda">Usamos tu WhatsApp para avisarte cuando el pedido esté listo.</small>
-          </div>
-          <div class="form-group">
-            <label>Dirección Física de Destino:</label>
-            <input type="text" id="cliente-dir" placeholder="Ej: Costado sur de Iglesia San Antonio">
-            <small class="campo-ayuda">Dirección exacta: barrio, frente a qué, o punto de referencia.</small>
-          </div>
-          <div class="form-group">
-            <label>Zona / Modalidad de Envío:</label>
-            <select id="zona-envio" onchange="calcularTotales()">
-              <option value="0" data-nombre="Comercios y Distribuidores">Comercios y Distribuidores (Sin Fidelidad)</option>
-              <option value="20" data-nombre="Envío a Domicilio / Jinotepe">Envío a Domicilio - Jinotepe, Dolores, Diriamba, San Marcos (C$ 20.00)</option>
-              <option value="-1" data-nombre="Envío a Convenir (Departamentos)">Departamentos - A Convenir</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Método de Pago Preferido:</label>
-            <select id="metodo-pago">
-              <option value="lafise">Transferencia / QR / Alias ACH LAFISE Bancentro</option>
-              <option value="contra_entrega">Pago Contra Entrega (Efectivo / Transferencia al recibir)</option>
-            </select>
-          </div>
-
-          <div class="panel-section-title" style="margin-top: 20px;">Desglose de Cuenta</div>
-          <div class="totals-line"><span>Subtotal Neto:</span><strong id="subtotal">C$ 0.00</strong></div>
-          <div class="totals-line" id="linea-desc-aplicado" style="display:none;">
-            <span id="label-porcentaje-desc" class="discount-label">Descuento Aplicado:</span>
-            <strong id="monto-desc-aplicado" class="discount-label">- C$ 0.00</strong>
-          </div>
-          <div class="totals-line"><span>Costo de Envío:</span><strong id="costo-envio">C$ 0.00</strong></div>
-          <div class="totals-line total"><span>TOTAL NETO A PAGAR:</span><strong id="total-pagar">C$ 0.00</strong></div>
-
-          <div class="notice-cash"><b>CONTADO:</b> tu pedido queda registrado como orden. El pago se coordina al confirmar — por WhatsApp te decimos cómo seguimos.</div>
-          <div class="notice-antes-del-boton">Revisá tus datos antes de confirmar. El pedido se cierra cuando nos escribís por WhatsApp.</div>
-
-          <button id="btn-whatsapp" class="btn-action btn-whatsapp" onclick="procesarPagoWhatsApp()" disabled>
+<header class="banner">
+<div class="banner-inner">
+<div class="brand">
+<img alt="Productos Globales del Campo" class="brand-logo-img" src="logo.png"/>
+</div>
+</div>
+<div class="container">
+<div class="banner-hero">
+<h1>Catálogo Digital de Distribución</h1>
+<p>Arma tu orden en línea, gestiona tus beneficios de lealtad exclusivos para clientes minoristas a domicilio y despacha de forma directa mediante nuestra pasarela WhatsApp.</p>
+</div>
+</div>
+</header>
+<main class="container" style="margin-top: 40px;">
+<div class="shop-layout">
+<div>
+<div class="catalog-title">Catálogo de Productos Disponibles</div>
+<div class="products-grid" id="products-grid">
+<p style="padding: 20px; color: var(--text-muted);">Cargando catálogo oficial de productos...</p>
+</div>
+</div>
+<div id="seccion-pedido-checkout">
+<div class="cart-panel">
+<div class="internal-stamp-card">
+<h4>Panel de Fidelidad Activo</h4>
+<div id="internalStampContent">
+<p style="font-size: 12px; opacity:0.85;">Consulta de estrellas por WhatsApp.</p>
+</div>
+</div>
+<div class="panel-section-title">Resumen de Pedido <span id="cart-count" style="font-size: 12px; font-weight:normal; margin-left:auto;">0 Items</span></div>
+<div class="cart-items-container" id="cart-items">
+<div class="cart-empty">El carrito está vacío</div>
+</div>
+<div class="panel-section-title" style="margin-top: 20px;">Datos de Envío y Pago</div>
+<div class="form-group">
+<label>Nombre Completo / Razón Social:</label>
+<input id="cliente-nombre" placeholder="Ej: Fernando Gutiérrez" type="text"/>
+</div>
+<div class="form-group">
+<label>Número Telefónico (Fidelizado):</label>
+<input id="cliente-tel" readonly="" style="background-color:#eef0ee; cursor:not-allowed;" type="tel"/>
+<small class="campo-ayuda">Usamos tu WhatsApp para avisarte cuando el pedido esté listo.</small>
+</div>
+<div class="form-group">
+<label>Dirección Física de Destino:</label>
+<input id="cliente-dir" placeholder="Ej: Costado sur de Iglesia San Antonio" type="text"/>
+<small class="campo-ayuda">Dirección exacta: barrio, frente a qué, o punto de referencia.</small>
+</div>
+<div class="form-group">
+<label>Zona / Modalidad de Envío:</label>
+<select data-pg-change="tarjeta-4" id="zona-envio">
+<option data-nombre="Comercios y Distribuidores" value="0">Comercios y Distribuidores (Sin Fidelidad)</option>
+<option data-nombre="Envío a Domicilio / Jinotepe" value="20">Envío a Domicilio - Jinotepe, Dolores, Diriamba, San Marcos (C$ 20.00)</option>
+<option data-nombre="Envío a Convenir (Departamentos)" value="-1">Departamentos - A Convenir</option>
+</select>
+</div>
+<div class="form-group">
+<label>Método de Pago Preferido:</label>
+<select id="metodo-pago">
+<option value="lafise">Transferencia / QR / Alias ACH LAFISE Bancentro</option>
+<option value="contra_entrega">Pago Contra Entrega (Efectivo / Transferencia al recibir)</option>
+</select>
+</div>
+<div class="panel-section-title" style="margin-top: 20px;">Desglose de Cuenta</div>
+<div class="totals-line"><span>Subtotal Neto:</span><strong id="subtotal">C$ 0.00</strong></div>
+<div class="totals-line" id="linea-desc-aplicado" style="display:none;">
+<span class="discount-label" id="label-porcentaje-desc">Descuento Aplicado:</span>
+<strong class="discount-label" id="monto-desc-aplicado">- C$ 0.00</strong>
+</div>
+<div class="totals-line"><span>Costo de Envío:</span><strong id="costo-envio">C$ 0.00</strong></div>
+<div class="totals-line total"><span>TOTAL NETO A PAGAR:</span><strong id="total-pagar">C$ 0.00</strong></div>
+<div class="notice-cash"><b>CONTADO:</b> tu pedido queda registrado como orden. El pago se coordina al confirmar — por WhatsApp te decimos cómo seguimos.</div>
+<div class="notice-antes-del-boton">Revisá tus datos antes de confirmar. El pedido se cierra cuando nos escribís por WhatsApp.</div>
+<button class="btn-action btn-whatsapp" data-pg-click="tarjeta-5" disabled="" id="btn-whatsapp">
             Confirmar Pedido por WhatsApp
           </button>
-          <button id="btn-recibo" class="btn-action btn-recibo" onclick="generarEImprimirRecibo()" disabled>
+<button class="btn-action btn-recibo" data-pg-click="tarjeta-6" disabled="" id="btn-recibo">
             Generar Orden de Pedido
           </button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <a href="#seccion-pedido-checkout" class="floating-cart-badge" id="floatingCartBadge">
-    <span>Ver Orden</span>
-    <span class="floating-count" id="cart-count-badge">0</span>
-  </a>
-
-  <footer class="pie-pagina">
-    <p>© Productos Globales del Campo 2025 - Todos los derechos Reservados.</p>
-    <p>Carazo/Jinotepe, Nicaragua</p>
-    <p>WhatsApp: 505 5797 3097</p>
-    <p style="font-size:10px;opacity:.75;">Versión 2026-11-24 · estrellas por compra confirmada</p>
-  </footer>
 </div>
-
+</div>
+</div>
+</main>
+<a class="floating-cart-badge" href="#seccion-pedido-checkout" id="floatingCartBadge">
+<span>Ver Orden</span>
+<span class="floating-count" id="cart-count-badge">0</span>
+</a>
+<footer class="pie-pagina">
+<p>© Productos Globales del Campo 2025 - Todos los derechos Reservados.</p>
+<p>Carazo/Jinotepe, Nicaragua</p>
+<p>WhatsApp: 505 5797 3097</p>
+<p style="font-size:10px;opacity:.75;">Versión 2026-11-24 · estrellas por compra confirmada</p>
+</footer>
+</div>
 <!-- MODAL DE RECIBO DIGITAL -->
-<div id="receipt-modal" class="modal">
-  <div class="modal-content">
-    <div class="modal-header no-print">
-      <h3 style="font-family: 'Fraunces', serif; color:var(--primary);">Orden de Pedido</h3>
-      <button class="btn-close-modal" onclick="cerrarModalRecibo()">X</button>
-    </div>
-
-    <div id="rec-body" style="font-size: 12.5px; font-family:monospace; color:#333; line-height:1.4;">
-      <div style="text-align:center; font-weight:bold; margin-bottom:2px;">PG DEL CAMPO</div>
-      <div style="text-align:center; font-size:10.5px;">RÚC: 0452907730000U</div>
-      <div style="text-align:center; font-size:10px; font-weight:bold; margin-bottom:2px;">Régimen de Cuota Fija</div>
-      <div style="text-align:center; font-size:10.5px; margin-bottom:8px;">Jinotepe, Carazo, Nicaragua</div>
-
-      <div style="margin-bottom:4px;"><strong>Pedido No.:</strong> <span id="rec-num">0000000</span></div>
-      <div style="margin-bottom:8px;"><strong>Fecha Emisión:</strong> <span id="rec-date">--/--/----</span></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div id="rec-cliente-info" style="margin-bottom:8px;"></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="font-weight:bold; margin-bottom:4px;">ITEMS COMPRADOS:</div>
-      <div id="rec-items-list"></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="display: flex; justify-content:space-between;"><span>SUBTOTAL:</span><span id="rec-subtotal">C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between; display:none;" id="rec-linea-desc"><span id="rec-desc-label">DESCUENTO:</span><span id="rec-desc-monto">- C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between;"><span>ENVÍO:</span><span id="rec-envio">C$ 0.00</span></div>
-      <div style="display: flex; justify-content:space-between; font-weight:bold; font-size:14px; margin-top:6px;"><span>TOTAL COMPRA:</span><span id="rec-total-monto">C$ 0.00</span></div>
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-
-      <div style="background:#f4f4f6; padding:10px; border-radius:6px; margin:8px 0; font-size: 11px; text-align:center;">
-        <p style="font-size:10.5px; color:#444; margin-bottom: 6px;">
-          <strong>Titular:</strong> Fernando Martínez. <br>
-          <em>Representante Legal PG del Campo. </em><br>
-          <strong>Cuenta LAFISE:</strong> 140051265 <br>
-          <strong>Alias ACH/Móvil LAFISE:</strong> <span style="background:#e0e7ff; color:#1e40af; padding:2px 6px; border-radius:4px; font-weight:bold;">5797 3097</span>
-        </p>
-        <div class="no-print">
-          <strong>Pago Directo LAFISE:</strong><br>
-          <a id="rec-lafise-link" href="#" target="_blank" style="color:var(--primary); font-weight:bold; word-break:break-all; display:inline-block; margin-top:4px;">---</a>
-          <a id="rec-lafise-btn" href="#" target="_blank" class="btn-action btn-lafise-direct">Ahora con LAFISE</a>
-        </div>
-        <div style="margin-top:10px;">
-          <p style="font-size: 10px; font-weight:bold; color: #555; margin-bottom:4px;">Escanea para pagar el monto exacto:</p>
-          <img id="rec-lafise-qr" src="" alt="QR Pago LAFISE" style="width:140px; height: 140px; border:1px solid #ddd; padding: 4px; background:#fff; border-radius:6px;">
-        </div>
-      </div>
-
-      <hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;">
-      <p style="text-align:center; font-size:11px; font-weight:bold; color:var(--primary); margin-top:8px;">BS"D<br>Todo lo Bueno viene de Dios, con su ayuda todo es posible realizar!</p>
-    </div>
-    
-    <button class="btn-action btn-recibo no-print" style="margin-top:15px;" onclick="window.print()">Mandar a Impresora</button>
-  </div>
+<div class="modal" id="receipt-modal">
+<div class="modal-content">
+<div class="modal-header no-print">
+<h3 style="font-family: 'Fraunces', serif; color:var(--primary);">Orden de Pedido</h3>
+<button class="btn-close-modal" data-pg-click="tarjeta-7">X</button>
 </div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, child, set, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBfPmfE6axd_W0Z80b0L-Jbjy6q7l9_NTk",
-  authDomain: "productos-globales-campo.firebaseapp.com",
-  databaseURL: "https://productos-globales-campo-default-rtdb.firebaseio.com",
-  projectId: "productos-globales-campo",
-  storageBucket: "productos-globales-campo.firebasestorage.app",
-  messagingSenderId: "938958452862",
-  appId: "1:938958452862:web:3b618567dae9aa01b7c02f",
-  measurementId: "G-MKD9T10DP3"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-/* Ayudante expuesto para que el boton de Google Wallet (script normal) pueda
-   leer las estrellas/compras REALES del cliente desde Firebase. */
-/* El saldo y Wallet solo salen del servidor después de validar correo, sesión y aprobación. */
-window.PG_walletData = async function(tel){ return window.PGClub.consultar(tel); };
-window.PG_walletUpdate = function(tel){ return window.PGClub.wallet(tel,'update').catch(()=>{}); };
-
-/* Autenticación anónima requerida por las reglas de la base de datos. */
-
-
-let carrito = [];
-let productosData = {};
-/* ---- Enlaces a productos en Kyte ---- */
-const KYTE_STORE_URL='https://pgdelcampo.kyte.site';
-const KYTE_SEED={'café del campo clásico 400gr':'https://pgdelcampo.kyte.site'};
-function kyteDe(p){ var u=(p&&(p.kyteUrl||p.kyte_url))||''; if(u&&u.trim()) return /^https:\/\/proglodelcampo(?:\.catalog)?\.kyte\.site(?:\/|$)/i.test(u.trim()) ? KYTE_STORE_URL : u.trim(); var n=((p&&p.nombre)||'').trim().toLowerCase(); return KYTE_SEED[n]||KYTE_STORE_URL; }
-let clienteTotalComprasHistorial = 0;
-let clienteMontoTotalHistorial = 0;
-let tienePremioActivo = false;
-window.PG_clearClubState=function(){tienePremioActivo=false;clienteTotalComprasHistorial=0;clienteMontoTotalHistorial=0;};
-const numeroDestinoWhatsApp = "50557973097";
-
-/* ===== CONFIG DE FIDELIDAD (editable desde panel.html) ===== */
-let configFidelidad = {
-  comprasPorPremio: 10,
-  porcentajePremio: 2,
-  alertaCerca: 2,
-  volumen: [ {min:600,pct:1}, {min:1200,pct:2}, {min:1800,pct:3} ]
-};
-async function cargarConfigFidelidad(){
-  try{
-    const snap = await get(child(ref(db),'config/fidelidad'));
-    if(snap.exists()){
-      const c = snap.val();
-      if(c.comprasPorPremio) configFidelidad.comprasPorPremio = parseInt(c.comprasPorPremio);
-      if(c.porcentajePremio!=null) configFidelidad.porcentajePremio = parseFloat(c.porcentajePremio);
-      if(c.alertaCerca!=null) configFidelidad.alertaCerca = parseInt(c.alertaCerca);
-      if(Array.isArray(c.volumen) && c.volumen.length) configFidelidad.volumen = c.volumen;
-    }
-  }catch(e){ console.warn('config fidelidad:', e); }
-}
-function calcDescuentos(subtotal, esDistribuidor){
-  let porcVolumen = 0;
-  const tiers = [...configFidelidad.volumen].sort((a,b)=>parseFloat(a.min)-parseFloat(b.min));
-  for(const t of tiers){ if(subtotal > parseFloat(t.min)) porcVolumen = (parseFloat(t.pct)||0)/100; }
-  const porcFidelidad = (tienePremioActivo && !esDistribuidor) ? ((configFidelidad.porcentajePremio||0)/100) : 0;
-  const porcVolumenEfectivo = esDistribuidor ? 0 : porcVolumen;
-  return { porcTotal: porcVolumenEfectivo + porcFidelidad };
-}
-
-/* ===== INTRO SPLASH ANIMATION ===== */
-(function() {
-  // Generate ambient particles
-  var pc = document.getElementById('introParticles');
-  if (pc) {
-    var count = window.innerWidth < 500 ? 18 : 40;
-    for (var i = 0; i < count; i++) {
-      var g = document.createElement('div');
-      g.className = 'grain';
-      var sz = Math.random() * 4 + 1;
-      g.style.width = sz + 'px';
-      g.style.height = sz + 'px';
-      g.style.left = Math.random() * 100 + '%';
-      g.style.bottom = -(Math.random() * 15) + '%';
-      g.style.animationDuration = (Math.random() * 14 + 7) + 's';
-      g.style.animationDelay = (Math.random() * 6) + 's';
-      // Randomize colors between gold and green
-      var isGold = Math.random() > 0.55;
-      g.style.background = isGold
-        ? 'rgba(200,150,62,' + (Math.random()*0.3+0.1).toFixed(2) + ')'
-        : 'rgba(142,176,87,' + (Math.random()*0.2+0.06).toFixed(2) + ')';
-      pc.appendChild(g);
-    }
-  }
-
-  // Spawn sparkle accents after logo lands
-  var logo = document.querySelector('.intro-logo');
-  if (logo) {
-    logo.addEventListener('animationend', function() {
-      var sparkles = ['✦', '✧', '⟡', '·'];
-      var splash = document.getElementById('pantalla-bienvenida');
-      for (var s = 0; s < 8; s++) {
-        var sp = document.createElement('div');
-        sp.className = 'intro-sparkle';
-        sp.textContent = sparkles[Math.floor(Math.random()*sparkles.length)];
-        sp.style.left = (Math.random() * 50 + 25) + '%';
-        sp.style.top = (Math.random() * 25 + 22) + '%';
-        sp.style.animationDelay = (Math.random() * 0.4) + 's';
-        sp.style.color = Math.random() > 0.5 ? '#c8963e' : '#8eb057';
-        splash.appendChild(sp);
-        // Cleanup
-        (function(el){ setTimeout(function(){ el.remove(); }, 1400); })(sp);
-      }
-    }, { once: true });
-  }
-
-  // Auto-transition to loyalty screen
-  var introEl = document.getElementById('pantalla-bienvenida');
-  var INTRO_DURATION = 3800; // ms
-  setTimeout(function() {
-    if (introEl) {
-      introEl.classList.add('fade-out');
-      setTimeout(function() {
-        introEl.style.display = 'none';
-      }, 850);
-    }
-  }, INTRO_DURATION);
-
-  // Allow skip on tap/click
-  if (introEl) {
-    introEl.addEventListener('click', function() {
-      introEl.classList.add('fade-out');
-      setTimeout(function() {
-        introEl.style.display = 'none';
-      }, 850);
-    }, { once: true });
-  }
-})();
-
-/* ===== PARTICLES GENERATOR ===== */
-(function generateParticles() {
-  const container = document.getElementById('splashParticles');
-  if (!container) return;
-  const count = window.innerWidth < 500 ? 15 : 30;
-  for (let i = 0; i < count; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot';
-    const size = Math.random() * 6 + 2;
-    dot.style.width = size + 'px';
-    dot.style.height = size + 'px';
-    dot.style.left = Math.random() * 100 + '%';
-    dot.style.bottom = -(Math.random() * 20) + '%';
-    dot.style.animationDuration = (Math.random() * 12 + 8) + 's';
-    dot.style.animationDelay = (Math.random() * 8) + 's';
-    container.appendChild(dot);
-  }
-})();
-
-/* ===== GENERADOR DINÁMICO DE ENLACE Y QR LAFISE BANCENTRO ===== */
-function generarUrlLafise(monto, numeroRecibo) {
-  const montoFormateado = monto.toFixed(2);
-  const referenciaFactura = `REC-${numeroRecibo}`;
-  const concepto = encodeURIComponent('Compra Productos PG del Campo');
-  return `https://digital.lafise.com/?BANK=BLNI&ACCOUNT_NUMBER=140051265&AMOUNT=${montoFormateado}&REFERENCE=${encodeURIComponent(referenciaFactura)}&CONCEPT=${concepto}`;
-}
-
-window.evaluarEnterAcceso = function(event) {
-  if (event.key === "Enter") { window.verMisSellosYEntrar(); }
-};
-
-/* ===== GUEST ENTRY ===== */
-window.entrarComoInvitado = function() {
-  window.PGClub.reset();
-  tienePremioActivo=false;clienteTotalComprasHistorial=0;clienteMontoTotalHistorial=0;
-  const overlay = document.getElementById('pantalla-fidelidad-inicial');
-  overlay.classList.add('leaving');
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('contenedor-catalogo-principal').style.display = 'block';
-    document.getElementById('cliente-tel').value = '';
-    document.getElementById('cliente-tel').readOnly=false;
-    document.getElementById('cliente-tel').style.cssText='background-color:white;cursor:text';
-    document.getElementById('cliente-nombre').value = '';
-    const miniPanel = document.getElementById('internalStampContent');
-    miniPanel.innerHTML = `<div style="font-size:12.5px;line-height:1.4;"><p><strong>Modo:</strong> Invitado (Sin fidelidad)</p><p style="opacity:0.7;font-size:11px;">Registra tu teléfono la próxima vez para acumular estrellas.</p></div>`;
-  }, 550);
-};
-
-async function cargarCatalogoProductos() {
-  const grid = document.getElementById("products-grid");
-  try {
-    const snapshot = await get(child(ref(db), "productos"));
-    if (snapshot.exists()) {
-      productosData = snapshot.val();
-      grid.innerHTML = "";
-      Object.keys(productosData).forEach(key => {
-        const item = productosData[key];
-        const stock = parseInt(item.stock || 0);
-        const precio = parseFloat(item.precio || 0);
-        grid.innerHTML += `
-        <div class="product-card">
-          <a href="${kyteDe(item)}" target="_blank" rel="noopener" title="Ver este producto en Kyte">${item.imagen ? `<img class="product-image" src="${item.imagen}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="product-image-fallback" style="display:none;"></div>` : '<div class="product-image-fallback"></div>'}</a>
-          <div class="product-info">
-            <h4 class="product-name">${item.nombre}</h4>
-            <p style="font-size:10.5px; color:var(--text-muted); margin-bottom:5px;">Disponibles: ${stock} unidades</p>
-            <div class="product-price">C$ ${precio.toFixed(2)}</div>
-            <button class="btn-add" ${stock <= 0 ? 'disabled' : ''} onclick="agregarAlCarrito('${key}')">
-              ${stock <= 0 ? 'Agotado' : '+ Anexar Pedido'}
-            </button>
-            ${`<a href="${kyteDe(item)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:6px;font-size:11px;color:var(--accent,#c8963e);text-decoration:none;font-weight:600;">Ver en Kyte ↗</a>`}
-          </div>
-        </div>`;
-      });
-    } else {
-      grid.innerHTML = "<p style='padding:20px; color:var(--text-muted);'>No hay productos registrados en el inventario actual.</p>";
-    }
-  } catch (err) {
-    console.error("Error catálogo:", err);
-    grid.innerHTML = "<p style='padding:20px; color:#dc3545;'>Error al sincronizar inventario</p>";
-  }
-}
-
-window.verMisSellosYEntrar = async function() {
-  const telefono = document.getElementById("clientPhone").value.trim();
-  const resultadoDiv = document.getElementById("clientStampResult");
-  if (!/^[5678]\d{7}$/.test(telefono)) {
-    alert("Ingresá con tu correo y contraseña, verificá el correo y esperá la aprobación del negocio.");
-    return;
-  }
-  resultadoDiv.innerHTML = "<p class='client-placeholder'>Estableciendo conexión segura...</p>";
-  try {
-    const data = await window.PGClub.consultar(telefono);
-    let totalCompras = data.compras;
-    let nombreCliente = data.nombre || 'Cliente Frecuente';
-    let estrellasEnRevision = data.pendientes || 0;
-    clienteTotalComprasHistorial = totalCompras;
-    clienteMontoTotalHistorial = data.monto_total || 0;
-    const nombreSeguro = nombreCliente.replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-    const N = data.ciclo || configFidelidad.comprasPorPremio || 10;
-    let sellosActuales = totalCompras % N;
-    if (sellosActuales === 0 && totalCompras > 0) {
-      sellosActuales = N;
-      tienePremioActivo = true;
-    } else {
-      tienePremioActivo = false;
-    }
-    let resumenTexto = totalCompras === 0
-      ? "¡Bienvenido a PG del Campo! Estás por iniciar tu primera tarjeta digital de estrellas."
-      : `¡Hola de nuevo, <strong>${nombreSeguro}</strong>! Cuentas con <strong>${totalCompras}</strong> compras en nuestro registro histórico.`;
-    
-    let html = `<p class='client-placeholder' style='margin:15px 0 10px;'>${resumenTexto}</p>`;
-    if (estrellasEnRevision > 0) {
-      html += `<div class='purchase-review-notice' role='status'>⏳ Tienes <b>${estrellasEnRevision}</b> compra${estrellasEnRevision===1?'':'s'} en revisi\u00f3n. La estrella se suma cuando confirmamos el pago.</div>`;
-    }
-    html += '<div class="stamp-grid-10">';
-    for (let i = 1; i <= N; i++) {
-      if (i <= sellosActuales) {
-        html += `<div class="stamp-slot-10 active">⭐<span class="stamp-number-10">${i}</span></div>`;
-      } else {
-        html += `<div class="stamp-slot-10">◯<span class="stamp-number-10">${i}</span></div>`;
-      }
-    }
-    html += '</div>';
-
-    if (tienePremioActivo) {
-      html += `
-      <div class="reward-banner-10">
-        ¡PROMO FIDELIDAD ACTIVADA!<br>
-        Completaste tus ${configFidelidad.comprasPorPremio || 10} compras consecutivas. Se aplicará un beneficio especial en tu carrito de compras de hoy de forma automática.
-      </div>`;
-    } else {
-      let restantes = N - sellosActuales;
-      const alertaCerca = parseInt(configFidelidad.alertaCerca || 0);
-      if (alertaCerca > 0 && restantes <= alertaCerca) {
-        html += `
-        <div class="reward-banner-10" style="background:linear-gradient(135deg,#fff3cd 0%,#ffd54f 100%);color:#7a4f00;">
-          🔔 ¡Estás muy cerca de tu premio!<br>
-          Solo te falta${restantes===1?'':'n'} <b>${restantes}</b> compra${restantes===1?'':'s'} para desbloquear tu beneficio de la ${N}ª compra.
-        </div>`;
-      } else {
-        html += `<p class='client-placeholder' style='margin-bottom:20px;font-weight:bold;color:#ffca28;'>Te faltan únicamente ${restantes} compras para desbloquear tu próximo descuento.</p>`;
-      }
-    }
-    html += `<button class="splash-btn-enter">Acceder al Catálogo de Compra</button>`;
-    resultadoDiv.innerHTML = html;
-    resultadoDiv.querySelector(".splash-btn-enter").addEventListener("click",()=>desbloquearTiendaCatalogo(telefono,nombreCliente,sellosActuales));
-    /* Asegura que el botón verde quede a la vista en pantallas pequeñas */
-    const btnEntrar = resultadoDiv.querySelector('.splash-btn-enter');
-    if (btnEntrar) {
-      setTimeout(function(){
-        try { btnEntrar.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){ btnEntrar.scrollIntoView(); }
-        const ov = document.getElementById('pantalla-fidelidad-inicial');
-        if (ov) { try { ov.scrollTo({ top: ov.scrollHeight, behavior: 'smooth' }); } catch(e){ ov.scrollTop = ov.scrollHeight; } }
-        btnEntrar.classList.add('cta-flash');
-      }, 150);
-    }
-  } catch (err) {
-    console.error(err);
-    resultadoDiv.replaceChildren();
-    const aviso=document.createElement("p");aviso.className="client-placeholder";aviso.style.color="#ff8a80";aviso.textContent=err.message||"No se pudo validar el acceso.";resultadoDiv.append(aviso);
-  }
-};
-
-window.desbloquearTiendaCatalogo = function(telefono, nombre, sellos) {
-  if(!window.PGClub.autorizado(telefono)) return alert("Ingresá con tu cuenta aprobada y consultá primero tu Tarjeta.");
-  const overlay = document.getElementById('pantalla-fidelidad-inicial');
-  overlay.classList.add('leaving');
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.getElementById('contenedor-catalogo-principal').style.display = 'block';
-    document.getElementById('cliente-tel').value = telefono;
-    document.getElementById('cliente-tel').readOnly=true;
-    document.getElementById('cliente-tel').style.cssText='background-color:#eef0ee;cursor:not-allowed';
-    document.getElementById('cliente-nombre').value = nombre === 'Cliente Frecuente' ? '' : nombre;
-    const miniPanel = document.getElementById('internalStampContent');
-    miniPanel.innerHTML = `
-    <div style="font-size:12.5px;line-height:1.4;">
-      <p><strong>Teléfono:</strong> ${telefono}</p>
-      <p><strong>Estrellas Ciclo:</strong> ${sellos} de ${configFidelidad.comprasPorPremio || 10} acumuladas</p>
-      ${tienePremioActivo ? '<span style="display:inline-block;background:#ffca28;color:#10241c;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:4px;margin-top:4px;">Beneficio 10ma Compra Habilitado</span>' : ''}
-    </div>`;
-  }, 550);
-};
-
-cargarConfigFidelidad();
-cargarCatalogoProductos();
-
-window.agregarAlCarrito = function(key) {
-  const p = productosData[key];
-  if (!p) return;
-  const stock = parseInt(p.stock || 0);
-  const existing = carrito.find(i => i.key === key);
-  const cantidadActual = existing ? existing.cant : 0;
-  if (cantidadActual + 1 > stock) {
-    alert('No se puede anexar más unidades. Ha alcanzado el límite de stock de este producto.');
-    return;
-  }
-  if (existing) {
-    existing.cant += 1;
-  } else {
-    carrito.push({ key, nombre: p.nombre, precio: parseFloat(p.precio || 0), cant: 1 });
-  }
-  calcularTotales();
-};
-
-window.quitarDelCarrito = function(key) {
-  carrito = carrito.filter(i => i.key !== key);
-  calcularTotales();
-};
-
-window.calcularTotales = function() {
-  const cartContainer = document.getElementById('cart-items');
-  const totalItemsCount = carrito.reduce((acc, i) => acc + i.cant, 0);
-  document.getElementById('cart-count').innerText = `${totalItemsCount} Items`;
-  document.getElementById('cart-count-badge').innerText = totalItemsCount;
-
-  if (carrito.length === 0) {
-    cartContainer.innerHTML = '<div class="cart-empty">El carrito está vacío</div>';
-    document.getElementById('btn-whatsapp').disabled = true;
-    document.getElementById('btn-recibo').disabled = true;
-  } else {
-    document.getElementById('btn-whatsapp').disabled = false;
-    document.getElementById('btn-recibo').disabled = false;
-    cartContainer.innerHTML = "";
-    carrito.forEach(i => {
-      cartContainer.innerHTML += `
-      <div class="cart-item">
-        <div class="cart-item-details">
-          <h4>${i.nombre}</h4>
-          <p>C$ ${i.precio.toFixed(2)} x ${i.cant}</p>
-        </div>
-        <div class="cart-item-actions">
-          <strong>C$ ${(i.precio * i.cant).toFixed(2)}</strong>
-          <button class="btn-remove" onclick="quitarDelCarrito('${i.key}')">Quitar</button>
-        </div>
-      </div>`;
-    });
-  }
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const selectEnvio = document.getElementById('zona-envio');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const envio = (esAConvenir || subtotal === 0) ? 0 : envioValor;
-
-  let esDistribuidor = (envioValor === 0);
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  document.getElementById('subtotal').innerText = `C$ ${subtotal.toFixed(2)}`;
-  document.getElementById('costo-envio').innerText = esAConvenir && subtotal > 0 ? 'A convenir' : `C$ ${envio.toFixed(2)}`;
-
-  if (porcTotal > 0 && subtotal > 0) {
-    document.getElementById('linea-desc-aplicado').style.display = 'flex';
-    document.getElementById('label-porcentaje-desc').innerText = `Descuento Aplicado (${(porcTotal * 100).toFixed(0)}%):`;
-    document.getElementById('monto-desc-aplicado').innerText = `- C$ ${montoDescuento.toFixed(2)}`;
-  } else {
-    document.getElementById('linea-desc-aplicado').style.display = 'none';
-  }
-
-  document.getElementById('total-pagar').innerText = esAConvenir && subtotal > 0
-    ? `C$ ${(subtotal - montoDescuento).toFixed(2)} + envío a convenir`
-    : `C$ ${totalPagar.toFixed(2)}`;
-};
-
-async function registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, datosEnvio) {
-  const datosE = datosEnvio || {};
-  const costoEnvio = +datosE.envio || 0;
-  const zonaEnvio = datosE.zona || '';
-  const dirEnvio = datosE.dir || '';
-  const subEnvio = (datosE.subtotal != null) ? +datosE.subtotal : null;
-  const descEnvio = +datosE.descuento || 0;
-  const convEnvio = !!datosE.convenir;
-  const tel = document.getElementById('cliente-tel').value.trim();
-  const nombre = document.getElementById('cliente-nombre').value.trim() || 'Cliente General';
-  if (!tel || carrito.length === 0) return;
-
-  /* LA ESTRELLA NO SE SUMA SOLA: queda pendiente hasta que el negocio
-     confirme el pago desde el Panel Admin. */
-  const now = new Date().toISOString();
-  const compraId = 'recibo_' + numeroReciboFormateado;
-
-  // Detalle de items para el historial del cliente y los recibos del panel
-  const itemsDetalle = {};
-  carrito.forEach(item => {
-    itemsDetalle[item.key] = { cantidad: item.cant, nombre: item.nombre, precio: item.precio };
-  });
-
-  // IMPORTANTE: escritura NO destructiva con rutas especificas (update por hojas).
-  // Antes se usaba set() sobre todo el nodo del cliente y borraba su historial.
-  const u = {};
-  u['clientes/' + tel + '/nombre'] = nombre;
-  /* La estrella nace 'pendiente' dentro de la propia compra: se suma recien
-     cuando el negocio confirma el pago en el Panel Admin. */
-  u['clientes/' + tel + '/ultima_compra'] = now;
-  u['clientes/' + tel + '/ultima_compra_id'] = compraId;
-  u['clientes/' + tel + '/compras/' + compraId] = {
-    id: numeroReciboFormateado, fecha: now, numero_recibo: numeroReciboFormateado,
-    tipo: 'Venta al contado', estado: 'pendiente', total: totalPagar,
-    monto_pagado: 0, saldo_pendiente: totalPagar, origen: 'Tarjeta Fidelidad',
-    items: itemsDetalle,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    estrella: 'pendiente', estrella_monto: totalPagar, estrella_origen: 'Tarjeta Fidelidad', estrella_fecha: now
-  };
-
-  // Registro de compra (el Panel lo lee para armar Pedidos y Recibos)
-  u['compras_registro/' + compraId] = {
-    id: numeroReciboFormateado, numero_recibo: numeroReciboFormateado,
-    fecha: new Date().toLocaleString('es-NI', { timeZone: 'America/Managua' }),
-    whatsapp_cliente: tel, nombre_cliente: nombre, cliente_nombre: nombre,
-    items: itemsDetalle, total: totalPagar, monto_revertir: totalPagar,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    origen: 'Tarjeta Fidelidad'
-  };
-
-  // Transaccion (el Panel la lee en su vista de Transacciones e Inicio)
-  u['transacciones/' + compraId] = {
-    id: numeroReciboFormateado, numero_recibo: numeroReciboFormateado, fecha: now,
-    cliente: nombre, whatsapp: tel, tipo: 'Venta al contado',
-    monto: totalPagar, monto_pagado: 0, saldo_pendiente: totalPagar,
-    subtotal: subEnvio, descuento: descEnvio, costo_envio: costoEnvio,
-    envio_zona: zonaEnvio, direccion: dirEnvio, convenir: convEnvio,
-    estado: 'pendiente', metodo_pago: 'Transferencia', origen: 'Tarjeta Fidelidad'
-  };
-
-  // Descuento de inventario por ruta especifica (no sobreescribe todo el producto)
-  for (let item of carrito) {
-    const currentProd = productosData[item.key];
-    if (currentProd) {
-      const nuevoStock = Math.max(0, parseInt(currentProd.stock || 0) - item.cant);
-      u['productos/' + item.key + '/stock'] = nuevoStock;
-    }
-  }
-
-  try {
-    await window.PGClub.pedido({tel,nombre,u,recibo:numeroReciboFormateado});
-    // Mantener sincronizados los totales de esta sesion
-    /* monto_total y total_compras solo cambian cuando el negocio confirma el pago. */
-    // Refrescar el saldo del pase de Google Wallet (si el cliente ya lo guardo)
-    try{ if(typeof window.PG_walletUpdate==='function'){ window.PG_walletUpdate(tel); } }catch(e){}
-  } catch (e) {
-    console.error("Error al asentar transacciones en Firebase:", e);
-    alert('\u26a0\ufe0f No se pudo registrar la compra en el sistema: ' + (e && e.message ? e.message : e) + '\n\nRevisa tu conexi\u00f3n a internet o los permisos de la base de datos.');
-    throw e;
-  }
-}
-
-async function obtenerSiguienteRecibo() {
-  return (await window.PGClub.request('/club/recibo',{})).recibo;
-}
-
-window.procesarPagoWhatsApp = async function() {
-  if (carrito.length === 0) return alert('El carrito de compras se encuentra vacío.');
-  const cliente = document.getElementById('cliente-nombre').value.trim();
-  const telf = document.getElementById('cliente-tel').value.trim();
-  const dir = document.getElementById('cliente-dir').value.trim();
-  const selectEnvio = document.getElementById('zona-envio');
-  const nombreZona = selectEnvio.options[selectEnvio.selectedIndex].getAttribute('data-nombre');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const esDistribuidor = (envioValor === 0);
-  const metodoPago = document.getElementById('metodo-pago').value;
-
-  if (!cliente || !telf) return alert('Por favor completa los campos obligatorios de Nombre y Teléfono.');
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const envio = esAConvenir ? 0 : envioValor;
-
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
-  const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
-
-  let msj = '*PG DEL CAMPO*\n';
-  msj += '=============================\n';
-  msj += `*PEDIDO No.:* ${numeroReciboFormateado}\n`;
-  msj += `*Cliente:* ${cliente}\n`;
-  msj += `*Teléfono:* ${telf}\n`;
-  msj += '=============================\n\n';
-
-  msj += '*DETALLE DE PRODUCTOS:*\n';
-  carrito.forEach(i => {
-    msj += `${i.nombre}\n`;
-    msj += `Cantidad: ${i.cant} | Subtotal: C$ ${(i.precio * i.cant).toFixed(2)}\n`;
-  });
-
-  msj += '\n=============================\n';
-  msj += `*Subtotal:* C$ ${subtotal.toFixed(2)}\n`;
-  if (porcTotal > 0) msj += `*Descuento (${(porcTotal * 100).toFixed(0)}%):* -C$ ${montoDescuento.toFixed(2)}\n`;
-  msj += `*Modalidad Envío:* ${nombreZona}\n`;
-  msj += esAConvenir
-    ? `*Costo de Envío:* A convenir (se coordina por WhatsApp)\n`
-    : `*Costo de Envío:* C$ ${envio.toFixed(2)}${envio > 0 ? '' : ' (sin costo)'}\n`;
-  msj += `*Dirección:* ${dir || 'Comercios y Distribuidores'}\n\n`;
-
-  msj += esAConvenir
-    ? `*TOTAL (Envío por definir):* C$ ${(subtotal - montoDescuento).toFixed(2)}\n`
-    : `*TOTAL DEL PEDIDO:* C$ ${totalPagar.toFixed(2)}\n`;
-  msj += esAConvenir
-    ? '*ESTADO:* Orden registrada — falta confirmar el envío y el pago por WhatsApp\n'
-    : '*ESTADO:* Orden registrada — falta confirmar por WhatsApp\n';
-  msj += '=============================\n\n';
-
-  if (metodoPago === 'lafise') {
-    msj += '*MÉTODO DE PAGO: Transferencia / LAFISE Digital*\n';
-    msj += 'Titular de la Cuenta: *Fernando Martínez* (Representante Legal PG del Campo)\n';
-    msj += 'Cuenta N°: *140051265*\n';
-    msj += 'Alias ACH/Móvil LAFISE: *5797 3097*\n\n';
-    msj += 'Puedes realizar tu pago directo haciendo clic en el siguiente enlace:\n';
-    msj += `${urlLafiseDinamico}\n\n`;
-    msj += '_Si elegiste transferencia, podés pagar ya con el enlace o el alias de arriba._\n\n';
-  } else {
-    msj += '*MÉTODO DE PAGO: Pago Contra Entrega*\n';
-    msj += 'El cliente abonará el monto total en efectivo o mediante transferencia al momento de recibir su pedido.\n';
-    msj += '_Si elegiste contra entrega, pagás al recibir._\n\n';
-  }
-  msj += '*CÓMO SEGUIMOS*\n';
-  msj += '=============================\n';
-  msj += '1. Revisá que tus datos estén correctos.\n';
-  msj += '2. Enviá este mensaje.\n';
-  msj += '3. Te contestamos por aquí con el total final y la forma de entrega.\n\n';
-
-  msj += 'BS"D\n';
-  msj += 'Todo lo Bueno viene de Dios, con su ayuda todo es posible realizar\n';
-
-  await registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, {
-    envio: envio, zona: nombreZona, dir: dir || 'Comercios y Distribuidores',
-    subtotal: subtotal, descuento: montoDescuento, porcTotal: porcTotal,
-    convenir: esAConvenir
-  });
-
-  const mensajeFinalCodificado = encodeURIComponent(msj);
-  const ventanaWa = window.open(`https://wa.me/${numeroDestinoWhatsApp}?text=${mensajeFinalCodificado}`, '_blank');
-
-  carrito = [];
-  localStorage.removeItem('carrito');
-  document.getElementById('cliente-dir').value = "";
-  calcularTotales();
-
-  alert(`Orden ${numeroReciboFormateado} registrada ✅\nAbrimos WhatsApp para que la envíes. El pedido queda confirmado cuando nos contestás por ahí.`);
-
-  /* Si cierran WhatsApp sin enviar: la orden queda guardada pero no nos llega */
-  try{
-    let avisado = false;
-    const timer = setInterval(() => {
-      if(ventanaWa && ventanaWa.closed){
-        clearInterval(timer);
-        if(avisado) return; avisado = true;
-        setTimeout(() => {
-          alert(`Tu orden ${numeroReciboFormateado} sigue guardada, pero todavía no nos llegó.\nAbrí WhatsApp de nuevo desde el botón y dale enviar — si no, no nos enteramos.`);
-        }, 800);
-      }
-    }, 1000);
-    setTimeout(() => clearInterval(timer), 600000);
-  }catch(e){}
-};
-
-window.generarEImprimirRecibo = async function() {
-  if (carrito.length === 0) return alert('No existen artículos en tránsito.');
-  const cliente = document.getElementById('cliente-nombre').value.trim() || 'Cliente General';
-  const telf = document.getElementById('cliente-tel').value.trim() || 'N/A';
-  const dir = document.getElementById('cliente-dir').value.trim() || 'Envío Convencional';
-
-  const selectEnvio = document.getElementById('zona-envio');
-  const nombreZona = selectEnvio.options[selectEnvio.selectedIndex].getAttribute('data-nombre');
-  const envioValor = parseFloat(selectEnvio.value);
-  const esAConvenir = envioValor === -1;
-  const esDistribuidor = (envioValor === 0);
-
-  const subtotal = carrito.reduce((acc, i) => acc + (i.precio * i.cant), 0);
-  const envio = esAConvenir ? 0 : envioValor;
-
-  let porcTotal = calcDescuentos(subtotal, esDistribuidor).porcTotal;
-  let montoDescuento = subtotal * porcTotal;
-  let totalPagar = (subtotal - montoDescuento) + envio;
-
-  const numeroReciboFormateado = await obtenerSiguienteRecibo();
-  const urlLafiseDinamico = generarUrlLafise(totalPagar, numeroReciboFormateado);
-
-  document.getElementById('rec-num').innerText = numeroReciboFormateado;
-  document.getElementById('rec-date').innerText = new Date().toLocaleDateString('es-NI');
-  document.getElementById('rec-cliente-info').innerHTML = `<strong>Cliente:</strong> ${cliente}<br><strong>Teléfono:</strong> ${telf}<br><strong>Dirección:</strong> ${dir}`;
-
-  const recItems = document.getElementById('rec-items-list');
-  recItems.innerHTML = "";
-  carrito.forEach(i => {
-    recItems.innerHTML += `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${i.cant}x ${i.nombre}</span><span>C$ ${(i.precio * i.cant).toFixed(2)}</span></div>`;
-  });
-
-  document.getElementById('rec-subtotal').innerText = `C$ ${subtotal.toFixed(2)}`;
-  document.getElementById('rec-envio').innerText = esAConvenir ? 'A convenir' : `C$ ${envio.toFixed(2)}`;
-
-  if (porcTotal > 0) {
-    document.getElementById('rec-linea-desc').style.display = 'flex';
-    document.getElementById('rec-desc-label').innerText = `Descuento (${(porcTotal * 100).toFixed(0)}%):`;
-    document.getElementById('rec-desc-monto').innerText = `- C$ ${montoDescuento.toFixed(2)}`;
-  } else {
-    document.getElementById('rec-linea-desc').style.display = 'none';
-  }
-
-  document.getElementById('rec-total-monto').innerText = esAConvenir
-    ? `C$ ${(subtotal - montoDescuento).toFixed(2)} + envío a convenir`
-    : `C$ ${totalPagar.toFixed(2)}`;
-
-  const linkModal = document.getElementById('rec-lafise-link');
-  linkModal.href = urlLafiseDinamico;
-  linkModal.innerText = urlLafiseDinamico;
-
-  const btnLafise = document.getElementById('rec-lafise-btn');
-  btnLafise.href = urlLafiseDinamico;
-
-  const imgQr = document.getElementById('rec-lafise-qr');
-  imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlLafiseDinamico)}`;
-
-  await registrarPedidoEnFirebase(totalPagar, numeroReciboFormateado, {
-    envio: envio, zona: nombreZona, dir: dir || 'Comercios y Distribuidores',
-    subtotal: subtotal, descuento: montoDescuento, porcTotal: porcTotal,
-    convenir: esAConvenir
-  });
-
-  document.getElementById('receipt-modal').style.display = 'flex';
-
-  carrito = [];
-  localStorage.removeItem('carrito');
-  document.getElementById('cliente-dir').value = "";
-  calcularTotales();
-};
-
-window.cerrarModalRecibo = function() {
-  document.getElementById('receipt-modal').style.display = 'none';
-};
-</script>
-
+<div id="rec-body" style="font-size: 12.5px; font-family:monospace; color:#333; line-height:1.4;">
+<div style="text-align:center; font-weight:bold; margin-bottom:2px;">PG DEL CAMPO</div>
+<div style="text-align:center; font-size:10.5px;">RÚC: 0452907730000U</div>
+<div style="text-align:center; font-size:10px; font-weight:bold; margin-bottom:2px;">Régimen de Cuota Fija</div>
+<div style="text-align:center; font-size:10.5px; margin-bottom:8px;">Jinotepe, Carazo, Nicaragua</div>
+<div style="margin-bottom:4px;"><strong>Pedido No.:</strong> <span id="rec-num">0000000</span></div>
+<div style="margin-bottom:8px;"><strong>Fecha Emisión:</strong> <span id="rec-date">--/--/----</span></div>
+<hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;"/>
+<div id="rec-cliente-info" style="margin-bottom:8px;"></div>
+<hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;"/>
+<div style="font-weight:bold; margin-bottom:4px;">ITEMS COMPRADOS:</div>
+<div id="rec-items-list"></div>
+<hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;"/>
+<div style="display: flex; justify-content:space-between;"><span>SUBTOTAL:</span><span id="rec-subtotal">C$ 0.00</span></div>
+<div id="rec-linea-desc" style="display: flex; justify-content:space-between; display:none;"><span id="rec-desc-label">DESCUENTO:</span><span id="rec-desc-monto">- C$ 0.00</span></div>
+<div style="display: flex; justify-content:space-between;"><span>ENVÍO:</span><span id="rec-envio">C$ 0.00</span></div>
+<div style="display: flex; justify-content:space-between; font-weight:bold; font-size:14px; margin-top:6px;"><span>TOTAL COMPRA:</span><span id="rec-total-monto">C$ 0.00</span></div>
+<hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;"/>
+<div style="background:#f4f4f6; padding:10px; border-radius:6px; margin:8px 0; font-size: 11px; text-align:center;">
+<p style="font-size:10.5px; color:#444; margin-bottom: 6px;">
+<strong>Titular:</strong> Fernando Martínez. <br/>
+<em>Representante Legal PG del Campo. </em><br/>
+<strong>Cuenta LAFISE:</strong> 140051265 <br/>
+<strong>Alias ACH/Móvil LAFISE:</strong> <span style="background:#e0e7ff; color:#1e40af; padding:2px 6px; border-radius:4px; font-weight:bold;">5797 3097</span>
+</p>
+<div class="no-print">
+<strong>Pago Directo LAFISE:</strong><br/>
+<a href="#" id="rec-lafise-link" style="color:var(--primary); font-weight:bold; word-break:break-all; display:inline-block; margin-top:4px;" target="_blank">---</a>
+<a class="btn-action btn-lafise-direct" href="#" id="rec-lafise-btn" target="_blank">Ahora con LAFISE</a>
+</div>
+<div style="margin-top:10px;">
+<p style="font-size: 10px; font-weight:bold; color: #555; margin-bottom:4px;">Escanea para pagar el monto exacto:</p>
+<img alt="QR Pago LAFISE" id="rec-lafise-qr" src="" style="width:140px; height: 140px; border:1px solid #ddd; padding: 4px; background:#fff; border-radius:6px;"/>
+</div>
+</div>
+<hr style="border:none; border-top:1px dashed #ccc; margin:8px 0;"/>
+<p style="text-align:center; font-size:11px; font-weight:bold; color:var(--primary); margin-top:8px;">BS"D<br/>Todo lo Bueno viene de Dios, con su ayuda todo es posible realizar!</p>
+</div>
+<button class="btn-action btn-recibo no-print" data-pg-click="tarjeta-8" style="margin-top:15px;">Mandar a Impresora</button>
+</div>
+</div>
+<script src="pg-publico.js?v=20" type="module"></script><script src="pg-tarjeta-base-1.js?v=19" type="module"></script>
 <!-- PWA Service Worker -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=18').then(reg => {
-      console.log('PG del Campo SW registrado:', reg.scope);
-    }).catch(err => console.warn('SW error:', err));
-  });
-}
-</script>
+<script src="pg-tarjeta-base-2.js?v=19"></script>
 <!-- ===== Boton "Agregar a Google Wallet" (PG del Campo) ===== -->
 <style>
 /* Wallet abajo; carrito en una fila superior sin superposición. */
@@ -1628,11 +883,9 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom, 0px))}
 .purchase-review-notice b{color:#fff1c9;font-weight:800}
 
 </style>
-<button id="gw-btn" type="button" aria-label="Agregar al Google Wallet">
-  <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="#fff" stroke-width="1.6"/><path d="M3 10h18" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14" r="1.4" fill="#c8963e"/></svg>
+<button aria-label="Agregar al Google Wallet" id="gw-btn" type="button">
+<svg fill="none" viewbox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="#fff" stroke-width="1.6"></path><path d="M3 10h18" stroke="#fff" stroke-width="1.6"></path><circle cx="17" cy="14" fill="#c8963e" r="1.4"></circle></svg>
   Agregar a Google Wallet
 </button>
-<script type="module" src="pg-cuenta-loader.js?v=18"></script>
-
 </body>
 </html>
